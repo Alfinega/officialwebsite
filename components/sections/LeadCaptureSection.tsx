@@ -1,102 +1,75 @@
 'use client'
 
-import { useState } from 'react'
-
 /**
- * LeadCaptureSection — homepage lead capture between Services and Testimonials.
- *
- * Offers a free SEO/website audit. Captures email via the /api/newsletter endpoint
- * already used by NewsletterForm. Low friction — one field, clear value prop.
+ * LeadCaptureSection — free website audit offer on the homepage.
+ * CHG-2026-12-11-07: posts to /api/audit with the website address (previously it
+ * went to /api/newsletter with only an email, so there was nothing to audit).
  */
-export default function LeadCaptureSection() {
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-  const [msg, setMsg] = useState('')
+import { useId, useState } from 'react'
+import { useSubmit } from '@/lib/use-submit'
 
-  const handleSubmit = async () => {
-    if (!email || !email.includes('@')) { setMsg('Enter a valid email address.'); setStatus('error'); return }
-    setStatus('loading')
-    try {
-      const res = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, source: 'homepage-lead-capture' }),
-      })
-      if (res.ok) {
-        setStatus('success')
-        setMsg("We'll send your free audit within 24 hours.")
-        setEmail('')
-      } else {
-        setStatus('error')
-        setMsg('Something went wrong. Try again or WhatsApp us.')
-      }
-    } catch {
-      setStatus('error')
-      setMsg('Network error. Try again or WhatsApp us.')
-    }
-  }
+export default function LeadCaptureSection() {
+  const id = useId()
+  const [f, setF] = useState({ website: '', email: '', whatsapp: '', company_website: '' })
+  const { status, error, fields, submit } = useSubmit('/api/audit', 'audit')
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF(p => ({ ...p, [k]: e.target.value }))
 
   return (
-    <section style={{ maxWidth: 1440, margin: '0 auto', padding: '0 40px 80px' }}>
+    <section className="container" style={{ paddingBottom: 'clamp(56px, 8vw, 96px)' }} aria-labelledby={`${id}-h`}>
       <div style={{
-        display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 40,
-        padding: '48px 56px', border: '1px solid #1C1C34', borderRadius: 20, background: '#0A0A16',
-        position: 'relative', overflow: 'hidden',
+        display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: 'clamp(24px, 4vw, 56px)', alignItems: 'center',
+        padding: 'clamp(24px, 5vw, 56px)', border: '1px solid var(--border)', borderRadius: 24,
+        background: 'radial-gradient(120% 140% at 0% 0%, rgba(44,111,237,0.10) 0%, transparent 55%), var(--surface)',
       }}>
-        {/* Subtle glow */}
-        <div style={{ position: 'absolute', top: -60, left: -60, width: 240, height: 240, borderRadius: '50%', background: 'radial-gradient(circle, rgba(44,111,237,0.06) 0%, transparent 70%)', pointerEvents: 'none' }} />
-
-        <div style={{ position: 'relative', zIndex: 1, maxWidth: 480 }}>
-          <p style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#2C6FED', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 12 }}>Free · No commitment</p>
-          <h2 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 800, fontSize: 'clamp(1.6rem,3vw,2.4rem)', lineHeight: 1.05, letterSpacing: '-0.02em', color: '#E4E4F0', marginBottom: 12 }}>
+        <div>
+          <p className="tag tag-blue" style={{ marginBottom: 16 }}>Free · No commitment</p>
+          <h2 id={`${id}-h`} style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800, fontSize: 'clamp(1.7rem, 3.2vw, 2.6rem)', lineHeight: 1.05, letterSpacing: '-0.02em', color: 'var(--text)', marginBottom: 14 }}>
             Get a free website audit.
           </h2>
-          <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: 15, color: '#8A8AAA', lineHeight: 1.65 }}>
-            We review your current site or online presence — speed, SEO, mobile, and design — and send you a concrete list of improvements. No pitch, no invoice.
+          <p style={{ fontSize: 16, color: 'var(--text-faint)', lineHeight: 1.7, maxWidth: 460 }}>
+            Send us your site. We check speed on a mobile connection, Google visibility, mobile layout and design, and reply with a short list of fixes, ranked by impact. No pitch, no invoice.
           </p>
+          <ul style={{ listStyle: 'none', marginTop: 20, display: 'grid', gap: 8 }}>
+            {['Mobile speed and Core Web Vitals', 'Google search and Maps visibility', 'Design, trust and enquiry flow'].map(t => (
+              <li key={t} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 15, color: 'var(--text-muted)' }}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="var(--blue-bright)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>{t}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div style={{ position: 'relative', zIndex: 1, flex: '1 1 320px', maxWidth: 420 }}>
+        <div>
           {status === 'success' ? (
-            <div style={{ padding: '24px', border: '1px solid rgba(44,111,237,0.3)', borderRadius: 14, background: 'rgba(44,111,237,0.06)', textAlign: 'center' }}>
-              <p style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: 16, color: '#E4E4F0', marginBottom: 6 }}>Request received.</p>
-              <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: 14, color: '#8A8AAA' }}>{msg}</p>
+            <div role="status" style={{ padding: 28, border: '1px solid rgba(44,111,237,0.3)', borderRadius: 16, background: 'rgba(44,111,237,0.06)' }}>
+              <p style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700, fontSize: 19, color: 'var(--text)', marginBottom: 6 }}>Request received.</p>
+              <p style={{ fontSize: 15, color: 'var(--text-faint)', lineHeight: 1.6 }}>We will send your audit to {f.email} within two working days.</p>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => { setEmail(e.target.value); setStatus('idle'); setMsg('') }}
-                onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
-                placeholder="your@email.com"
-                style={{
-                  width: '100%', padding: '14px 18px', borderRadius: 12,
-                  border: `1px solid ${status === 'error' ? 'rgba(220,50,50,0.5)' : '#1C1C34'}`,
-                  background: '#04040C', color: '#E4E4F0',
-                  fontFamily: "'Outfit',sans-serif", fontSize: 15,
-                  outline: 'none',
-                }}
-              />
-              <button
-                onClick={handleSubmit}
-                disabled={status === 'loading'}
-                style={{
-                  padding: '14px', borderRadius: 12, border: 'none', cursor: status === 'loading' ? 'wait' : 'pointer',
-                  background: 'linear-gradient(135deg,#2C6FED,#1A52C4)', color: '#fff',
-                  fontFamily: "'Syne',sans-serif", fontWeight: 600, fontSize: 14,
-                  opacity: status === 'loading' ? 0.7 : 1, transition: 'opacity 0.2s',
-                }}
-              >
-                {status === 'loading' ? 'Sending...' : 'Get My Free Audit'}
+            <form noValidate onSubmit={e => { e.preventDefault(); void submit(f) }} style={{ display: 'grid', gap: 14 }}>
+              <div>
+                <label className="field-label" htmlFor={`${id}-web`}>Your website *</label>
+                <input id={`${id}-web`} className="field" inputMode="url" autoComplete="url" placeholder="yourbusiness.co.ug" value={f.website} onChange={set('website')} aria-invalid={fields.website ? true : undefined} />
+                {fields.website && <p style={{ color: '#fca5a5', fontSize: 13, marginTop: 6 }}>{fields.website}</p>}
+              </div>
+              <div className="form-grid two">
+                <div>
+                  <label className="field-label" htmlFor={`${id}-email`}>Email *</label>
+                  <input id={`${id}-email`} className="field" type="email" inputMode="email" autoComplete="email" placeholder="you@company.com" value={f.email} onChange={set('email')} aria-invalid={fields.email ? true : undefined} />
+                  {fields.email && <p style={{ color: '#fca5a5', fontSize: 13, marginTop: 6 }}>{fields.email}</p>}
+                </div>
+                <div>
+                  <label className="field-label" htmlFor={`${id}-wa`}>WhatsApp</label>
+                  <input id={`${id}-wa`} className="field" type="tel" inputMode="tel" autoComplete="tel" placeholder="+256 7XX XXX XXX" value={f.whatsapp} onChange={set('whatsapp')} />
+                </div>
+              </div>
+              <div className="hp-field" aria-hidden="true"><input tabIndex={-1} autoComplete="off" value={f.company_website} onChange={set('company_website')} /></div>
+              <button type="submit" className="btn-primary" disabled={status === 'sending'} style={{ minHeight: 52, fontSize: 15 }}>
+                {status === 'sending' ? 'Sending…' : 'Get my free audit'}
               </button>
-              {msg && status === 'error' && (
-                <p style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#DC3232', textAlign: 'center' }}>{msg}</p>
-              )}
-              <p style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, color: '#4A4A6A', textAlign: 'center', letterSpacing: '0.04em' }}>
-                No spam. We reply within 24 hours.
+              <p aria-live="polite" style={{ fontSize: 13, textAlign: 'center', color: status === 'error' ? '#fca5a5' : 'var(--text-dimmer)' }}>
+                {status === 'error' ? error : 'No spam. One email with your results.'}
               </p>
-            </div>
+            </form>
           )}
         </div>
       </div>

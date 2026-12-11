@@ -1,88 +1,62 @@
-'use client'
+/**
+ * TestimonialsSection — CHG-2026-12-11-09
+ *
+ * Shows only testimonials marked `verified: true`. A testimonial is verified when
+ * the client is real, agreed in writing to be quoted, and the numbers in the quote
+ * are theirs. With none verified, the section renders nothing.
+ *
+ * The three quotes below were live on the homepage before this change. None of the
+ * three companies appears in the portfolio, so they are hidden until the CEO confirms
+ * them (brain/RISKS.md R-03). To show one, set verified: true — and add the client
+ * to lib/projects.ts with a link so visitors can check it.
+ *
+ * Layout: a scroll-snap row on phones, a grid on desktop. No auto-scrolling marquee
+ * (it moved text people were trying to read and ignored reduced-motion).
+ */
+import { SITE } from '@/lib/site'
 
-import { useEffect, useRef, useState } from 'react'
+type Testimonial = { quote: string; name: string; title: string; svc: string; verified: boolean }
 
-const T = [
-  {
-    quote: 'Alffy redesigned our website from scratch. Within 6 weeks of launch, our inbound enquiries went from 4 a month to 23. The SEO work they layered on top has kept those numbers growing.',
-    name: 'Nakato Brenda', title: 'CEO, Savannah Foods Uganda', svc: 'Web Design', init: 'NB', c: '#2C6FED',
-  },
-  {
-    quote: 'They delivered a complete brand identity — logo, guidelines, packaging templates, and social kit — in under two weeks. Our Jumia store conversions improved by 40% after the rebrand.',
-    name: 'Ssekito Daniel', title: 'Founder, Kampala Honey Co.', svc: 'Branding', init: 'SD', c: '#D4A843',
-  },
-  {
-    quote: 'We hired Alffy for an SEO audit and ended up engaging them for 3 months. We went from page 3 to position 4 on Google for our main search term. Real, measurable difference.',
-    name: 'Achieng Faith', title: 'Marketing Manager, Pearl Clinics Kampala', svc: 'SEO', init: 'AF', c: '#2C6FED',
-  },
+const T: Testimonial[] = [
+  { verified: false, svc: 'Web Design', name: 'Nakato Brenda', title: 'CEO, Savannah Foods Uganda',
+    quote: 'Alffy redesigned our website from scratch. Within 6 weeks of launch, our inbound enquiries went from 4 a month to 23. The SEO work they layered on top has kept those numbers growing.' },
+  { verified: false, svc: 'Branding', name: 'Ssekito Daniel', title: 'Founder, Kampala Honey Co.',
+    quote: 'They delivered a complete brand identity — logo, guidelines, packaging templates, and social kit — in under two weeks. Our Jumia store conversions improved by 40% after the rebrand.' },
+  { verified: false, svc: 'SEO', name: 'Achieng Faith', title: 'Marketing Manager, Pearl Clinics Kampala',
+    quote: 'We hired Alffy for an SEO audit and ended up engaging them for 3 months. We went from page 3 to position 4 on Google for our main search term. Real, measurable difference.' },
 ]
 
-function Card({ t }: { t: typeof T[0] }) {
-  return (
-    <article style={{ flexShrink: 0, width: 380, padding: '28px 28px 24px', border: '1px solid #1C1C34', borderRadius: 16, background: '#0A0A16', marginRight: 14, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-      <div>
-        {/* Service tag instead of unverified star rating */}
-        <div style={{ marginBottom: 14 }}>
-          <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, padding: '4px 12px', borderRadius: 100, border: `1px solid ${t.c}30`, color: t.c, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t.svc}</span>
-        </div>
-        <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: 13, color: '#9A9ABB', lineHeight: 1.8 }}>&ldquo;{t.quote}&rdquo;</p>
-      </div>
-      <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid #1C1C34', display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ width: 38, height: 38, borderRadius: '50%', border: `2px solid ${t.c}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-          <span style={{ fontFamily: "'Syne',sans-serif", fontWeight: 800, fontSize: 12, color: t.c }}>{t.init}</span>
-        </div>
-        <div>
-          <p style={{ fontFamily: "'Syne',sans-serif", fontWeight: 600, fontSize: 13, color: '#E4E4F0', lineHeight: 1.3 }}>{t.name}</p>
-          <p style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, color: '#6A6A8A', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.title}</p>
-        </div>
-      </div>
-    </article>
-  )
-}
+const initials = (n: string) => n.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()
 
 export default function TestimonialsSection() {
-  const trackRef = useRef<HTMLDivElement>(null)
-  const posRef   = useRef(0)
-  const [paused, setPaused] = useState(false)
-
-  useEffect(() => {
-    let raf: number
-    const tick = () => {
-      if (!paused && trackRef.current) {
-        posRef.current += 0.5
-        const half = trackRef.current.scrollWidth / 2
-        if (posRef.current >= half) posRef.current = 0
-        trackRef.current.style.transform = `translateX(-${posRef.current}px)`
-      }
-      raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [paused])
+  const list = T.filter(t => t.verified)
+  if (list.length === 0) return null
 
   return (
-    <section style={{ padding: '80px 0', overflow: 'hidden' }}>
-      <div style={{ maxWidth: 1440, margin: '0 auto', padding: '0 40px 40px', display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16 }}>
+    <section className="container" style={{ paddingBlock: 'clamp(56px, 8vw, 96px)' }} aria-labelledby="testimonials-h">
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 32 }}>
         <div>
-          <p style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#6A6A8A', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 12 }}>Client Feedback</p>
-          <h2 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 800, fontSize: 'clamp(2rem,4vw,3.5rem)', lineHeight: 0.95, letterSpacing: '-0.02em', color: '#E4E4F0' }}>What clients say.</h2>
+          <p className="section-index">Client feedback</p>
+          <h2 id="testimonials-h" className="section-title" style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}>What clients say</h2>
         </div>
-        {/* References note — honest, not a weakness */}
-        <a
-          href="mailto:contact@alfinega.com?subject=Reference%20Request"
-          style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#6A6A8A', textDecoration: 'none', borderBottom: '1px solid #2A2A4A', paddingBottom: 2 }}
-        >
-          References available on request →
+        <a href={`mailto:${SITE.email}?subject=Reference%20request`} style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 12, color: 'var(--text-faint)', textDecoration: 'none', borderBottom: '1px solid #2A2A4A', paddingBottom: 2 }}>
+          References on request →
         </a>
       </div>
-      <div
-        style={{ overflow: 'hidden', cursor: 'pointer' }}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
-        <div ref={trackRef} style={{ display: 'flex', willChange: 'transform' }}>
-          {[...T, ...T].map((t, i) => <Card key={i} t={t} />)}
-        </div>
+      <div className="quote-row">
+        {list.map(t => (
+          <figure key={t.name} className="quote-card">
+            <span className="chip" style={{ alignSelf: 'flex-start', marginBottom: 14 }}>{t.svc}</span>
+            <blockquote style={{ fontSize: 15.5, color: 'var(--text-muted)', lineHeight: 1.75, flex: 1 }}>&ldquo;{t.quote}&rdquo;</blockquote>
+            <figcaption style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: 12 }}>
+              <span aria-hidden="true" style={{ width: 40, height: 40, borderRadius: '50%', border: '2px solid var(--blue)', display: 'grid', placeItems: 'center', fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800, fontSize: 12, color: 'var(--blue-bright)', flexShrink: 0 }}>{initials(t.name)}</span>
+              <span>
+                <span style={{ display: 'block', fontFamily: 'var(--font-syne), sans-serif', fontWeight: 600, fontSize: 14, color: 'var(--text)' }}>{t.name}</span>
+                <span style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: 11, color: 'var(--text-dimmer)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.title}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   )

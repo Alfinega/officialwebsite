@@ -12,8 +12,11 @@ export function useAnimation(fn: (t: number) => void) {
   const tRef = useRef(0)
   useEffect(() => {
     if (!scene) return
+    // Advance by real elapsed time (0.01 per 1/60 s), so the animation runs at the
+    // same speed on 60 Hz and 120 Hz screens. Clamp long gaps (tab switch) to one frame.
     const obs = scene.registerBeforeRender(() => {
-      tRef.current += 0.01
+      const dt = Math.min(scene.getEngine().getDeltaTime(), 50)
+      tRef.current += 0.01 * (dt / (1000 / 60))
       fn(tRef.current)
     })
     return () => { scene.unregisterBeforeRender(obs as unknown as () => void) }

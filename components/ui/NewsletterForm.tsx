@@ -1,38 +1,31 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
+import { useSubmit } from '@/lib/use-submit'
 
 export default function NewsletterForm() {
+  const id = useId()
   const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<'idle'|'loading'|'success'|'error'>('idle')
+  const [hp, setHp] = useState('')
+  const { status, error, submit } = useSubmit('/api/newsletter', 'newsletter')
 
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault(); if (!email) return; setStatus('loading')
-    try {
-      const r = await fetch('/api/newsletter', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email}) })
-      setStatus(r.ok ? 'success' : 'error')
-    } catch { setStatus('error') }
-  }
-
-  if (status === 'success') return (
-    <p style={{ fontFamily:"'Outfit',sans-serif", fontSize:13, color:'#2C6FED' }}>✓ You&apos;re on the list!</p>
-  )
+  if (status === 'success') return <p role="status" style={{ fontSize: 14, color: 'var(--blue-bright)' }}>✓ You&apos;re on the list.</p>
 
   return (
-    <form onSubmit={submit} style={{ display:'flex', gap:8 }}>
-      <input
-        type="email" required value={email} onChange={e => setEmail(e.target.value)}
-        placeholder="your@email.com"
-        style={{ flex:1, minWidth:0, background:'#0A0A16', border:'1px solid #1C1C34', borderRadius:100, padding:'10px 16px', color:'#E4E4F0', fontFamily:"'Outfit',sans-serif", fontSize:13, outline:'none' }}
-      />
-      <button type="submit" disabled={status==='loading'} style={{
-        width:40, height:40, borderRadius:'50%', border:'none', cursor:'pointer',
-        background:'#2C6FED', color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0,
-      }}>
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
-        </svg>
-      </button>
+    <form onSubmit={e => { e.preventDefault(); void submit({ email, company_website: hp }) }} noValidate>
+      <label htmlFor={`${id}-email`} className="field-label">Newsletter — monthly, no spam</label>
+      <div style={{ display: 'flex', gap: 8 }}>
+        <input
+          id={`${id}-email`} type="email" inputMode="email" autoComplete="email" required value={email}
+          onChange={e => setEmail(e.target.value)} placeholder="you@email.com" className="field"
+          style={{ borderRadius: 100, minHeight: 44 }} aria-invalid={status === 'error' || undefined}
+        />
+        <button type="submit" disabled={status === 'sending'} aria-label="Subscribe to the newsletter" className="btn-primary" style={{ width: 44, minHeight: 44, padding: 0, flexShrink: 0 }}>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+      </div>
+      <div className="hp-field" aria-hidden="true"><input tabIndex={-1} autoComplete="off" value={hp} onChange={e => setHp(e.target.value)} /></div>
+      <p aria-live="polite" style={{ fontSize: 13, color: '#fca5a5', marginTop: 6, minHeight: 0 }}>{status === 'error' ? error : ''}</p>
     </form>
   )
 }

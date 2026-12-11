@@ -1,47 +1,35 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { checkRateLimit, bodyTooLarge } from '@/lib/api-utils'
-import nodemailer from 'nodemailer'
+import type { NextRequest } from 'next/server'
+import { readForm, clean, isEmail, sendMail, rowsHtml, rowsText, json } from '@/lib/api-utils'
 
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get('x-forwarded-for') ?? 'unknown'
-  if (!checkRateLimit(ip)) return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
+  const r = await readForm(req)
+  if ('res' in r) return r.res
+  const b = r.body
+  const name = clean(b.name, 100)
+  const email = clean(b.email, 254)
+  const phone = clean(b.phone, 40)
+  const service = clean(b.service, 80)
+  const budget = clean(b.budget, 60)
+  const message = clean(b.message, 4000, true)
 
-  const raw = await req.text()
-  if (bodyTooLarge(raw)) return NextResponse.json({ error: 'Body too large' }, { status: 413 })
+  const errors: Record<string, string> = {}
+  if (name.length < 2) errors.name = 'Please enter your name.'
+  if (!isEmail(email)) errors.email = 'Please enter a valid email address.'
+  if (message.length < 10) errors.message = 'Please tell us a little about your project (at least 10 characters).'
+  if (Object.keys(errors).length) return json({ error: 'Please check the highlighted fields.', fields: errors }, 400)
 
-  let body: Record<string, string>
-  try { body = JSON.parse(raw) } catch { return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 }) }
-
-  const { name, email, service, budget, message } = body
-  if (!name || !email || !message) return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
-
+  const rows: [string, string][] = [['Name', name], ['Email', email], ['Phone / WhatsApp', phone], ['Service', service], ['Budget', budget], ['Message', message]]
   try {
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST ?? 'smtp.gmail.com',
-      port: Number(process.env.SMTP_PORT ?? 587),
-      secure: false,
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-    })
-
-    await transporter.sendMail({
-      from: `"Alffy Website" <${process.env.SMTP_USER}>`,
-      to: 'contact@alfinega.com',
+    await sendMail({
+      fromName: 'Alffy Website',
       replyTo: email,
       subject: `New enquiry from ${name} — ${service || 'General'}`,
-      html: `
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Service:</strong> ${service || 'Not specified'}</p>
-        <p><strong>Budget:</strong> ${budget || 'Not specified'}</p>
-        <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
-      `,
+      html: rowsHtml('New contact form enquiry', rows),
+      text: rowsText(rows),
     })
-
-    return NextResponse.json({ success: true })
+    return json({ success: true })
   } catch (err) {
     console.error('Contact email error:', err)
-    return NextResponse.json({ error: 'Failed to send message' }, { status: 500 })
+    return json({ error: 'We could not send your message. Please email or WhatsApp us instead.' }, 502)
   }
 }

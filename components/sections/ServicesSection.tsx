@@ -36,11 +36,11 @@ function Row({ s, i }: { s: typeof SERVICES[0]; i: number }) {
       onMouseLeave={() => setHov(false)}
     >
       <div style={{ display:'flex', alignItems:'center', gap:20 }}>
-        <span style={{ fontFamily:"'JetBrains Mono',monospace", fontSize:11, color:'#6A6A8A', width:24, flexShrink:0 }}>{s.n}</span>
-        <span style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:'clamp(1.1rem,2.5vw,1.6rem)', color: hov ? '#2C6FED' : '#E4E4F0', transition:'color 0.2s' }}>{s.title}</span>
+        <span style={{ fontFamily:"var(--font-mono), monospace", fontSize:11, color:'#7E7EA2', width:24, flexShrink:0 }}>{s.n}</span>
+        <span style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:700, fontSize:'clamp(1.1rem,2.5vw,1.6rem)', color: hov ? '#2C6FED' : '#E4E4F0', transition:'color 0.2s' }}>{s.title}</span>
       </div>
       <div style={{ display:'flex', alignItems:'center', gap:20 }}>
-        <span style={{ fontFamily:"'Outfit',sans-serif", fontSize:13, color:'#6A6A8A', display:'none' }} className="md:block">{s.tagline}</span>
+        <span style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:13, color:'#7E7EA2', display:'none' }} className="md:block">{s.tagline}</span>
         <div style={{ width:32, height:32, borderRadius:'50%', border:`1px solid ${hov ? '#2C6FED' : '#1C1C34'}`, display:'flex', alignItems:'center', justifyContent:'center', transition:'all 0.3s', background: hov ? 'rgba(44,111,237,0.1)' : 'transparent', flexShrink:0 }}>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
             <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke={hov ? '#2C6FED' : '#666'} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -53,19 +53,19 @@ function Row({ s, i }: { s: typeof SERVICES[0]; i: number }) {
 
 export default function ServicesSection() {
   return (
-    <section style={{ maxWidth:1440, margin:'0 auto', padding:'100px 40px' }}>
+    <section style={{ maxWidth:1440, margin:'0 auto', padding:'100px var(--gutter)' }}>
       <div style={{ display:'flex', flexWrap:'wrap', alignItems:'flex-end', justifyContent:'space-between', gap:24, marginBottom:56 }}>
         <div>
-          <p style={{ fontFamily:"'JetBrains Mono',monospace", fontSize:11, color:'#6A6A8A', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12 }}>02 / What We Do</p>
-          <h2 style={{ fontFamily:"'Syne',sans-serif", fontWeight:800, fontSize:'clamp(2.2rem,5vw,4.5rem)', lineHeight:0.95, letterSpacing:'-0.025em', color:'#E4E4F0' }}>
+          <p style={{ fontFamily:"var(--font-mono), monospace", fontSize:11, color:'#7E7EA2', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12 }}>02 / What We Do</p>
+          <h2 style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:800, fontSize:'clamp(2.2rem,5vw,4.5rem)', lineHeight:0.95, letterSpacing:'-0.025em', color:'#E4E4F0' }}>
             6 services.<br /><span style={{ color:'#2C6FED' }}>One team.</span>
           </h2>
         </div>
         <div style={{ maxWidth:340 }}>
-          <p style={{ fontFamily:"'Outfit',sans-serif", fontSize:15, color:'#8A8AAA', lineHeight:1.7, marginBottom:16 }}>
+          <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:15, color:'#8A8AAA', lineHeight:1.7, marginBottom:16 }}>
             Comprehensive digital solutions from one expert agency. No outsourcing, no middlemen — just craft.
           </p>
-          <Link href="/services" style={{ fontFamily:"'Syne',sans-serif", fontWeight:600, fontSize:13, color:'#2C6FED', textDecoration:'none', display:'inline-flex', alignItems:'center', gap:6 }}>
+          <Link href="/services" style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:600, fontSize:13, color:'var(--blue-bright)', textDecoration:'none', display:'inline-flex', alignItems:'center', gap:6 }}>
             View all services
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </Link>

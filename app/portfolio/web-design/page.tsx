@@ -1,8 +1,15 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import PageHero from '@/components/sections/PageHero'
+import ProjectCard from '@/components/work/ProjectCard'
+import { PROJECTS } from '@/lib/projects'
 
-export const metadata: Metadata = { title: 'Web Design Portfolio' }
+export const metadata: Metadata = pageMeta({
+  path: '/portfolio/web-design',
+  title: 'Web Design Portfolio',
+  description: 'Websites designed and built by Alffy (Alfinega) for schools, NGOs and businesses in Uganda.',
+})
 
 export default function Page() {
   return (
@@ -14,10 +21,14 @@ export default function Page() {
         variant="portfolio-web"
         height="42vh"
       />
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '48px 40px 80px' }}>
-        <Link href="/portfolio" style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#6A6A8A', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 24 }}>← All work</Link>
-        <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: 16, color: '#8A8AAA', maxWidth: 500, lineHeight: 1.75, marginBottom: 32 }}>These projects are part of our full portfolio. View the complete portfolio to see all live work.</p>
-        <Link href="/portfolio" style={{ padding: '12px 28px', borderRadius: 100, background: 'linear-gradient(135deg,#2C6FED,#1A52C4)', color: '#fff', fontFamily: "'Syne',sans-serif", fontWeight: 600, fontSize: 13, textDecoration: 'none' }}>View all projects</Link>
+      <div className="container" style={{ maxWidth: 1200, paddingTop: 48, paddingBottom: 80 }}>
+        <Link href="/portfolio" style={{ fontFamily: "var(--font-mono), monospace", fontSize: 12, color: 'var(--text-dimmer)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 28 }}>← All work</Link>
+        <div className="work-grid">
+          {PROJECTS.map(p => <ProjectCard key={p.slug} p={p} headingLevel={2} />)}
+        </div>
+        <div style={{ marginTop: 56, textAlign: 'center' }}>
+          <Link href="/contact" className="btn-primary" style={{ minHeight: 52, padding: '0 32px' }}>Start your website</Link>
+        </div>
       </div>
     </div>
   )

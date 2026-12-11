@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/site'
 import { HoverBlogCard } from '@/components/ui/HoverCard'
 import NewsletterForm from '@/components/ui/NewsletterForm'
 import PageHero from '@/components/sections/PageHero'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/blog',
   title: 'Blog',
   description: 'Insights on web design, SEO, branding, and digital marketing from Alffy (Alfinega) in Kampala, Uganda.',
-}
+})
 
 const POSTS = [
   { slug:'why-your-ugandan-business-needs-a-website', title:'Why Your Ugandan Business Needs a Website in 2026', date:'June 2026', tag:'Web Design', tagColor:'#2C6FED', tagBorder:'rgba(44,111,237,0.4)', read:'5 min', desc:'Still relying on Facebook or WhatsApp? Here is what you are losing — and what a proper website changes.' },
@@ -26,17 +28,17 @@ export default function BlogPage() {
         subtitle="Practical articles on web design, SEO, branding, and digital marketing, written for Ugandan and East African businesses."
         variant="blog-hub"
       />
-      <div style={{ maxWidth:1100, margin:'0 auto', padding:'56px 40px 80px' }}>
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(320px,1fr))', gap:16, marginBottom:64 }}>
+      <div style={{ maxWidth:1100, margin:'0 auto', padding:'56px var(--gutter) 80px' }}>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(320px,100%),1fr))', gap:16, marginBottom:64 }}>
           {POSTS.map(p => (
             <HoverBlogCard key={p.slug} href={`/blog/${p.slug}`} tag={p.tag} tagColor={p.tagColor} tagBorder={p.tagBorder} readtime={p.read} title={p.title} desc={p.desc} date={p.date} />
           ))}
         </div>
-        <div style={{ padding:'40px', border:'1px solid #1C1C34', borderRadius:20, background:'#0A0A16' }}>
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))', gap:32, alignItems:'center' }}>
+        <div style={{ padding:'clamp(24px,5vw,40px)', border:'1px solid #1C1C34', borderRadius:20, background:'#0A0A16' }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(260px,100%),1fr))', gap:32, alignItems:'center' }}>
             <div>
-              <p style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:20, color:'#E4E4F0', marginBottom:8 }}>Stay in the loop</p>
-              <p style={{ fontFamily:"'Outfit',sans-serif", fontSize:14, color:'#8A8AAA', lineHeight:1.7 }}>Monthly articles on design, SEO, and digital marketing for East African businesses. No spam.</p>
+              <p style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:700, fontSize:20, color:'#E4E4F0', marginBottom:8 }}>Stay in the loop</p>
+              <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:14, color:'#8A8AAA', lineHeight:1.7 }}>Monthly articles on design, SEO, and digital marketing for East African businesses. No spam.</p>
             </div>
             <NewsletterForm />
           </div>

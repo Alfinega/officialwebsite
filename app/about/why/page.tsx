@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import PageHero from '@/components/sections/PageHero'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/about/why',
   title: 'Why Alffy',
   description: 'What makes Alffy different from other digital agencies in Uganda and East Africa.',
-}
+})
 
 const REASONS = [
   { n: '01', title: 'We are based here, not abroad', body: 'We understand the Ugandan internet landscape — how people browse on mobile data, which payment systems work, what copy resonates in the local market. An agency in London does not know this. We do.' },
@@ -27,21 +29,21 @@ export default function WhyPage() {
         subtitle="Most agency failures come from the same three places: overpromising, outsourcing, and disappearing after payment. We have built Alffy around avoiding all three."
         variant="about-why"
       />
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '56px 40px 80px' }}>
+      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '56px var(--gutter) 80px' }}>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 14, marginBottom: 64 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: 14, marginBottom: 64 }}>
           {REASONS.map(r => (
             <div key={r.n} style={{ padding: '24px 26px 28px', border: '1px solid #1C1C34', borderRadius: 16, background: '#0A0A16' }}>
-              <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, color: '#2C6FED', display: 'block', marginBottom: 12 }}>{r.n}</span>
-              <p style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: 15, color: '#E4E4F0', marginBottom: 10 }}>{r.title}</p>
-              <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: 13, color: '#8A8AAA', lineHeight: 1.8 }}>{r.body}</p>
+              <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: 10, color: 'var(--blue-bright)', display: 'block', marginBottom: 12 }}>{r.n}</span>
+              <p style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 700, fontSize: 15, color: '#E4E4F0', marginBottom: 10 }}>{r.title}</p>
+              <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 13, color: '#8A8AAA', lineHeight: 1.8 }}>{r.body}</p>
             </div>
           ))}
         </div>
 
         <div style={{ textAlign: 'center', padding: '48px 0', borderTop: '1px solid #1C1C34' }}>
-          <p style={{ fontFamily: "'Outfit',sans-serif", fontSize: 16, color: '#8A8AAA', marginBottom: 24 }}>Ready to see the difference?</p>
-          <Link href="/contact" style={{ padding: '14px 36px', borderRadius: 100, background: 'linear-gradient(135deg,#2C6FED,#1A52C4)', color: '#fff', fontFamily: "'Syne',sans-serif", fontWeight: 600, fontSize: 14, textDecoration: 'none' }}>Start a project</Link>
+          <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 16, color: '#8A8AAA', marginBottom: 24 }}>Ready to see the difference?</p>
+          <Link href="/contact" style={{ padding: '14px 36px', borderRadius: 100, background: 'linear-gradient(135deg,#2C6FED,#1A52C4)', color: '#fff', fontFamily: "var(--font-syne), sans-serif", fontWeight: 600, fontSize: 14, textDecoration: 'none' }}>Start a project</Link>
         </div>
       </div>
     </div>

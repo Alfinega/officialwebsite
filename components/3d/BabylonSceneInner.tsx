@@ -41,7 +41,7 @@ function SceneContent({ variant }: { variant: SceneVariant }) {
 
 export default function BabylonSceneInner({ variant }: { variant: SceneVariant }) {
   return (
-    <Engine antialias adaptToDeviceRatio style={{ width: '100%', height: '100%', display: 'block' }}>
+    <Engine antialias adaptToDeviceRatio renderOptions={{ whenVisibleOnly: true }} style={{ width: '100%', height: '100%', display: 'block' }} aria-hidden="true" tabIndex={-1}>
       <Scene clearColor={new Color4(0, 0, 0, 0)}>
         <SceneContent variant={variant} />
       </Scene>

@@ -1,14 +1,9 @@
-'use client'
-
 // PageHero — shared 3D header component for all non-home pages.
 // Height is capped via min(Xvh, Ypx) so the Engine canvas height chain stays
 // valid (always a concrete pixel value) while never ballooning into a huge
 // mostly-empty section on tall/narrow viewports. Never use min-h-* here.
 
-import dynamic from 'next/dynamic'
-import type { SceneVariant } from '@/components/3d/BabylonHero'
-
-const BabylonHero = dynamic(() => import('@/components/3d/BabylonHero'), { ssr: false, loading: () => null })
+import BabylonHero, { type SceneVariant } from '@/components/3d/BabylonHero'
 
 interface PageHeroProps {
   eyebrow: string
@@ -23,7 +18,8 @@ export default function PageHero({ eyebrow, title, subtitle, variant = 'home', h
     <section
       style={{
         height: `min(${height}, 560px)`,
-        minHeight: 320,
+        minHeight: 360,
+        paddingTop: 'var(--nav-h)',
         position: 'relative',
         overflow: 'hidden',
         background: '#04040C',
@@ -60,11 +56,11 @@ export default function PageHero({ eyebrow, title, subtitle, variant = 'home', h
       <div style={{
         position: 'relative', zIndex: 10,
         width: '100%', maxWidth: 1200, margin: '0 auto',
-        padding: '0 40px 48px',
+        padding: '0 var(--gutter) 48px',
       }}>
         <p
           style={{
-            fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#2C6FED',
+            fontFamily: "var(--font-mono), monospace", fontSize: 11, color: 'var(--blue-bright)',
             textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 12,
             opacity: 0, animation: 'fadeIn 0.8s 0.1s forwards',
           }}
@@ -73,7 +69,7 @@ export default function PageHero({ eyebrow, title, subtitle, variant = 'home', h
         </p>
         <h1
           style={{
-            fontFamily: "'Syne',sans-serif", fontWeight: 800,
+            fontFamily: "var(--font-syne), sans-serif", fontWeight: 800,
             fontSize: 'clamp(2rem,5.5vw,4.2rem)',
             lineHeight: 0.95, letterSpacing: '-0.03em',
             color: '#E4E4F0', marginBottom: subtitle ? 16 : 0,
@@ -85,8 +81,8 @@ export default function PageHero({ eyebrow, title, subtitle, variant = 'home', h
         {subtitle && (
           <p
             style={{
-              fontFamily: "'Outfit',sans-serif", fontSize: 16, color: '#8A8AAA',
-              maxWidth: 520, lineHeight: 1.7, fontWeight: 300,
+              fontFamily: "var(--font-outfit), sans-serif", fontSize: 'clamp(15px, 1.6vw, 17px)', color: 'var(--text-soft)',
+              maxWidth: 560, lineHeight: 1.7, fontWeight: 300,
               opacity: 0, animation: 'fadeUp 1s 0.38s cubic-bezier(0.16,1,0.3,1) forwards',
             }}
           >

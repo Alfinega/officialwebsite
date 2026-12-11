@@ -1,0 +1,45 @@
+/**
+ * ProjectCard — portfolio card with a browser-frame preview.
+ * Server component (no JS). Shows project.image when set; otherwise draws a
+ * lightweight mock of the site's hero in the project's accent colour.
+ */
+import Image from 'next/image'
+import type { Project } from '@/lib/projects'
+import { hostOf } from '@/lib/projects'
+
+export default function ProjectCard({ p, headingLevel = 3 }: { p: Project; headingLevel?: 2 | 3 }) {
+  const H = headingLevel === 2 ? 'h2' : 'h3'
+  return (
+    <article className="work-card">
+      <a href={p.url} target="_blank" rel="noopener noreferrer" className="work-frame">
+        <span className="sr-only">{p.name} website (opens in a new tab): </span>
+        <div className="work-bar" aria-hidden="true">
+          <span /><span /><span />
+          <em>{hostOf(p.url)}</em>
+        </div>
+        <div className="work-shot" style={{ ['--accent' as string]: p.accent }}>
+          {p.image ? (
+            <Image src={p.image} alt={`Homepage of ${p.name}`} fill sizes="(max-width: 700px) 100vw, 33vw" style={{ objectFit: 'cover', objectPosition: 'top' }} />
+          ) : (
+            <div className="work-mock" aria-hidden="true">
+              <div className="work-mock-nav"><b /><i /><i /><i /></div>
+              <p className="work-mock-kicker">{p.sector}</p>
+              <p className="work-mock-title">{p.name}</p>
+              <div className="work-mock-cta"><b /><i /></div>
+              <div className="work-mock-grid"><i /><i /><i /></div>
+            </div>
+          )}
+          <span className="work-visit">Visit site ↗</span>
+        </div>
+      </a>
+      <div style={{ padding: '18px 20px 22px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+          {[p.sector, ...p.tags].map(t => <span key={t} className="chip">{t}</span>)}
+        </div>
+        <H style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700, fontSize: 18, color: 'var(--text)', marginBottom: 4 }}>{p.name}</H>
+        <p style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 11, color: 'var(--text-dimmer)', marginBottom: 10, letterSpacing: '0.04em' }}>{p.location}</p>
+        <p style={{ fontSize: 14.5, color: 'var(--text-faint)', lineHeight: 1.65 }}>{p.desc}</p>
+      </div>
+    </article>
+  )
+}
