@@ -100,3 +100,8 @@ fontFamily: "'Syne', sans-serif"
 | `--blue` | `#2C6FED` | Primary accent |
 | `--blue-dim` | `#1A52C4` | Darker accent / gradients |
 | `--gold` | `#D4A843` | Secondary accent |
+
+---
+
+## AMENDMENT — 2026-12-11 (DEC-003)
+Inline style objects cannot express breakpoints, hover or focus. From 2026-12-11, anything responsive or interactive, and every reusable element (buttons, form fields, navigation, cards, section headings), is a class in `app/globals.css`. One-off inline layout may stay. Fonts are always `var(--font-syne|outfit|mono)`, never literal names. New tokens: `--text-soft` #9A9ABB, `--text-dimmer` #7E7EA2 (was #6A6A8A, failed AA), `--blue-bright` #4C86F2 for small blue text, `--gutter` clamp(16px, 5vw, 40px), `--nav-h` 68px. See `brain/ARCHITECTURE.md` → Styling.
