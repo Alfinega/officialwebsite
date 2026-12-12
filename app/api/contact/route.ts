@@ -1,5 +1,6 @@
 import type { NextRequest } from 'next/server'
-import { readForm, clean, isEmail, sendMail, rowsHtml, rowsText, json } from '@/lib/api-utils'
+import { readForm, clean, isEmail, deliver, rowsHtml, rowsText, json } from '@/lib/api-utils'
+import { contactThankYou } from '@/lib/email-templates'
 
 export async function POST(req: NextRequest) {
   const r = await readForm(req)
@@ -19,17 +20,14 @@ export async function POST(req: NextRequest) {
   if (Object.keys(errors).length) return json({ error: 'Please check the highlighted fields.', fields: errors }, 400)
 
   const rows: [string, string][] = [['Name', name], ['Email', email], ['Phone / WhatsApp', phone], ['Service', service], ['Budget', budget], ['Message', message]]
-  try {
-    await sendMail({
-      fromName: 'Alffy Website',
-      replyTo: email,
-      subject: `New enquiry from ${name} — ${service || 'General'}`,
-      html: rowsHtml('New contact form enquiry', rows),
-      text: rowsText(rows),
-    })
-    return json({ success: true })
-  } catch (err) {
-    console.error('Contact email error:', err)
-    return json({ error: 'We could not send your message. Please email or WhatsApp us instead.' }, 502)
-  }
+  // CHG-2026-12-13-01 — team notification + thank-you to the sender, sent together.
+  const ok = await deliver('contact', {
+    fromName: 'Alffy Website',
+    replyTo: email,
+    subject: `New enquiry from ${name} — ${service || 'General'}`,
+    html: rowsHtml('New contact form enquiry', rows),
+    text: rowsText(rows),
+  }, { to: email, ...contactThankYou({ name, email, phone, service, budget, message }) })
+  if (ok) return json({ success: true })
+  return json({ error: 'We could not send your message. Please email or WhatsApp us instead.' }, 502)
 }

@@ -145,3 +145,16 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 - **Risks:** R-23 (sender domain verification, password exposure). R-10 amended.
 - **Verification:** VER-2026-12-12-07.
 - **Unresolved:** live send not tested; env vars only reach a deployment built after 2026-12-12 ~20:00 EAT, pushed directly to `alffy` on CEO instruction (DEC-019); the push triggers the production deployment that picks them up.
+
+### CHG-2026-12-13-01 — Thank-you auto-replies for every form; mail diagnostics
+- Requested by CEO (2026-12-13): "I am not receiving emails from the forms … I need immediately when a user fills in a form to be replied with a thank you email in relation to which form he filled in and the information filled in."
+- **Investigation (before code):** Gmail (alffy.alfinega@gmail.com, which receives the Namecheap forwards) has **no** form email ever — no notification, no bounce, no spam. The `contact@` forward itself works (an outside email to contact@alfinega.com arrived 2026-09-04). Namecheap DNS has the SMTP2GO records (`s821337._domainkey`, `em821337`, `link` CNAMEs); no MX records (mail = Namecheap Email Forwarding, SPF `include:spf.efwd.registrar-servers.com`). Vercel runtime logs for yesterday are gone (Hobby keeps 1 hour). A live test on the deployed code then succeeded end to end (VER-2026-12-13-01), so delivery has worked since CHG-2026-12-12-11; the notifications land in Gmail's Updates tab. The old code also logged errors without SMTP detail.
+- **Files:** `lib/api-utils.ts` (`deliver()` sends team notification + auto-reply together with `Promise.allSettled`; `sendAutoReply()`; SMTP connect/greeting/socket timeouts; `[mail]` success/failure logs with SMTP code, command, response and names of missing settings — never values), `lib/email-templates.ts` (new: `contactThankYou`, `newsletterThankYou`, `auditThankYou`; table layout, inline CSS, plain-text twin, every user value escaped, long text clipped at 1,500 chars), `lib/time.ts` (new: Kampala time "13 Dec 2026, 09:41 EAT"), `app/api/contact/route.ts`, `app/api/newsletter/route.ts`, `app/api/audit/route.ts`.
+- **Behaviour:** visitor gets a thank-you specific to the form (enquiry / newsletter welcome / audit request) with a "What you sent us" table and next steps; `Reply-To` is the team inbox; headers `Auto-Submitted: auto-replied`. The request returns success when the team notification is accepted; a failed thank-you is logged only (DEC-020).
+- **Risks:** R-24 (auto-reply abuse). **Verification:** VER-2026-12-13-01.
+
+### CHG-2026-12-13-02 — Contact page: map and social sections
+- Requested by CEO (2026-12-13): "Add map and social sections on the contact page".
+- **Files:** `app/contact/page.tsx` (section "Find us": Google Maps embed of "Makindye, Kampala, Uganda", lazy-loaded, 280–480 px tall, "Open in Google Maps" + call buttons; section "Follow us": cards for Instagram, Facebook, X, LinkedIn, WhatsApp with handle and one-line purpose), `lib/socials.ts` (new: social list moved out of the footer so footer and contact page share one source), `components/layout/Footer.tsx` (imports it), `app/globals.css` (card hover/focus, reduced-motion).
+- **Not added:** a street address (none on record) and TikTok (profile URL not on record) — T-25.
+- **Risks:** R-25. **Verification:** VER-2026-12-13-01.

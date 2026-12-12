@@ -98,3 +98,16 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Live email send from /api/contact, /api/newsletter, /api/audit → NOT VERIFIED (sandbox cannot reach SMTP; needs a deployment with the new variables — T-12).
 - SMTP2GO sender-domain verification for alfinega.com → NOT VERIFIED (R-23).
 - GitHub CI on the push to `alffy` → NOT VERIFIED at time of writing.
+
+### VER-2026-12-13-01 — Auto-replies and contact page (CHG-2026-12-13-01/02)
+- `npx tsc --noEmit -p .` → VERIFIED (pass).
+- `next build --webpack` with offline font files (Google Fonts host blocked in sandbox; local font mock not committed) → VERIFIED (pass; `/contact` static, three API routes dynamic).
+- End-to-end, local `next start` + local SMTP server with AUTH: POST /api/contact, /api/newsletter, /api/audit → VERIFIED: each returns 200 and produces **two** messages — team notification to CONTACT_TO (Reply-To = visitor) and thank-you to the visitor (From "Alffy (Alfinega)" <SMTP_FROM>, Reply-To = team, Auto-Submitted header). `<script>` typed in the message arrives escaped. Invalid fields → 400 with field errors; foreign Origin → 403.
+- Failure path (SMTP server stopped) → VERIFIED: 502 to the visitor; log lines `[mail] newsletter team notification failed {"code":"ESOCKET","command":"CONN",…,"missing":[]}`.
+- Email rendering screenshots (640 px desktop, 390 px phone) → VERIFIED readable layout.
+- Contact page 1440 / 390 / 360 px → VERIFIED: map inside the column (first attempt FAILED at 390 px — `aspect-ratio` + `min-height` widened the box to 640 px; fixed with a clamped height), social cards one row on desktop, one column on phone, no horizontal overflow; footer social icons unchanged.
+- axe serious/critical on /contact → first run FAILED (`label-content-name-mismatch` ×5 on the new cards; fixed by removing aria-label and adding hidden "(opens in a new tab)"); rerun VERIFIED 0 from this change; 1 pre-existing on `.fab-wa` (R-25).
+- Map tiles → NOT VERIFIED in sandbox (google.com blocked); check on the live site.
+- Live delivery on the **currently deployed** code (3402be9, team notification only): POST https://alffy.alfinega.com/api/newsletter from a Vercel Sandbox (iad1, egress limited to alffy.alfinega.com), Origin https://alffy.alfinega.com, at 2026-12-12 21:29 UTC → HTTP 200 in 1.7 s; message "New newsletter subscriber: alffy.alfinega@gmail.com" from contact@alfinega.com arrived in Gmail (alffy.alfinega@gmail.com, via the Namecheap forward) within a minute → VERIFIED. Gmail filed it under **Updates**, not Primary.
+- Conclusion: since CHG-2026-12-12-11 the SMTP2GO path works end to end. Earlier misses are explained by (a) submissions before that deploy (no env vars, invalid sender) and/or (b) notifications landing in the Gmail Updates tab. No production log exists for older attempts (Hobby: 1 h).
+- Auto-replies on production → NOT VERIFIED until this commit is deployed.

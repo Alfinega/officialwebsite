@@ -72,3 +72,9 @@ Placed next to web design; later services renumbered. Priced by fixed quote afte
 - A branch `fix/smtp2go-sender` was also pushed during an interrupted attempt; it holds an earlier version of this commit and is superseded by `alffy`.
 
 > Amendment 2026-12-12 to DEC-019: the superseded branch `fix/smtp2go-sender` was deleted from GitHub on CEO instruction. `git ls-remote origin 'refs/heads/fix/*'` → no branches — VERIFIED. All of CHG-2026-12-12-11 lives on `alffy` (02933f5).
+
+### DEC-020 — 2026-12-13 — How auto-replies are sent
+- Sent from the same SMTP2GO transport and sender (`SMTP_FROM`) as team notifications, in parallel, so the visitor's wait does not double.
+- Success of the form = team notification accepted. If only the thank-you fails, the visitor still sees success (their enquiry reached us) and the failure is logged.
+- Content repeats exactly what was submitted (escaped, clipped at 1,500 chars) — no promises beyond what the pages already state (reply within one working day; fixed UGX quotes; free audit, no invoice). No delivery date is promised for the audit.
+- Footer of every auto-reply says it is a one-time message and to ignore it if the address was not theirs (abuse mitigation, R-24).

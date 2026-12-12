@@ -50,3 +50,11 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 - `alfinega.com` must be a verified sender domain in SMTP2GO (SPF/DKIM CNAMEs at Namecheap DNS), or SMTP2GO rejects mail from `contact@alfinega.com`. Not checked — NOT VERIFIED. Severity: High until checked (forms silently fail; users see an error).
 - The SMTP2GO password was shared in a chat screenshot and is short/guessable. Rotate it in SMTP2GO, then update `SMTP_PASS` in Vercel. Severity: Medium. OPEN.
 - SMTP user rate limit is "Unlimited (default)"; abuse protection relies on the form guards and T-05.
+
+### R-24 — 2026-12-13 — Auto-replies can be triggered to any address
+- Anyone can type someone else's email into a form and make the site send that person a message containing text they wrote (message field). Mitigations in place: origin check, honeypot, per-instance rate limit (6/min/IP), HTML escaping, 1,500-char clip, one-time wording, `Auto-Submitted` header. Not enough against a determined script: T-05 (Vercel Firewall rate limit on `/api/*`) is now **High** priority; consider Vercel BotID on the three form routes. OPEN.
+
+### R-25 — 2026-12-13 — Contact page map and accessibility notes
+- The Google Maps embed is a third-party frame (Google may set cookies when it loads). It only loads lazily when scrolled near. Mention it in the privacy policy if the policy lists third parties. OPEN.
+- The map shows the Makindye area, not a precise location (no street address on record). OPEN until the CEO confirms (T-25).
+- Pre-existing, not from this change: axe flags `label-content-name-mismatch` on the floating WhatsApp button (`.fab-wa`) — its aria-label does not contain its visible "Chat with us". OPEN.

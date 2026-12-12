@@ -533,3 +533,9 @@ body[data-cookie-open="true"] .fab-wa { bottom: calc(var(--cookie-h, 150px) + 28
 .prose li:has(> .task-box) { list-style: none; margin-left: -1.3em; display: flex; gap: 10px; align-items: baseline; }
 .task-box { flex-shrink: 0; width: 16px; height: 16px; border: 1.5px solid var(--blue-bright); border-radius: 4px; transform: translateY(2px); }
 .task-box[data-checked="true"] { background: var(--blue-bright); }
+
+/* CHG-2026-12-13-02 — contact page social cards */
+.contact-social-card { transition: border-color .2s ease, transform .2s ease, background .2s ease; }
+.contact-social-card:hover { border-color: rgba(44,111,237,0.55) !important; background: #0D0D1D !important; transform: translateY(-2px); }
+.contact-social-card:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .contact-social-card, .contact-social-card:hover { transition: none; transform: none; } }

@@ -49,3 +49,8 @@ Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
 - In SMTP2GO → Sending → Verified Senders: verify domain `alfinega.com` and add its DNS records at Namecheap (R-23).
 - Rotate the SMTP2GO user password; update `SMTP_PASS` in Vercel; redeploy.
 - Then do T-12 (test each form).
+
+### T-25 — 2026-12-13 — Owner: details for the contact page
+- Give a street address or Google Maps business link if the map should show the exact office; otherwise it stays on "Makindye, Kampala".
+- Send the TikTok profile URL (and any YouTube) to add to the social section and footer (`lib/socials.ts`).
+- T-05 (Vercel Firewall rate limit on /api/*) raised to High because of auto-replies (R-24).

@@ -49,3 +49,5 @@ Next.js 16.5.1 (App Router, Turbopack) · React 19.2 · TypeScript 6 · Tailwind
 > Amendment 2026-12-12 (CHG-2026-12-12-09): site now lists 8 services; Service 06 = Event Coverage & Live Streaming, 07 = Architectural Visualisation, 08 = Cybersecurity & Data. Blog has 25 posts.
 
 > Amendment 2026-12-12 (CHG-2026-12-12-11): form email configured for SMTP2GO in Vercel (6 env vars). Change pushed to `alffy` (DEC-019). Forms work once that deployment is live and `alfinega.com` is a verified sender in SMTP2GO (R-23, T-24).
+
+> Amendment 2026-12-13 (CHG-2026-12-13-01/02): every form now sends the visitor a form-specific thank-you email with a copy of what they sent; /contact has a map (Makindye, Kampala) and a social section. Form email to the team inbox verified live 2026-12-13 (lands in Gmail Updates tab) (VER-2026-12-13-01).

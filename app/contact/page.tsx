@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { pageMeta, SITE } from '@/lib/site'
 import ContactForm from '@/components/ui/ContactForm'
 import PageHero from '@/components/sections/PageHero'
+import { SOCIALS } from '@/lib/socials'
 
 export const metadata: Metadata = pageMeta({
   path: '/contact',
@@ -15,6 +16,31 @@ const ICONS: Record<string, React.ReactNode> = {
   Location: <><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0113 0c0 5.2-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></>,
   Response: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
 }
+
+// CHG-2026-12-13-02 — map and social sections.
+// Only the area is public (no street address on record), so the map shows Makindye, Kampala.
+const MAP_QUERY = 'Makindye, Kampala, Uganda'
+const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=14&output=embed`
+const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`
+
+/** Handle shown under each network name, derived from the profile URL. */
+function handle(label: string, href: string) {
+  if (label === 'WhatsApp') return SITE.phoneDisplay
+  const last = href.replace(/\/+$/, '').split('/').pop() || ''
+  return label === 'LinkedIn' ? `/company/${last}` : `@${last}`
+}
+
+const SOCIAL_BLURB: Record<string, string> = {
+  Instagram: 'Recent work and behind the scenes',
+  Facebook: 'News, offers and client launches',
+  X: 'Quick updates and tips',
+  LinkedIn: 'Company news and hiring',
+  WhatsApp: 'Fastest way to reach us',
+}
+
+const sectionTitle: React.CSSProperties = { fontFamily:"var(--font-syne), sans-serif", fontWeight:700, fontSize:'clamp(1.4rem, 2.6vw, 2rem)', color:'#fff', letterSpacing:'-0.01em', marginBottom:8 }
+const sectionLead: React.CSSProperties = { fontFamily:"var(--font-outfit), sans-serif", fontSize:15, color:'#9A9AB8', lineHeight:1.6, marginBottom:24, maxWidth:560 }
+const eyebrow: React.CSSProperties = { fontFamily:"var(--font-mono), monospace", fontSize:11, color:'var(--blue-bright)', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:10 }
 
 const INFO = [
   { label: 'Email',    value: SITE.email,                 href: `mailto:${SITE.email}` },
@@ -59,6 +85,53 @@ export default function ContactPage() {
             </a>
           </div>
         </div>
+
+        {/* Map — CHG-2026-12-13-02 */}
+        <section aria-labelledby="contact-map-h" style={{ marginTop:'clamp(56px,8vw,96px)' }}>
+          <p style={eyebrow}>Find us</p>
+          <h2 id="contact-map-h" style={sectionTitle}>Based in Makindye, Kampala.</h2>
+          <p style={sectionLead}>We meet clients across Kampala and work with businesses all over Uganda and East Africa. Call or WhatsApp before visiting so we can agree on a time and place.</p>
+          <div style={{ position:'relative', borderRadius:16, overflow:'hidden', border:'1px solid #1C1C34', background:'#0A0A16', width:'100%', height:'clamp(280px, 42vw, 480px)' }}>
+            <iframe
+              title="Map showing Makindye, Kampala, Uganda"
+              src={MAP_EMBED}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              style={{ position:'absolute', inset:0, width:'100%', height:'100%', border:0, filter:'grayscale(0.25) contrast(1.05)' }}
+            />
+          </div>
+          <div style={{ display:'flex', flexWrap:'wrap', gap:12, marginTop:16 }}>
+            <a href={MAP_LINK} target="_blank" rel="noopener noreferrer" className="btn-primary">Open in Google Maps</a>
+            <a href={`tel:${SITE.phoneE164}`} className="btn-ghost">Call {SITE.phoneDisplay}</a>
+          </div>
+        </section>
+
+        {/* Social — CHG-2026-12-13-02 */}
+        <section aria-labelledby="contact-social-h" style={{ marginTop:'clamp(56px,8vw,96px)' }}>
+          <p style={eyebrow}>Follow us</p>
+          <h2 id="contact-social-h" style={sectionTitle}>Find Alffy on social media.</h2>
+          <p style={sectionLead}>See new projects, tips and offers, or send us a message on the network you already use.</p>
+          <ul style={{ listStyle:'none', margin:0, padding:0, display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(200px,100%),1fr))', gap:14 }}>
+            {SOCIALS.map(s => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer"
+                  className="contact-social-card"
+                  style={{ display:'flex', alignItems:'center', gap:14, padding:'18px 20px', border:'1px solid #1C1C34', borderRadius:12, background:'#0A0A16', textDecoration:'none', height:'100%' }}>
+                  <span aria-hidden="true" style={{ width:44, height:44, borderRadius:12, display:'grid', placeItems:'center', background:'rgba(44,111,237,0.10)', color:'#fff', flexShrink:0 }}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d={s.d} /></svg>
+                  </span>
+                  <span style={{ minWidth:0 }}>
+                    <span style={{ display:'block', fontFamily:"var(--font-syne), sans-serif", fontWeight:600, fontSize:15, color:'#fff' }}>{s.label}</span>
+                    <span style={{ display:'block', fontFamily:"var(--font-outfit), sans-serif", fontSize:13, color:'var(--blue-bright)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{handle(s.label, s.href)}</span>
+                    <span style={{ display:'block', fontFamily:"var(--font-outfit), sans-serif", fontSize:12, color:'#8A8AAA', marginTop:2 }}>{SOCIAL_BLURB[s.label]}</span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </div>
   )
