@@ -78,3 +78,8 @@ Placed next to web design; later services renumbered. Priced by fixed quote afte
 - Success of the form = team notification accepted. If only the thank-you fails, the visitor still sees success (their enquiry reached us) and the failure is logged.
 - Content repeats exactly what was submitted (escaped, clipped at 1,500 chars) — no promises beyond what the pages already state (reply within one working day; fixed UGX quotes; free audit, no invoice). No delivery date is promised for the audit.
 - Footer of every auto-reply says it is a one-time message and to ignore it if the address was not theirs (abuse mitigation, R-24).
+
+### DEC-021 — 2026-12-13 — Location and social data sources
+- Business location, coordinates and hours come from the Google Business Profile (the listing Google shows customers), so the site and Google Maps agree. Displayed as "Barracks Drive, Makindye, Kampala": street from the profile, "Makindye" from the owner-stated locality already in `lib/site.ts`. If the profile changes, update `SITE.street/geo/hours/mapsUrl` in one place.
+- Social profiles live only in `lib/socials.ts` (icons) and `SITE.social` (schema sameAs). TikTok added from TikTok's own account emails, not from guesswork.
+- Abuse limits are done in code (recipient cap + link removal) because the firewall could not be configured from this session; they complement, not replace, a WAF rate limit.

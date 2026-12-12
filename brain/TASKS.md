@@ -57,3 +57,8 @@ Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
 
 ### T-26 — 2026-12-13 — Owner: Gmail filter for form emails
 - In Gmail (alffy.alfinega@gmail.com): filter `from:contact@alfinega.com to:contact@alfinega.com` → Never send to Spam, Always mark as important, Categorise as Primary, label "Website forms". Three test emails (2026-12-13 00:36 EAT, "Claude Test (please ignore)") can be deleted.
+
+- T-25 Contact page details — DONE 2026-12-13 (CHG-2026-12-13-03): location/hours from the Google Business Profile, TikTok @alffy.alfinega added.
+
+### T-27 — 2026-12-13 — Owner: enable the WAF rate limit (T-05)
+- Either re-authorise the Vercel connector in Claude with firewall access and ask Claude again, or in the Vercel dashboard → alffy → Firewall → Add rule: name "Form rate limit"; If Request Path is one of /api/contact, /api/newsletter, /api/audit AND Method equals POST; Then Rate Limit, fixed window 60 s, 10 requests, key IP, action 429; Publish.

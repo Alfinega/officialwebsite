@@ -18,6 +18,11 @@ export const SITE = {
   phoneE164: '+256747113059',
   whatsapp: '256747113059',
   locality: 'Makindye, Kampala',
+  // CHG-2026-12-13-03 — from the Google Business Profile "Alffy (Alfinega)" (Google Maps, checked 2026-12-13)
+  street: 'Barracks Drive',
+  geo: { lat: 0.2870913, lng: 32.5775217 },
+  mapsUrl: 'https://maps.google.com/maps?cid=1573173094512985203',
+  hours: { days: 'Mon–Fri', open: '08:00', close: '18:00', label: 'Mon–Fri, 8 am – 6 pm' },
   country: 'UG',
   founded: '2025-01-01',
   ga4: 'G-5EKJN7MWHC',
@@ -27,6 +32,8 @@ export const SITE = {
     facebook: 'https://www.facebook.com/alffyalfinega',
     x: 'https://x.com/Alffy_Alfinega',
     linkedin: 'https://www.linkedin.com/company/alfinega',
+    // CHG-2026-12-13-03 — handle @alffy.alfinega confirmed from TikTok's own account emails
+    tiktok: 'https://www.tiktok.com/@alffy.alfinega',
   },
   whatsappHref(text = "Hello Alffy, I'd like to discuss a project") {
     return `https://wa.me/${this.whatsapp}?text=${encodeURIComponent(text)}`

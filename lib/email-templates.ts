@@ -22,6 +22,16 @@ function clip(v: string, max = 1500) {
   return v.length > max ? `${v.slice(0, max)}…` : v
 }
 
+/**
+ * Links typed into the free-text message are not repeated in the visitor's copy (the team copy keeps them),
+ * so the form cannot be used to send someone a message with a link. CHG-2026-12-13-03
+ */
+function noLinks(v: string) {
+  return v.replace(/\b(?:https?:\/\/|www\.)\S+/gi, '[link removed]')
+    .replace(/(?<![@\w.-])[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,6}\/\S*/gi, '[link removed]')
+    .replace(/(?<![@\w.-])[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|info|biz|xyz|top|ru|cn|io|co|ug|ke|tz|me|app|site|online|link|click|shop|ly|gl|gg|to|tk|cc|ws|ng|za|in|be)(?:\/\S*)?\b/gi, '[link removed]')
+}
+
 function rowsBlock(rows: Row[]) {
   const tr = rows.filter(([, v]) => v).map(([k, v]) =>
     `<tr><td style="padding:10px 14px;border-top:1px solid ${LINE};color:${MUTED};font-size:13px;vertical-align:top;white-space:nowrap;width:1%">${escapeHtml(k)}</td>` +
@@ -68,16 +78,16 @@ function build(subject: string, o: Parameters<typeof layout>[0]): Email {
 
 /** Contact / project enquiry form (/contact). */
 export function contactThankYou(d: { name: string; email: string; phone: string; service: string; budget: string; message: string }): Email {
-  const first = escapeHtml(d.name.split(/\s+/)[0] || 'there')
+  const first = escapeHtml(noLinks(d.name).split(/\s+/)[0] || 'there')
   const topic = d.service && d.service !== 'Not sure yet' ? escapeHtml(d.service.toLowerCase()) : 'your project'
   return build(`Thanks, we've received your enquiry — ${SITE.shortName}`, {
     preheader: 'We reply within one working day.',
-    heading: `Thank you, ${d.name.split(/\s+/)[0] || 'there'}. We've got your enquiry.`,
+    heading: `Thank you, ${noLinks(d.name).split(/\s+/)[0] || 'there'}. We've got your enquiry.`,
     paragraphs: [
       `Hi ${first}, thanks for getting in touch about ${topic}. Your message is with our team and we'll reply within one working day.`,
       'Below is a copy of what you sent, so you have it for your records.',
     ],
-    rows: [['Name', d.name], ['Email', d.email], ['Phone / WhatsApp', d.phone], ['Service', d.service], ['Budget', d.budget], ['Message', d.message]],
+    rows: [['Name', noLinks(d.name)], ['Email', d.email], ['Phone / WhatsApp', d.phone], ['Service', d.service], ['Budget', d.budget], ['Message', noLinks(d.message)]],
     next: [
       'We read your message and check what you need.',
       'We reply with questions or a short call to understand the project.',

@@ -113,3 +113,12 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Auto-replies on production → NOT VERIFIED until this commit is deployed.
 
 > Amendment VER-2026-12-13-01 (live, after deploy dpl_63y8CPVP9ynRYAzeCzBVLf4gv4kG of ca060cc, READY): from a Vercel Sandbox, POST https://alffy.alfinega.com/api/contact, /api/newsletter, /api/audit with visitor email alffy.alfinega@gmail.com at 2026-12-12 21:36 UTC → all three HTTP 200. Within a minute Gmail held all **six** messages: team notifications "New enquiry from Claude Test (please ignore)…", "New newsletter subscriber…", "Free audit request: https://alffy.alfinega.com" and thank-yous "Thanks, we've received your enquiry — Alffy", "You're subscribed to the Alffy newsletter", "We've received your free website audit request — Alffy" → VERIFIED. Gmail sorted them into Updates / Promotions / Primary inconsistently (audit notification went to Promotions) → owner should add a Gmail filter (T-26). Runtime-log query for `[mail]` returned nothing in the window — log ingestion NOT VERIFIED.
+
+### VER-2026-12-13-02 — Location, TikTok, abuse limits (CHG-2026-12-13-03)
+- `npx tsc --noEmit -p .` and `next build --webpack` (offline fonts) → VERIFIED (pass).
+- Link removal unit check (node): "https://spam.example/win", "www.cheap-pills.top", "bit.ly/abc", "crypto.xyz" → "[link removed]"; "amina@example.com", "Ntinda. It sells bread.", "Version 2.0 … 1.5m" unchanged → VERIFIED.
+- Local SMTP end-to-end: 4 × POST /api/contact with the same visitor address and links in the message → 4 team notifications (links intact) + 3 thank-yous (links removed); log "[mail] contact: auto-reply skipped (recipient limit reached)" → VERIFIED.
+- /contact 1440 / 820 / 360 px → VERIFIED: no overflow; social cards 3×2 / 2×3 / 1×6; handles "@alffy.alfinega" (first attempt FAILED with "@@alffy.alfinega"; fixed); map iframe src uses the profile coordinates; schema openingHoursSpecification present; footer shows "Barracks Drive, Makindye, Kampala, Uganda" linking to the profile.
+- axe serious/critical → VERIFIED 0 on /contact (desktop, tablet, phone), / and /about (`.fab-wa` fixed).
+- Map tiles and live auto-reply limits → NOT VERIFIED in sandbox (google hosts blocked); check after deploy.
+- Vercel Firewall rule → BLOCKED (MCP 404 "Seawall Config not found … denied access").

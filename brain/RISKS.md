@@ -58,3 +58,6 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 - The Google Maps embed is a third-party frame (Google may set cookies when it loads). It only loads lazily when scrolled near. Mention it in the privacy policy if the policy lists third parties. OPEN.
 - The map shows the Makindye area, not a precise location (no street address on record). OPEN until the CEO confirms (T-25).
 - Pre-existing, not from this change: axe flags `label-content-name-mismatch` on the floating WhatsApp button (`.fab-wa`) — its aria-label does not contain its visible "Chat with us". OPEN.
+
+> Amendment 2026-12-13 (CHG-2026-12-13-03) to R-24: added per-recipient cap (3 thank-yous/hour/instance) and link removal in the visitor's copy. Remaining gap: limits are per serverless instance and the audit thank-you still names the submitted website; a WAF rate limit on POST /api/contact|newsletter|audit is still needed (T-05) — blocked from this session by Vercel MCP firewall permissions. Severity lowered to Medium. OPEN.
+> Amendment 2026-12-13 (CHG-2026-12-13-03) to R-25: map now pins the Google Business Profile location (precise-location item CLOSED); `.fab-wa` label mismatch FIXED (axe 0 on /, /about, /contact). Third-party Google Maps frame note remains OPEN.

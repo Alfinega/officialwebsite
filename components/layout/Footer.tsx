@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { SOCIALS } from '@/lib/socials'
+import { SITE } from '@/lib/site'
 import NewsletterForm from '@/components/ui/NewsletterForm'
 
 const SERVICES = [
@@ -49,7 +50,7 @@ export default function Footer() {
             </p>
             <a href="mailto:contact@alfinega.com" style={{ ...lnk, color:'var(--blue-bright)', display:'block', marginBottom:6 }}>contact@alfinega.com</a>
             <a href="tel:+256747113059" style={{ ...lnk, display:'block', marginBottom:6 }}>+256 747 113 059</a>
-            <p style={{ ...lnk, fontSize:12 }}>Makindye, Kampala, Uganda</p>
+            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" style={{ ...lnk, fontSize:12 }}>{SITE.street}, Makindye, Kampala, Uganda</a>
             <div style={{ display:'flex', gap:8, marginTop:16, flexWrap:'wrap' }}>
               {SOCIALS.map(s => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="foot-social"

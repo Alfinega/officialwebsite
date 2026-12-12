@@ -14,26 +14,27 @@ const ICONS: Record<string, React.ReactNode> = {
   Email: <path d="M3 6.5h18v11H3zM3 7l9 6 9-6" />,
   Phone: <path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 005.1 5.1l1.3-2 4 1.5v3a2 2 0 01-2.2 2A16.5 16.5 0 014.6 5.7a2 2 0 012-2.2z" />,
   Location: <><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0113 0c0 5.2-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></>,
-  Response: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
+  Response: <path d="M4 5.5h16v10H9l-5 4z" />,
+  Hours: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
 }
 
 // CHG-2026-12-13-02 — map and social sections.
-// Only the area is public (no street address on record), so the map shows Makindye, Kampala.
-const MAP_QUERY = 'Makindye, Kampala, Uganda'
-const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=14&output=embed`
-const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`
+// CHG-2026-12-13-03 — map now pins the Google Business Profile location (Barracks Drive, Makindye).
+const MAP_EMBED = `https://maps.google.com/maps?q=${SITE.geo.lat},${SITE.geo.lng}&z=16&output=embed`
+const MAP_LINK = SITE.mapsUrl
 
 /** Handle shown under each network name, derived from the profile URL. */
 function handle(label: string, href: string) {
   if (label === 'WhatsApp') return SITE.phoneDisplay
   const last = href.replace(/\/+$/, '').split('/').pop() || ''
-  return label === 'LinkedIn' ? `/company/${last}` : `@${last}`
+  return label === 'LinkedIn' ? `/company/${last}` : `@${last.replace(/^@/, '')}`
 }
 
 const SOCIAL_BLURB: Record<string, string> = {
   Instagram: 'Recent work and behind the scenes',
   Facebook: 'News, offers and client launches',
   X: 'Quick updates and tips',
+  TikTok: 'Short videos of our work and tips',
   LinkedIn: 'Company news and hiring',
   WhatsApp: 'Fastest way to reach us',
 }
@@ -45,7 +46,8 @@ const eyebrow: React.CSSProperties = { fontFamily:"var(--font-mono), monospace",
 const INFO = [
   { label: 'Email',    value: SITE.email,                 href: `mailto:${SITE.email}` },
   { label: 'Phone',    value: SITE.phoneDisplay,          href: `tel:${SITE.phoneE164}` },
-  { label: 'Location', value: 'Makindye, Kampala, Uganda', href: null },
+  { label: 'Location', value: `${SITE.street}, Makindye, Kampala`, href: SITE.mapsUrl },
+  { label: 'Hours',    value: SITE.hours.label,            href: null },
   { label: 'Response', value: 'Within one working day',    href: null },
 ]
 
@@ -69,7 +71,7 @@ export default function ContactPage() {
                   <div>
                     <p style={{ fontFamily:"var(--font-mono), monospace", fontSize:10, color:'#7E7EA2', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:4 }}>{i.label}</p>
                     {i.href
-                      ? <a href={i.href} style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:15, color:'var(--blue-bright)', textDecoration:'none' }}>{i.value}</a>
+                      ? <a href={i.href} {...(i.href.startsWith('http') ? { target:'_blank', rel:'noopener noreferrer' } : {})} style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:15, color:'var(--blue-bright)', textDecoration:'none' }}>{i.value}</a>
                       : <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:14, color:'#E4E4F0' }}>{i.value}</p>
                     }
                   </div>
@@ -89,11 +91,11 @@ export default function ContactPage() {
         {/* Map — CHG-2026-12-13-02 */}
         <section aria-labelledby="contact-map-h" style={{ marginTop:'clamp(56px,8vw,96px)' }}>
           <p style={eyebrow}>Find us</p>
-          <h2 id="contact-map-h" style={sectionTitle}>Based in Makindye, Kampala.</h2>
-          <p style={sectionLead}>We meet clients across Kampala and work with businesses all over Uganda and East Africa. Call or WhatsApp before visiting so we can agree on a time and place.</p>
+          <h2 id="contact-map-h" style={sectionTitle}>Find us on Barracks Drive, Makindye.</h2>
+          <p style={sectionLead}>Our office is open {SITE.hours.label}. We also meet clients across Kampala and work with businesses all over Uganda and East Africa — call or WhatsApp before visiting so we can agree on a time.</p>
           <div style={{ position:'relative', borderRadius:16, overflow:'hidden', border:'1px solid #1C1C34', background:'#0A0A16', width:'100%', height:'clamp(280px, 42vw, 480px)' }}>
             <iframe
-              title="Map showing Makindye, Kampala, Uganda"
+              title="Map showing Alffy (Alfinega), Barracks Drive, Makindye, Kampala"
               src={MAP_EMBED}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -112,7 +114,7 @@ export default function ContactPage() {
           <p style={eyebrow}>Follow us</p>
           <h2 id="contact-social-h" style={sectionTitle}>Find Alffy on social media.</h2>
           <p style={sectionLead}>See new projects, tips and offers, or send us a message on the network you already use.</p>
-          <ul style={{ listStyle:'none', margin:0, padding:0, display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(200px,100%),1fr))', gap:14 }}>
+          <ul style={{ listStyle:'none', margin:0, padding:0, display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(300px,100%),1fr))', gap:14 }}>
             {SOCIALS.map(s => (
               <li key={s.label}>
                 <a href={s.href} target="_blank" rel="noopener noreferrer"

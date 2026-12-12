@@ -153,10 +153,26 @@ export async function sendAutoReply(opts: { to: string; subject: string; html: s
  * Sends the team notification and the visitor's thank-you together.
  * The request succeeds when the team notification is accepted; a failed thank-you is logged only.
  */
+// CHG-2026-12-13-03 — at most 3 thank-yous per recipient per hour (per instance), so the forms
+// cannot be used to flood someone else's inbox. The team notification is always sent.
+const AUTO_REPLY_LIMIT = 3
+const AUTO_REPLY_WINDOW_MS = 60 * 60_000
+const replies = new Map<string, { count: number; resetAt: number }>()
+export function autoReplyAllowed(to: string): boolean {
+  const key = to.trim().toLowerCase(); const now = Date.now()
+  if (replies.size > 5000) for (const [k, v] of replies) if (now > v.resetAt) replies.delete(k)
+  const e = replies.get(key)
+  if (!e || now > e.resetAt) { replies.set(key, { count: 1, resetAt: now + AUTO_REPLY_WINDOW_MS }); return true }
+  if (e.count >= AUTO_REPLY_LIMIT) return false
+  e.count++; return true
+}
+
 export async function deliver(label: string, team: Parameters<typeof sendMail>[0], reply: Parameters<typeof sendAutoReply>[0]) {
   const missing = missingMailConfig()
   if (missing.length) console.error(`[mail] ${label}: missing settings ${missing.join(', ')}`)
-  const [t, r] = await Promise.allSettled([sendMail(team), sendAutoReply(reply)])
+  const sendReply = autoReplyAllowed(reply.to)
+  if (!sendReply) console.warn(`[mail] ${label}: auto-reply skipped (recipient limit reached)`)
+  const [t, r] = await Promise.allSettled([sendMail(team), sendReply ? sendAutoReply(reply) : Promise.resolve(null)])
   if (r.status === 'rejected') logMailError(`${label} auto-reply`, r.reason)
   if (t.status === 'rejected') { logMailError(`${label} team notification`, t.reason); return false }
   return true
