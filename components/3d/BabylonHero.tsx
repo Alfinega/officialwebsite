@@ -28,9 +28,9 @@ const BabylonSceneInner = dynamic(() => import('./BabylonSceneInner'), { ssr: fa
 export type SceneVariant =
   | 'home'
   | 'about-hub' | 'about-story' | 'about-team' | 'about-why'
-  | 'services-hub' | 'svc-web' | 'svc-seo' | 'svc-branding' | 'svc-media' | 'svc-archviz' | 'svc-security'
+  | 'services-hub' | 'svc-web' | 'svc-app' | 'svc-seo' | 'svc-branding' | 'svc-media' | 'svc-event' | 'svc-archviz' | 'svc-security'
   | 'portfolio-hub' | 'portfolio-web' | 'portfolio-branding' | 'portfolio-video'
-  | 'blog-hub' | 'blog-website' | 'blog-seo' | 'blog-branding' | 'blog-ads' | 'blog-nextjs' | 'blog-vitals'
+  | 'blog-hub' | 'blog-website' | 'blog-seo' | 'blog-branding' | 'blog-ads' | 'blog-nextjs' | 'blog-app' | 'blog-vitals' | 'blog-security' | 'blog-media'
   | 'pricing' | 'careers' | 'contact'
   | 'legal-privacy' | 'legal-terms' | 'legal-data'
 
@@ -38,6 +38,8 @@ interface BabylonHeroProps {
   variant?: SceneVariant
   containerStyle?: CSSProperties
   className?: string
+  /** Smaller models in the top-right corner, for heroes with long headlines */
+  compact?: boolean
 }
 
 type Nav = Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } }
@@ -53,7 +55,7 @@ function canRun3D(): boolean {
   } catch { return false }
 }
 
-export default function BabylonHero({ variant = 'home', containerStyle, className }: BabylonHeroProps) {
+export default function BabylonHero({ variant = 'home', containerStyle, className, compact }: BabylonHeroProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [load, setLoad] = useState(false)
   const [shown, setShown] = useState(false)
@@ -86,7 +88,7 @@ export default function BabylonHero({ variant = 'home', containerStyle, classNam
       {load && (
         <BabylonErrorBoundary>
           <div style={{ position: 'absolute', inset: 0, opacity: shown ? 1 : 0, transition: 'opacity 1.2s ease' }}>
-            <BabylonSceneInner variant={variant} />
+            <BabylonSceneInner variant={variant} compact={compact} />
           </div>
         </BabylonErrorBoundary>
       )}

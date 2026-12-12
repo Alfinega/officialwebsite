@@ -40,3 +40,6 @@ Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
 
 ### T-22 — 2026-12-12 — Owner: review and merge feature/event-coverage-streaming
 - Confirm R-21 claims; supply rates if prices should be shown; add real event photos/videos; open PR from compare link and merge.
+
+### T-23 — 2026-12-12 — Check the new 3D heroes on real devices
+- Open home, a service page and the portfolio on a mid-range Android phone and a laptop; confirm smoothness and framing. Report any scene that looks wrong or slow.

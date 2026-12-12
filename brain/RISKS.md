@@ -37,3 +37,9 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 ### R-21 — 2026-12-12 — Event coverage page promises need owner confirmation
 - The page states: multi-camera filming, audio from the venue mixer, live stream with titles/logo, venue internet test + backup plan, local recording during streams, coverage across Uganda with travel in the quote, same-day previews on request. Owner must confirm the team has the equipment/crew for each; edit the page if not.
 - No portfolio images for event work yet; add real event photos/clips (with client consent) when available.
+
+### R-22 — 2026-12-12 — 3D model scenes
+- Weight: home page transfer measured 1476 KB vs 1458 KB on the previous build (local, unthrottled; +~20 KB gz scenes chunk). R-17 (engine ~820 KB on mobile) still applies and is unchanged in size.
+- GPU cost is higher than the old 4–6 primitive scenes (up to ~60 meshes + canvas textures). Mitigated by existing gates (reduced motion, save-data, <2 GB RAM, render only when visible, 1.5× resolution cap on touch). Not tested on a real low-end Android phone — NOT VERIFIED.
+- In headless SwiftShader (CPU rendering) the heaviest scenes (home) take 10–25 s to appear; on real GPUs expected to be ~1–2 s after idle. Real-device check outstanding (T-23).
+- Long headlines can still overlap models slightly on some widths; text is always above the canvas.

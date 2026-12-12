@@ -515,11 +515,15 @@ body[data-cookie-open="true"] .fab-wa { bottom: calc(var(--cookie-h, 150px) + 28
 .newsletter-band h2 { font-family: var(--font-syne), sans-serif; font-weight: 700; font-size: clamp(1.3rem, 2.4vw, 1.6rem); color: var(--text); margin-bottom: 6px; }
 .newsletter-band p { font-size: 15px; color: var(--text-faint); }
 
-/* 3D on phones (CHG-2026-12-12-04): on the tall home hero the copy fills the lower
-   two-thirds, so lift the scene behind the headline and soften it slightly. */
+/* 3D on phones (CHG-2026-12-12-04): soften the scene slightly behind the copy.
+   Vertical placement is done by the camera in components/3d/stage.tsx (CHG-2026-12-12-10). */
 @media (pointer: coarse) and (orientation: portrait) {
-  .hero-3d > div:last-child { transform: translateY(-16%); }
   .hero-backdrop ~ div canvas { opacity: 0.85; }
+}
+/* Home on portrait screens: reserve a band under the navbar for the 3D desk scene
+   so the models sit above the headline instead of behind it (CHG-2026-12-12-10). */
+@media (max-aspect-ratio: 4/5) {
+  .home-hero-content { padding-top: calc(var(--nav-h) + min(27vh, 230px)) !important; }
 }
 
 /* The 3D layer never takes touches or clicks: page scrolling always wins (CHG-2026-12-12-04) */

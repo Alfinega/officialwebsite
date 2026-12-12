@@ -99,7 +99,7 @@ export default function EventCoveragePage() {
         eyebrow="Service 06"
         title={<>Event Coverage &amp;<br /><span style={{ color: '#2C6FED' }}>Live Streaming.</span></>}
         subtitle="Your event, captured and broadcast. A photo and video crew on the day, a live stream for everyone who cannot be in the room, and edited photos and films that keep the story going long after."
-        variant="svc-media"
+        variant="svc-event"
       />
 
       <div className="container" style={{ maxWidth: 1100, paddingTop: 56, paddingBottom: 88 }}>

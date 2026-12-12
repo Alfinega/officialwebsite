@@ -91,7 +91,7 @@ export default function AppDesignPage() {
         eyebrow="Service 02"
         title={<>Web, Mobile &amp;<br /><span style={{ color: '#2C6FED' }}>Desktop App Design.</span></>}
         subtitle="Software people understand on first use. We research, design, prototype and test the interfaces of web apps, Android and iOS apps, and desktop software, then hand developers everything they need to build it."
-        variant="svc-web"
+        variant="svc-app"
       />
 
       <div className="container" style={{ maxWidth: 1100, paddingTop: 56, paddingBottom: 88 }}>

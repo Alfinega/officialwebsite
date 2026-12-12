@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import PageHero from '@/components/sections/PageHero'
 import ShareBar from '@/components/blog/ShareBar'
 import { pageMeta, SITE } from '@/lib/site'
-import { getAllPosts, getPost, getRelated, formatDate, CATEGORY_META } from '@/lib/blog'
+import { getAllPosts, getPost, getRelated, formatDate, CATEGORY_META, SCENE_BY_SLUG } from '@/lib/blog'
 
 // Every article is pre-rendered at build time from content/blog/*.md — CHG-2026-12-12-06
 export const dynamicParams = false
@@ -52,7 +52,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <div style={{ minHeight: '100vh' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <PageHero eyebrow={`${p.category} · ${p.minutes} min read`} title={p.title} variant={cat.scene} height="46vh" />
+      <PageHero eyebrow={`${p.category} · ${p.minutes} min read`} title={p.title} variant={SCENE_BY_SLUG[p.slug] ?? cat.scene} height="46vh" compact3d />
 
       <div className="container article-layout">
         <aside className="article-aside" aria-label="On this page">

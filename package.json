@@ -15,6 +15,7 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "clsx": "^2.1.1",
+    "earcut": "^3.0.2",
     "lenis": "^1.3.25",
     "marked": "^17.0.6",
     "next": "^16.5.1",
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.1",
+    "@types/earcut": "^3.0.0",
     "@types/node": "^26.0.1",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.1.8",

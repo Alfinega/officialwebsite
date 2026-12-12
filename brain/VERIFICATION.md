@@ -78,3 +78,13 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - GitHub CI on the branch → NOT VERIFIED at time of writing (pending push).
 
 > Amendment VER-2026-12-12-05: no CI run triggered by the branch push (workflow triggers on PR / default branch). CI remains NOT VERIFIED until the owner opens the PR.
+
+### VER-2026-12-12-06 — 3D model heroes (CHG-2026-12-12-10)
+- `npx tsc --noEmit -p .` → VERIFIED (pass).
+- Local `next build` (offline fonts) → VERIFIED (pass).
+- Visual check, headless Chrome + SwiftShader, 1440×900 and 390×844 (mobile emulation) on home, services hub, all 8 service pages, about ×4, portfolio ×4, blog hub, 7 articles, pricing, careers, contact, privacy, terms, data handling → VERIFIED: models render, are recognisable and framed upper-right (desktop) / upper band (phone). Earlier iterations FAILED (scene placed left; too small) and were fixed.
+- No page errors or console errors from the 3D code in those runs → VERIFIED.
+- Overflow probe 360 px on 9 pages → VERIFIED none. axe serious/critical on 9 pages → VERIFIED 0.
+- `npm audit --omit=dev` → VERIFIED 0 vulnerabilities.
+- Weight vs previous build (home, 390 px, local) → 1476 KB vs 1458 KB transferred → VERIFIED (+~1 %).
+- Real-device performance → NOT VERIFIED (T-23). GitHub CI on `alffy` → pending at time of writing.

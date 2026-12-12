@@ -11,9 +11,11 @@ interface PageHeroProps {
   subtitle?: string
   variant?: SceneVariant
   height?: string
+  /** Keep the 3D models small and top-right (long article titles) */
+  compact3d?: boolean
 }
 
-export default function PageHero({ eyebrow, title, subtitle, variant = 'home', height = '52vh' }: PageHeroProps) {
+export default function PageHero({ eyebrow, title, subtitle, variant = 'home', height = '52vh', compact3d }: PageHeroProps) {
   return (
     <section
       style={{
@@ -31,7 +33,7 @@ export default function PageHero({ eyebrow, title, subtitle, variant = 'home', h
     >
       {/* 3D canvas — absolute fill, explicit height chain */}
       <div style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
-        <BabylonHero variant={variant} />
+        <BabylonHero variant={variant} compact={compact3d} />
       </div>
 
       {/* Blueprint grid */}

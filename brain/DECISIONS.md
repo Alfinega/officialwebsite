@@ -52,3 +52,11 @@ Placed next to web design; later services renumbered. Priced by fixed quote afte
 - Name: "Event Coverage & Live Streaming", slug /services/event-coverage-streaming, Service 06 (next to Service 05 media-production).
 - Scope split: Service 05 = studio/post-production (editing, animation, retouching); Service 06 = on-site crew on the day (photo, multi-camera video, live stream) plus the edits that come from that event. Pages cross-link.
 - Pricing: "Quoted per event in UGX" — no figures until the owner supplies real rates. Drone shots only phrased as "ask us; depends on venue and Uganda Civil Aviation Authority rules".
+
+### DEC-016 — 2026-12-12 — Procedural models instead of downloaded glTF
+- Models are built in code from primitives/lathes/extrusions with canvas-painted screens, not downloaded model files. Reasons: no licensing questions, brand palette everywhere, ~20 KB gzipped for every scene together (vs hundreds of KB per glTF), screens can show real UI and the real client screenshots, and the sandbox/CDN policy needs no new hosts.
+- Mock UI copy is generic ("yourbusiness.ug", "Your Brand") so no render reads as a claim about a real client or result. The SEO search-results mock shows the *client's* site at #1, never Alffy's.
+- Framing is automatic per screen shape (stage.tsx): wide → upper-right box (default 34 % width, 52 % height); portrait → upper band; `compact` for article heroes with long titles.
+
+### DEC-017 — 2026-12-12 — Push directly to `alffy` for this change
+- CEO instruction: "Don't branch, push to Alffy directly". Previous changes went through PRs (#2, #3). This change is committed on `alffy` and pushed; CI runs on push to `alffy`.

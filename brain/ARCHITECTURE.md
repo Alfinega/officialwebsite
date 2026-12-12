@@ -61,3 +61,5 @@ Env: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO`, `INDEXNOW
 - **3D:** `ResponsiveRig` inside every `<Scene>`: resolution cap (1.5× touch / 2× desktop), portrait FOV mode, canvas tabindex. Gate in `BabylonHero.canRun3D()`.
 - **Brand:** `scripts/brand/build_logo.py` → SVGs; `scripts/brand/export.sh` → PNG/ICO/WebP/PDF/EPS.
 - **Screenshots:** `scripts/screenshots/capture.mjs` (puppeteer-core + sharp, installed only in the workflow).
+
+> Amendment 2026-12-12 (CHG-2026-12-12-10): 3D layer is now BabylonHero (gate + lazy) → BabylonSceneInner (Engine/Scene, ResponsiveRig) → lazy `scenes.tsx` chunk → `Stage` (lights, camera, auto-framing, animation, disposal) building one composition from `models.ts` (built with `kit.ts`, textures from `screens.ts`). Old components/3d/scenes/* removed.

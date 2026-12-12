@@ -28,7 +28,7 @@ export default function HeroSection() {
       }} />
 
       {/* Content */}
-      <div style={{
+      <div className="home-hero-content" style={{
         position: 'relative', zIndex: 10, flex: 1, width: '100%',
         display: 'flex', flexDirection: 'column', justifyContent: 'flex-end',
         maxWidth: 1440, margin: '0 auto',

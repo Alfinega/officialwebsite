@@ -41,15 +41,29 @@ export type PostMeta = {
 export type Heading = { id: string; text: string; level: 2 | 3 }
 export type Post = PostMeta & { html: string; headings: Heading[] }
 
+/** Articles whose subject has a more specific 3D scene than their category (CHG-2026-12-12-10) */
+export const SCENE_BY_SLUG: Record<string, SceneVariant> = {
+  'core-web-vitals-guide': 'blog-vitals',
+  'nextjs-vs-wordpress-africa': 'blog-nextjs',
+  'design-systems-explained': 'blog-branding',
+  'live-streaming-event-checklist-uganda': 'svc-event',
+  'architectural-visualisation-pre-sell-property': 'svc-archviz',
+  'local-seo-kampala': 'blog-seo',
+  'google-business-profile-guide-uganda': 'blog-seo',
+  'mobile-money-payments-website': 'blog-app',
+  'website-cost-uganda-2026': 'pricing',
+  'uganda-data-protection-act-website': 'legal-data',
+}
+
 /** Which 3D scene and service each category maps to */
 export const CATEGORY_META: Record<Category, { scene: SceneVariant; service: { href: string; label: string; pitch: string } }> = {
   'Web Design': { scene: 'blog-website', service: { href: '/services/web-design', label: 'Web Design & Development', pitch: 'Fast, mobile-first websites from UGX 1,000,000, delivered in 7 days.' } },
-  'App Design': { scene: 'blog-nextjs', service: { href: '/services/app-design', label: 'Web, Mobile & Desktop App Design', pitch: 'Research, prototypes and developer-ready designs for web, Android, iOS and desktop apps.' } },
+  'App Design': { scene: 'blog-app', service: { href: '/services/app-design', label: 'Web, Mobile & Desktop App Design', pitch: 'Research, prototypes and developer-ready designs for web, Android, iOS and desktop apps.' } },
   SEO: { scene: 'blog-seo', service: { href: '/services/seo-marketing', label: 'SEO & Digital Marketing', pitch: 'Monthly SEO campaigns for Ugandan businesses from UGX 450,000.' } },
   Marketing: { scene: 'blog-ads', service: { href: '/services/seo-marketing', label: 'SEO & Digital Marketing', pitch: 'Campaigns that bring enquiries, measured every month.' } },
   Branding: { scene: 'blog-branding', service: { href: '/services/branding-design', label: 'Branding & Graphic Design', pitch: 'Complete brand identities with guidelines, from UGX 600,000.' } },
-  Security: { scene: 'blog-vitals', service: { href: '/services/cybersecurity-data', label: 'Cybersecurity & Data Services', pitch: 'Security audits, hardening and data management for growing businesses.' } },
-  Media: { scene: 'blog-branding', service: { href: '/services/media-production', label: 'Video, Animation & Image Editing', pitch: 'Video, motion graphics and photo editing that make your work look its best.' } },
+  Security: { scene: 'blog-security', service: { href: '/services/cybersecurity-data', label: 'Cybersecurity & Data Services', pitch: 'Security audits, hardening and data management for growing businesses.' } },
+  Media: { scene: 'blog-media', service: { href: '/services/media-production', label: 'Video, Animation & Image Editing', pitch: 'Video, motion graphics and photo editing that make your work look its best.' } },
   Business: { scene: 'blog-website', service: { href: '/contact', label: 'Talk to Alffy', pitch: 'Not sure where to start? Tell us about your business and we will suggest the next step.' } },
 }
 
