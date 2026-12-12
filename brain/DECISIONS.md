@@ -47,3 +47,8 @@ No third-party screenshot API. GitHub Actions runs headless Chrome against the l
 
 ## DEC-014 — 2026-12-12 — App design is Service 02
 Placed next to web design; later services renumbered. Priced by fixed quote after discovery; no published price until real projects set a range.
+
+### DEC-015 — 2026-12-12 — Name and scope of the coverage/streaming service
+- Name: "Event Coverage & Live Streaming", slug /services/event-coverage-streaming, Service 06 (next to Service 05 media-production).
+- Scope split: Service 05 = studio/post-production (editing, animation, retouching); Service 06 = on-site crew on the day (photo, multi-camera video, live stream) plus the edits that come from that event. Pages cross-link.
+- Pricing: "Quoted per event in UGX" — no figures until the owner supplies real rates. Drone shots only phrased as "ask us; depends on venue and Uganda Civil Aviation Authority rules".

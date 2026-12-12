@@ -69,7 +69,7 @@ const ld = {
       image: `${SITE.url}${SITE.ogImage}`,
       priceRange: 'UGX 450,000 – 3,200,000+',
       currenciesAccepted: 'UGX',
-      knowsAbout: ['Web design', 'App design', 'UX design', 'UI design', 'Search engine optimisation', 'Branding', 'Digital marketing', 'Video production'],
+      knowsAbout: ['Web design', 'App design', 'UX design', 'UI design', 'Search engine optimisation', 'Branding', 'Digital marketing', 'Video production', 'Event photography', 'Live streaming'],
       sameAs: Object.values(SITE.social),
     },
     {

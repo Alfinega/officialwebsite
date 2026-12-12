@@ -124,3 +124,9 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 ### CHG-2026-12-12-08 — Accessibility follow-ups
 - **Files:** `lib/blog.ts` (checklists render as visual boxes, not unlabelled checkboxes), `app/globals.css` (active filter-chip count contrast)
 - **Verification:** axe-core serious/critical on `/`, `/blog`, two articles, `/services/app-design`, `/portfolio`, `/contact`, `/pricing` → 0 — VERIFIED.
+
+### CHG-2026-12-12-09 — New service: Event Coverage & Live Streaming (Service 06)
+- Branch: feature/event-coverage-streaming (from origin/alffy bfb2d0d). Requested by owner: "video and photo coverage plus streaming".
+- Added: app/services/event-coverage-streaming/page.tsx (coverage types, events, deliverables, 3 coverage options "Quoted per event in UGX", process, 7 FAQs, Service + FAQPage JSON-LD, CTA + WhatsApp); content/blog/live-streaming-event-checklist-uganda.md (Media category, links to the service and the data-protection article).
+- Updated: app/services/page.tsx (inserted 06, renumbered 07 archviz / 08 security, "8 services.", meta description), components/sections/ServicesSection.tsx, components/nav/Navbar.tsx, components/layout/Footer.tsx, components/ui/ContactForm.tsx, components/ui/WhatsAppButton.tsx, lib/sitemap-data.ts, app/layout.tsx knowsAbout (+Event photography, Live streaming), components/sections/HeroSection.tsx (services stat 7→8), eyebrows of architectural-visualisation ("Service 07") and cybersecurity-data ("Service 08").
+- Rationale: see DEC-015. No prices, equipment lists, client names or turnaround days invented.

@@ -33,3 +33,7 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 | R-18 | /about/story still says the team aims to "double capacity by mid-2026" (now past) | Low | OPEN | CEO to update the hiring line. |
 | R-19 | Scheduled workflows run only on the default branch | Low | OPEN | Weekly screenshots begin after merge to `alffy`. |
 | R-20 | Several client sites still use stock or placeholder images (seen in screenshots) | Medium | OPEN | Part of R-04: finish client sites. |
+
+### R-21 — 2026-12-12 — Event coverage page promises need owner confirmation
+- The page states: multi-camera filming, audio from the venue mixer, live stream with titles/logo, venue internet test + backup plan, local recording during streams, coverage across Uganda with travel in the quote, same-day previews on request. Owner must confirm the team has the equipment/crew for each; edit the page if not.
+- No portfolio images for event work yet; add real event photos/clips (with client consent) when available.

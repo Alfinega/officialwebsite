@@ -25,6 +25,7 @@ const NAV: Item[] = [
     { label: 'SEO & Digital Marketing',          href: '/services/seo-marketing' },
     { label: 'Branding & Graphic Design',        href: '/services/branding-design' },
     { label: 'Video, Animation & Image Editing', href: '/services/media-production' },
+    { label: 'Event Coverage & Live Streaming',  href: '/services/event-coverage-streaming' },
     { label: 'Architectural Visualisation',      href: '/services/architectural-visualisation' },
     { label: 'Cybersecurity & Data Services',    href: '/services/cybersecurity-data' },
   ]},

@@ -45,3 +45,5 @@ Next.js 16.5.1 (App Router, Turbopack) · React 19.2 · TypeScript 6 · Tailwind
 - Portfolio: real desktop + phone screenshots for 6 of 7 sites, refreshed by `.github/workflows/screenshots.yml`.
 - 3D: on phones as well as desktops (DEC-010).
 - Open: R-15 expired certificate on a client site; R-16 client name; R-18 stale hiring line.
+
+> Amendment 2026-12-12 (CHG-2026-12-12-09): site now lists 8 services; Service 06 = Event Coverage & Live Streaming, 07 = Architectural Visualisation, 08 = Cybersecurity & Data. Blog has 25 posts.

@@ -14,6 +14,7 @@ const TOPIC: [string, string][] = [
   ['/services/seo-marketing', 'SEO and digital marketing'],
   ['/services/branding-design', 'branding'],
   ['/services/media-production', 'video or animation'],
+  ['/services/event-coverage-streaming', 'event coverage or live streaming'],
   ['/services/architectural-visualisation', 'architectural visualisation'],
   ['/services/cybersecurity-data', 'cybersecurity or data services'],
   ['/pricing', 'your pricing'],
