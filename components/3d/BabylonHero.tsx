@@ -1,19 +1,18 @@
 'use client'
 
 // ─────────────────────────────────────────────────────────────────────────────
-// BabylonHero — 3D background, loaded only when the device can afford it.
-// CHG-2026-12-11-10
+// BabylonHero — 3D background on every device that can render it.
+// CHG-2026-12-11-10, revised CHG-2026-12-12-04 (3D on phones, at the CEO's request)
 //
-// The Babylon.js chunk is ~820 KB compressed. Most visitors in Uganda browse on
-// budget Android phones on prepaid data, so the 3D scene now loads only when ALL
-// of these hold:
-//   • viewport ≥ 900 px wide and a fine pointer (desktop / laptop)
-//   • no "reduce motion" and no "data saver" setting
-//   • ≥ 4 CPU cores and (if reported) ≥ 4 GB RAM, connection not 2G/3G
-//   • WebGL is available
-//   • the hero is on screen, and the browser is idle (never competes with LCP)
-// Everyone else sees the CSS backdrop (.hero-backdrop), which is designed to
-// stand on its own. Once loaded, the engine renders only while visible.
+// Loads on phones, tablets and desktops. It is skipped only when:
+//   • the visitor turned on "reduce motion" or "data saver" (their explicit choice)
+//   • WebGL is unavailable, or the device reports under 2 GB of RAM
+// Cost control: the engine chunk (~820 KB compressed) is fetched only once the hero
+// is on screen and the browser is idle, so it never delays the first paint or the
+// text; ResponsiveRig caps render resolution at 1.5× on touch devices and keeps
+// scenes framed in portrait; Engine renders only while visible.
+// The CSS backdrop (.hero-backdrop) shows underneath until the canvas fades in,
+// and stays as the design whenever 3D is skipped.
 //
 // HEIGHT: <Engine> renders a canvas at height:100%, so every ancestor needs a
 // concrete height. Callers (HeroSection, PageHero) provide it.
@@ -45,14 +44,10 @@ type Nav = Navigator & { deviceMemory?: number; connection?: { saveData?: boolea
 
 function canRun3D(): boolean {
   try {
-    const mq = (q: string) => window.matchMedia(q).matches
-    if (mq('(prefers-reduced-motion: reduce)')) return false
-    if (!mq('(min-width: 900px)') || !mq('(pointer: fine)')) return false
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
     const n = navigator as Nav
     if (n.connection?.saveData) return false
-    if (n.connection?.effectiveType && /(^|-)2g|3g/.test(n.connection.effectiveType)) return false
-    if ((n.hardwareConcurrency ?? 4) < 4) return false
-    if (n.deviceMemory !== undefined && n.deviceMemory < 4) return false
+    if (n.deviceMemory !== undefined && n.deviceMemory < 2) return false
     const c = document.createElement('canvas')
     return !!(c.getContext('webgl2') || c.getContext('webgl'))
   } catch { return false }
@@ -70,7 +65,7 @@ export default function BabylonHero({ variant = 'home', containerStyle, classNam
     let idle: number | undefined
     const start = () => {
       const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
-      if (ric) idle = ric(() => setLoad(true), { timeout: 2500 })
+      if (ric) idle = ric(() => setLoad(true), { timeout: 3000 })
       else idle = window.setTimeout(() => setLoad(true), 1200)
     }
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { start(); io.disconnect() } }, { rootMargin: '100px' })

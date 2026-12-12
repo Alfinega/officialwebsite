@@ -21,6 +21,7 @@ const NAV: Item[] = [
   { label: 'Services', href: '/services', children: [
     { label: 'All services',                     href: '/services' },
     { label: 'Web Design & Development',         href: '/services/web-design' },
+    { label: 'Web, Mobile & Desktop App Design', href: '/services/app-design' },
     { label: 'SEO & Digital Marketing',          href: '/services/seo-marketing' },
     { label: 'Branding & Graphic Design',        href: '/services/branding-design' },
     { label: 'Video, Animation & Image Editing', href: '/services/media-production' },

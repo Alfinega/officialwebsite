@@ -11,7 +11,7 @@ import { useSubmit } from '@/lib/use-submit'
 import { SITE } from '@/lib/site'
 
 const SERVICES = [
-  'Website design & development', 'SEO & digital marketing', 'Branding & graphic design',
+  'Website design & development', 'Web, mobile or desktop app design', 'SEO & digital marketing', 'Branding & graphic design',
   'Video, animation & image editing', 'Architectural visualisation', 'Cybersecurity & data services',
   'Not sure yet',
 ]

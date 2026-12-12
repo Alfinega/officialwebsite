@@ -4,6 +4,7 @@ import { Engine, Scene } from 'react-babylonjs'
 import { Color4 } from '@babylonjs/core/Maths/math'
 import { Suspense, lazy } from 'react'
 import type { SceneVariant } from './BabylonHero'
+import { ResponsiveRig } from './babylon-shared'
 
 // ─── Lazy-loaded scene groups — each is a separate JS chunk ──────────────────
 // Next.js code-splits these automatically. Only the group matching the current
@@ -44,6 +45,7 @@ export default function BabylonSceneInner({ variant }: { variant: SceneVariant }
     <Engine antialias adaptToDeviceRatio renderOptions={{ whenVisibleOnly: true }} style={{ width: '100%', height: '100%', display: 'block' }} aria-hidden="true" tabIndex={-1}>
       <Scene clearColor={new Color4(0, 0, 0, 0)}>
         <SceneContent variant={variant} />
+        <ResponsiveRig />
       </Scene>
     </Engine>
   )

@@ -428,3 +428,12 @@ body[data-cookie-open="true"] .fab-wa { bottom: calc(var(--cookie-h, 150px) + 28
 .work-phone { position: absolute; right: 12px; bottom: -18px; width: 24%; aspect-ratio: 390 / 844; border-radius: 12px; overflow: hidden;
   border: 3px solid #1A1A2C; box-shadow: 0 10px 30px rgba(0,0,0,0.6); background: #000; transition: transform 0.35s var(--ease-out); }
 .work-card:hover .work-phone { transform: translateY(-8px); }
+
+/* ─── FAQ accordions (native <details>, no JS) ────────────────────────────── */
+.faq-item { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.faq-item summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; cursor: pointer; list-style: none;
+  font-family: var(--font-syne), sans-serif; font-weight: 600; font-size: 15px; color: var(--text); }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 20px; color: var(--text-faint); transition: transform 0.25s var(--ease-out); flex-shrink: 0; }
+.faq-item[open] summary::after { transform: rotate(45deg); color: var(--blue-bright); }
+.faq-item p { padding: 0 20px 18px; font-size: 14.5px; color: var(--text-faint); line-height: 1.75; }

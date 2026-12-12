@@ -18,7 +18,7 @@ export default function Page() {
   return (
     <div style={{ minHeight: '100vh' }}>
       <PageHero
-        eyebrow="Service 03"
+        eyebrow="Service 04"
         title={<>Branding &<br /><span style={{ color: '#2C6FED' }}>Graphic Design.</span></>}
         subtitle="Brand identity, logos, and visual design for Ugandan businesses that need to look professional and consistent everywhere."
         variant="svc-branding"

@@ -5,11 +5,12 @@ import { useEffect, useRef, useState } from 'react'
 
 const SERVICES = [
   { n:'01', title:'Web Design & Development',        slug:'web-design',                tagline:'Websites that convert visitors into customers' },
-  { n:'02', title:'SEO & Digital Marketing',         slug:'seo-marketing',             tagline:'Rank higher. Reach further. Grow faster.' },
-  { n:'03', title:'Branding & Graphic Design',       slug:'branding-design',           tagline:'Visual identity that sticks' },
-  { n:'04', title:'Video, Animation & Image Editing',slug:'media-production',          tagline:'Moving stories. Static perfection.' },
-  { n:'05', title:'Architectural Visualisation',     slug:'architectural-visualisation',tagline:"See it before it's built" },
-  { n:'06', title:'Cybersecurity & Data Services',   slug:'cybersecurity-data',        tagline:'Protect your data. Manage your scale.' },
+  { n:'02', title:'Web, Mobile & Desktop App Design', slug:'app-design',              tagline:'Software people understand on first use' },
+  { n:'03', title:'SEO & Digital Marketing',         slug:'seo-marketing',             tagline:'Rank higher. Reach further. Grow faster.' },
+  { n:'04', title:'Branding & Graphic Design',       slug:'branding-design',           tagline:'Visual identity that sticks' },
+  { n:'05', title:'Video, Animation & Image Editing',slug:'media-production',          tagline:'Moving stories. Static perfection.' },
+  { n:'06', title:'Architectural Visualisation',     slug:'architectural-visualisation',tagline:"See it before it's built" },
+  { n:'07', title:'Cybersecurity & Data Services',   slug:'cybersecurity-data',        tagline:'Protect your data. Manage your scale.' },
 ]
 
 function Row({ s, i }: { s: typeof SERVICES[0]; i: number }) {
@@ -58,7 +59,7 @@ export default function ServicesSection() {
         <div>
           <p style={{ fontFamily:"var(--font-mono), monospace", fontSize:11, color:'#7E7EA2', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12 }}>02 / What We Do</p>
           <h2 style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:800, fontSize:'clamp(2.2rem,5vw,4.5rem)', lineHeight:0.95, letterSpacing:'-0.025em', color:'#E4E4F0' }}>
-            6 services.<br /><span style={{ color:'#2C6FED' }}>One team.</span>
+            7 services.<br /><span style={{ color:'#2C6FED' }}>One team.</span>
           </h2>
         </div>
         <div style={{ maxWidth:340 }}>

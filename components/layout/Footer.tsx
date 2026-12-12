@@ -3,6 +3,7 @@ import NewsletterForm from '@/components/ui/NewsletterForm'
 
 const SERVICES = [
   { label:'Web Design & Development',       href:'/services/web-design' },
+  { label:'App Design (Web, Mobile, Desktop)', href:'/services/app-design' },
   { label:'SEO & Digital Marketing',         href:'/services/seo-marketing' },
   { label:'Branding & Graphic Design',       href:'/services/branding-design' },
   { label:'Video, Animation & Image Editing',href:'/services/media-production' },

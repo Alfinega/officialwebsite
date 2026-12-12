@@ -1,6 +1,7 @@
 'use client'
 
 import { Vector3, Color3 } from '@babylonjs/core/Maths/math'
+import { Camera } from '@babylonjs/core/Cameras/camera'
 import { useScene } from 'react-babylonjs'
 import { useEffect, useRef } from 'react'
 import type { Mesh } from '@babylonjs/core/Meshes/mesh'
@@ -49,3 +50,36 @@ export const stdCam = (radius = 6) => (
 export const stdLight = () => (
   <hemisphericLight name="l" intensity={0.88} direction={new Vector3(0, 1, 0)} />
 )
+
+// ─── ResponsiveRig — CHG-2026-12-12-04 ─────────────────────────────────────────
+// Keeps every scene framed and affordable on phones:
+//  • Portrait screens: fix the HORIZONTAL field of view, so objects that orbit up
+//    to ~2 units from the centre stay on screen (Babylon fixes the vertical FOV by
+//    default, which crops the sides on a 9:19.5 phone).
+//  • Resolution: render at most 1.5× device pixels on touch devices and 2× on
+//    desktops. A 3× phone screen at full density costs 4× the GPU work for a
+//    background nobody inspects pixel by pixel.
+export function ResponsiveRig() {
+  const scene = useScene()
+  useEffect(() => {
+    if (!scene) return
+    const engine = scene.getEngine()
+    const touch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+    const maxRatio = touch ? 1.5 : 2
+    const apply = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, maxRatio)
+      engine.setHardwareScalingLevel(1 / dpr)
+      const cam = scene.activeCamera
+      if (cam) {
+        const aspect = engine.getRenderWidth() / Math.max(1, engine.getRenderHeight())
+        cam.fovMode = aspect < 1 ? Camera.FOVMODE_HORIZONTAL_FIXED : Camera.FOVMODE_VERTICAL_FIXED
+        cam.fov = aspect < 1 ? 1.05 : 0.8
+      }
+    }
+    apply()
+    const obs = engine.onResizeObservable.add(apply)
+    const camObs = scene.onActiveCameraChanged.add(apply)
+    return () => { engine.onResizeObservable.remove(obs); scene.onActiveCameraChanged.remove(camObs) }
+  }, [scene])
+  return null
+}

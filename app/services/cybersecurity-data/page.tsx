@@ -34,7 +34,7 @@ export default function Page() {
   return (
     <div style={{ minHeight: '100vh' }}>
       <PageHero
-        eyebrow="Service 06"
+        eyebrow="Service 07"
         title={<>Cybersecurity &<br /><span style={{ color: '#2C6FED' }}>Data Services.</span></>}
         subtitle="Practical web security audits and data digitisation services for Ugandan and East African businesses. No enterprise jargon, no inflated scope."
         variant="svc-security"

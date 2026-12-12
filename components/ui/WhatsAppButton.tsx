@@ -10,6 +10,7 @@ import { SITE } from '@/lib/site'
 
 const TOPIC: [string, string][] = [
   ['/services/web-design', 'a website'],
+  ['/services/app-design', 'app design'],
   ['/services/seo-marketing', 'SEO and digital marketing'],
   ['/services/branding-design', 'branding'],
   ['/services/media-production', 'video or animation'],

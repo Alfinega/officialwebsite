@@ -18,7 +18,7 @@ export default function Page() {
   return (
     <div style={{ minHeight: '100vh' }}>
       <PageHero
-        eyebrow="Service 04"
+        eyebrow="Service 05"
         title={<>Video, Animation &<br /><span style={{ color: '#2C6FED' }}>Image Editing.</span></>}
         subtitle="Content that moves people. Video editing, 2D and 3D animation, and image editing for businesses across East Africa."
         variant="svc-media"
