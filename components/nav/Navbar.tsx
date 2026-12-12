@@ -11,7 +11,6 @@
  */
 
 import Link from 'next/link'
-import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { SITE } from '@/lib/site'
@@ -88,7 +87,8 @@ export default function Navbar() {
       <header className="nav" data-scrolled={scrolled} data-open={open}>
         <div className="nav-inner">
           <Link href="/" aria-label="Alffy home" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', flexShrink: 0 }}>
-            <Image src="/logo-nav.png" alt="" width={34} height={34} priority style={{ borderRadius: 6 }} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/alffy-icon.svg" alt="" width={34} height={34} style={{ display: 'block', borderRadius: 8 }} />
             <span style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800, fontSize: 15, color: 'var(--text)', letterSpacing: '-0.02em', lineHeight: 1 }}>
               Alffy<span style={{ fontWeight: 400, fontSize: 11, color: 'var(--text-dimmer)', marginLeft: 5 }}>(Alfinega)</span>
             </span>

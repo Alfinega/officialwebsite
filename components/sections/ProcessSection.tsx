@@ -11,7 +11,7 @@ const STEPS = [
 ]
 
 function Step({ s, i }: { s: typeof STEPS[0]; i: number }) {
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLLIElement>(null)
   const [vis, setVis] = useState(false)
   useEffect(() => {
     const el = ref.current; if (!el) return
@@ -19,7 +19,7 @@ function Step({ s, i }: { s: typeof STEPS[0]; i: number }) {
     obs.observe(el); return () => obs.disconnect()
   }, [])
   return (
-    <div ref={ref} style={{ display:'grid', gridTemplateColumns:'60px 1fr', gap:20, alignItems:'start', opacity: vis?1:0, transform: vis?'translateY(0)':'translateY(20px)', transition:`opacity 0.6s ease ${i*0.1}s, transform 0.6s ease ${i*0.1}s` }}>
+    <li ref={ref} style={{ display:'grid', gridTemplateColumns:'clamp(44px,12vw,60px) 1fr', gap:20, alignItems:'start', opacity: vis?1:0, transform: vis?'translateY(0)':'translateY(20px)', transition:`opacity 0.6s ease ${i*0.1}s, transform 0.6s ease ${i*0.1}s` }}>
       <div style={{ display:'flex', flexDirection:'column', alignItems:'center' }}>
         <div style={{ width:52, height:52, borderRadius:14, border:'1px solid #1C1C34', background:'#0A0A16', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
           <span style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:800, fontSize:16, color:'var(--blue-bright)' }}>{s.n}</span>
@@ -28,20 +28,22 @@ function Step({ s, i }: { s: typeof STEPS[0]; i: number }) {
       </div>
       <div style={{ paddingBottom:40 }}>
         <div style={{ display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'space-between', gap:8, marginBottom:10 }}>
-          <p style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:700, fontSize:18, color:'#E4E4F0' }}>{s.title}</p>
-          <span style={{ fontFamily:"var(--font-mono), monospace", fontSize:10, color:'#7E7EA2', textTransform:'uppercase', letterSpacing:'0.08em' }}>⏱ {s.time}</span>
+          <h3 style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:700, fontSize:18, color:'#E4E4F0' }}>{s.title}</h3>
+          <span style={{ fontFamily:"var(--font-mono), monospace", fontSize:10.5, color:'#7E7EA2', textTransform:'uppercase', letterSpacing:'0.08em' }}><span aria-hidden="true">⏱ </span>{s.time}</span>
         </div>
         <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:14, color:'#8A8AAA', lineHeight:1.75, maxWidth:480 }}>{s.body}</p>
       </div>
-    </div>
+    </li>
   )
 }
 
 export default function ProcessSection() {
   return (
     <section style={{ maxWidth:1440, margin:'0 auto', padding:'80px var(--gutter)' }}>
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(300px,100%),1fr))', gap:64 }}>
-        <div style={{ position:'sticky', top:100, alignSelf:'start' }}>
+      <div className="process-grid">
+        {/* Sticky only beside the steps (two columns). Stacked on phones it pinned
+            under the navbar and the steps scrolled over it — CHG-2026-12-12-01 */}
+        <div className="process-aside">
           <p style={{ fontFamily:"var(--font-mono), monospace", fontSize:11, color:'#7E7EA2', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12 }}>05 / Our Process</p>
           <h2 style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:800, fontSize:'clamp(2rem,4vw,3.5rem)', lineHeight:0.95, letterSpacing:'-0.025em', color:'#E4E4F0', marginBottom:20 }}>
             How we work.<br /><span style={{ color:'#2C6FED' }}>No surprises.</span>
@@ -56,7 +58,7 @@ export default function ProcessSection() {
             </span>
           </div>
         </div>
-        <div>{STEPS.map((s, i) => <Step key={s.n} s={s} i={i} />)}</div>
+        <ol style={{ listStyle:'none' }} aria-label="Project steps">{STEPS.map((s, i) => <Step key={s.n} s={s} i={i} />)}</ol>
       </div>
     </section>
   )

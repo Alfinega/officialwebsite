@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import NewsletterForm from '@/components/ui/NewsletterForm'
 
 const SERVICES = [
@@ -45,7 +44,8 @@ export default function Footer() {
           {/* Brand */}
           <div style={{ gridColumn:'span 1' }}>
             <Link href="/" style={{ display:'flex', alignItems:'center', gap:10, textDecoration:'none', marginBottom:16 }}>
-              <Image src="/logo-nav.png" alt="" width={36} height={36} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/alffy-icon.svg" alt="" width={36} height={36} style={{ display: 'block', borderRadius: 8 }} />
               <span style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:800, fontSize:14, color:'#E4E4F0' }}>Alffy (Alfinega)</span>
             </Link>
             <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:13, color:'#7E7EA2', lineHeight:1.7, marginBottom:16, maxWidth:200 }}>

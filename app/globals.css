@@ -418,3 +418,10 @@ body[data-cookie-open="true"] .fab-wa { bottom: calc(var(--cookie-h, 150px) + 28
   .svc-row { grid-template-columns: 1fr; gap: 10px; padding: 20px; }
   .svc-price { grid-auto-flow: column; justify-content: space-between; align-items: center; justify-items: start; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
 }
+
+/* ─── Process section (CHG-2026-12-12-01) ─────────────────────────────────── */
+.process-grid { display: grid; gap: clamp(36px, 6vw, 64px); grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  .process-grid { grid-template-columns: minmax(300px, 0.8fr) 1.2fr; }
+  .process-aside { position: sticky; top: calc(var(--nav-h) + 32px); align-self: start; }
+}
