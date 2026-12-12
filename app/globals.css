@@ -425,3 +425,6 @@ body[data-cookie-open="true"] .fab-wa { bottom: calc(var(--cookie-h, 150px) + 28
   .process-grid { grid-template-columns: minmax(300px, 0.8fr) 1.2fr; }
   .process-aside { position: sticky; top: calc(var(--nav-h) + 32px); align-self: start; }
 }
+.work-phone { position: absolute; right: 12px; bottom: -18px; width: 24%; aspect-ratio: 390 / 844; border-radius: 12px; overflow: hidden;
+  border: 3px solid #1A1A2C; box-shadow: 0 10px 30px rgba(0,0,0,0.6); background: #000; transition: transform 0.35s var(--ease-out); }
+.work-card:hover .work-phone { transform: translateY(-8px); }

@@ -3,7 +3,7 @@ import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import PageHero from '@/components/sections/PageHero'
 import ProjectCard from '@/components/work/ProjectCard'
-import { PROJECTS, CLIENT_COUNT } from '@/lib/projects'
+import { PROJECTS, CLIENT_COUNT, SHOTS_CAPTURED_AT } from '@/lib/projects'
 
 export const metadata: Metadata = pageMeta({
   path: '/portfolio',
@@ -23,9 +23,14 @@ export default function PortfolioPage() {
       <div style={{ maxWidth:1200, margin:'0 auto', padding:'56px var(--gutter) 80px' }}>
 
         {/* Project grid */}
-        <div className="work-grid" style={{ marginBottom:72 }}>
+        <div className="work-grid" style={{ marginBottom:20 }}>
           {PROJECTS.map(p => <ProjectCard key={p.slug} p={p} headingLevel={2} />)}
         </div>
+        <p style={{ fontFamily:'var(--font-mono), monospace', fontSize:11, color:'var(--text-dimmer)', marginBottom:72, letterSpacing:'0.04em' }}>
+          {SHOTS_CAPTURED_AT
+            ? <>Screenshots are taken automatically from the live sites every week. Last captured {new Date(SHOTS_CAPTURED_AT).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })}.</>
+            : <>Screenshots are taken automatically from the live sites every week.</>}
+        </p>
 
         {/* Case Study — Stand-Up Africa Services */}
         <div style={{ marginBottom:72, border:'1px solid #1C1C34', borderRadius:20, overflow:'hidden', background:'#0A0A16' }}>

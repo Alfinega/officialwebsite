@@ -19,7 +19,14 @@ export default function ProjectCard({ p, headingLevel = 3 }: { p: Project; headi
         </div>
         <div className="work-shot" style={{ ['--accent' as string]: p.accent }}>
           {p.image ? (
-            <Image src={p.image} alt={`Homepage of ${p.name}`} fill sizes="(max-width: 700px) 100vw, 33vw" style={{ objectFit: 'cover', objectPosition: 'top' }} />
+            <>
+              <Image src={p.image} alt={`${p.name} homepage on desktop`} fill sizes="(max-width: 700px) 100vw, 33vw" style={{ objectFit: 'cover', objectPosition: 'top' }} />
+              {p.mobileImage && (
+                <span className="work-phone">
+                  <Image src={p.mobileImage} alt={`${p.name} homepage on a phone`} fill sizes="90px" style={{ objectFit: 'cover', objectPosition: 'top' }} />
+                </span>
+              )}
+            </>
           ) : (
             <div className="work-mock" aria-hidden="true">
               <div className="work-mock-nav"><b /><i /><i /><i /></div>
