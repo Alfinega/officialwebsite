@@ -26,23 +26,23 @@ function Card({ r, i }: { r: typeof REASONS[0]; i: number }) {
       opacity: vis ? 1 : 0, transform: vis ? 'translateY(0)' : 'translateY(24px)',
       transition: `opacity 0.6s ease ${i*0.08}s, transform 0.6s ease ${i*0.08}s`,
     }}>
-      <span style={{ fontFamily:"'JetBrains Mono',monospace", fontSize:10, color:'#6A6A8A', display:'block', marginBottom:14 }}>{r.n}</span>
-      <p style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:16, color:'#E4E4F0', marginBottom:10 }}>{r.title}</p>
-      <p style={{ fontFamily:"'Outfit',sans-serif", fontSize:13, color:'#8A8AAA', lineHeight:1.75 }}>{r.body}</p>
+      <span style={{ fontFamily:"var(--font-mono), monospace", fontSize:10, color:'#7E7EA2', display:'block', marginBottom:14 }}>{r.n}</span>
+      <p style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:700, fontSize:16, color:'#E4E4F0', marginBottom:10 }}>{r.title}</p>
+      <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:13, color:'#8A8AAA', lineHeight:1.75 }}>{r.body}</p>
     </div>
   )
 }
 
 export default function WhySection() {
   return (
-    <section style={{ maxWidth:1440, margin:'0 auto', padding:'80px 40px' }}>
+    <section style={{ maxWidth:1440, margin:'0 auto', padding:'80px var(--gutter)' }}>
       <div style={{ marginBottom:48 }}>
-        <p style={{ fontFamily:"'JetBrains Mono',monospace", fontSize:11, color:'#6A6A8A', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12 }}>03 / Why Alffy</p>
-        <h2 style={{ fontFamily:"'Syne',sans-serif", fontWeight:800, fontSize:'clamp(2rem,4.5vw,4rem)', lineHeight:0.95, letterSpacing:'-0.025em', color:'#E4E4F0' }}>
+        <p style={{ fontFamily:"var(--font-mono), monospace", fontSize:11, color:'#7E7EA2', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12 }}>03 / Why Alffy</p>
+        <h2 style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:800, fontSize:'clamp(2rem,4.5vw,4rem)', lineHeight:0.95, letterSpacing:'-0.025em', color:'#E4E4F0' }}>
           Built different.<br /><span style={{ color:'#2C6FED' }}>Delivered better.</span>
         </h2>
       </div>
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))', gap:14 }}>
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap:14 }}>
         {REASONS.map((r, i) => <Card key={r.n} r={r} i={i} />)}
       </div>
     </section>

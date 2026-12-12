@@ -1,0 +1,35 @@
+---
+tags: [brain, risks]
+created: 2026-12-11
+---
+# RISKS
+
+Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delete.
+
+| ID | Risk | Severity | Status | Notes |
+| --- | --- | --- | --- | --- |
+| R-01 | All pages canonical to homepage → inner pages dropped from Google | High | CLOSED 2026-12-11 | CHG-01. After deploy, request re-indexing in Search Console. |
+| R-02 | Unescaped user input in emails; unvalidated newsletter | High | CLOSED 2026-12-11 | CHG-06 |
+| R-03 | Testimonials (Savannah Foods, Kampala Honey Co., Pearl Clinics) not traceable to any portfolio client; possible misleading advertising | Very high | MITIGATED | Hidden (DEC-006). CEO to confirm or delete. |
+| R-04 | Client sites on `*.dev.alfinega.com`; two checked had dead `#` links, stock photos and typos | High | OPEN | Finish sites, move to client domains, then update `lib/projects.ts`. |
+| R-05 | Next.js and nodemailer advisories (1 critical) | Critical | CLOSED 2026-12-11 | CHG-11; CI audit gate added. |
+| R-06 | 3D engine (~820 KB gz) on every page for every device | High | CLOSED 2026-12-11 | CHG-10 |
+| R-07 | Rate limit is per serverless instance | Medium | OPEN | Add a Vercel Firewall rate-limit rule on `/api/*` (T-05). |
+| R-08 | IndexNow endpoint open until secret is set | Low | MITIGATED | Set `INDEXNOW_TRIGGER_SECRET` in Vercel + GitHub (T-04). |
+| R-09 | No full script CSP | Low | OPEN | T-06 |
+| R-10 | Gmail SMTP deliverability / app-password handling | Medium | OPEN | Move to Resend/Postmark (T-07). |
+| R-11 | Logo PNGs show an AI-image-generator sparkle mark bottom-right | Medium (brand) | OPEN | Redraw the logo as SVG without the mark (T-09). |
+| R-12 | Unverified case-study result (more grant applications) on /portfolio | Medium | OPEN | CEO to confirm with Stand-Up Africa Services. |
+| R-13 | Form origin allow-list must include every production domain | Medium | OPEN | `lib/api-utils.ts` ALLOWED_ORIGINS; add `alfinega.com` if the site moves. |
+| R-14 | Six advertised services, proof for only web design | Medium | OPEN | Business decision (T-10). |
+
+### Updates 2026-12-12
+| ID | Risk | Severity | Status | Notes |
+| --- | --- | --- | --- | --- |
+| R-11 | Logo carried an AI-generator mark | Medium | CLOSED 2026-12-12 | CHG-2026-12-12-02 |
+| R-15 | `makindyess.dev.alfinega.com` serves an invalid/expired SSL certificate — visitors see a browser security warning | High | OPEN | Found by the screenshot run (ERR_CERT_DATE_INVALID). Renew the certificate at the host. Card shows the drawn preview until fixed. |
+| R-16 | Portfolio calls a client "NAGABA Association"; the live site brands itself "NWYNA" | Low | OPEN | Confirm the client's current name; edit `content/projects.json`. |
+| R-17 | 3D on phones downloads ~820 KB compressed and uses GPU/battery | Medium | ACCEPTED | DEC-010. Watch Vercel Speed Insights mobile LCP/INP after merge. |
+| R-18 | /about/story still says the team aims to "double capacity by mid-2026" (now past) | Low | OPEN | CEO to update the hiring line. |
+| R-19 | Scheduled workflows run only on the default branch | Low | OPEN | Weekly screenshots begin after merge to `alffy`. |
+| R-20 | Several client sites still use stock or placeholder images (seen in screenshots) | Medium | OPEN | Part of R-04: finish client sites. |

@@ -1,0 +1,126 @@
+---
+tags: [brain, changes]
+created: 2026-12-11
+---
+# CHANGES
+
+Newest at the bottom. Each entry: ID · files · why · decisions · risks · verification · unresolved.
+Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy`). Commit f008568 and later.
+
+### CHG-2026-12-11-01 — Per-page SEO metadata
+- **Files:** `lib/site.ts` (new), `app/layout.tsx`, all 29 `app/**/page.tsx`
+- **Why:** every page declared `canonical = https://alffy.alfinega.com` and shared the homepage og:title/og:url (R-01). Seven pages had no description.
+- **Decisions:** DEC-002. Descriptions written for the 4 blog posts, 3 legal pages and 3 portfolio sub-pages that lacked them. Blog posts get `og:type=article` + `publishedTime`.
+- **Verification:** built HTML inspected — VERIFIED (see VER-2026-12-11-03).
+
+### CHG-2026-12-11-02 — Fonts via CSS variables
+- **Files:** 48 component/page files (codemod), `app/globals.css`, `app/layout.tsx`
+- **Why:** ~300 inline styles named fonts literally (`'Syne'`). Under Turbopack the self-hosted family is named `syne`, so the literal still matched (CSS family names are case-insensitive) — this was **not** a visible bug in production, contrary to the 2026-12-11 analysis doc, which is corrected. Using `var(--font-*)` is still correct: it carries next/font's metric-matched fallback (less layout shift) and survives a bundler change. Removed the self-referencing `--font-*` declarations from `@theme` (a cycle).
+- **Verification:** computed font family on headings = `syne, "syne Fallback"` — VERIFIED.
+
+### CHG-2026-12-11-03 — Responsive layout
+- **Files:** `app/globals.css`, codemod across pages (`minmax(Npx` → `minmax(min(Npx,100%)`, horizontal `40px` padding → `var(--gutter)`), HeroSection, PageHero, CTASection, LeadCaptureSection, HoverCard (service row), contact page, TestimonialsSection
+- **Why:** at 360 px, grids and cards clipped off the right edge; `overflow-x:hidden` hid it.
+- **Verification:** probe for un-clipped overflow on 10 pages at 360 px — VERIFIED (VER-04).
+
+### CHG-2026-12-11-04 — Navbar rebuilt
+- **Files:** `components/nav/Navbar.tsx`, `app/globals.css`
+- **Why:** desktop menu rendered on phones until JS ran (flash); 6 links + CTA overflowed 768–1079 px; dropdowns were hover-only; mobile sheet links were tabbable while hidden.
+- **Now:** CSS breakpoint at 1080 px, keyboard/click/hover dropdowns, `aria-current`, `inert` sheet, accordion sub-menus, WhatsApp/email/phone in the sheet. Portfolio dropdown removed (2 of 3 sub-pages were empty); label "Work".
+- **Verification:** screenshots 360/1440 — VERIFIED visually. Keyboard navigation — NOT VERIFIED (manual check needed).
+
+### CHG-2026-12-11-05 — Floating WhatsApp + cookie banner
+- **Files:** `components/ui/WhatsAppButton.tsx`, `components/ui/CookieBanner.tsx`, `app/globals.css`
+- **Why:** the WhatsApp button covered the cookie banner's Decline button.
+- **Now:** button lifts above the banner while it is open; icon-only under 480 px; pre-filled message names the page's topic; banner appears after 1.2 s; Consent Mode v2 fields added.
+- **Verification:** screenshot — VERIFIED.
+
+### CHG-2026-12-11-06 — Form API hardening
+- **Files:** `lib/api-utils.ts`, `app/api/contact/route.ts`, `app/api/newsletter/route.ts`
+- **Why:** user input went into email HTML unescaped; newsletter had no size cap; origin check unused; `CONTACT_TO` ignored.
+- **Now:** `readForm()` (origin, rate limit, 10 KB cap, honeypot), `clean()`, `escapeHtml()`, strict email check, CR/LF stripped from subjects, shared transporter, field-level errors.
+- **Verification:** typecheck — VERIFIED. Live email send — NOT VERIFIED (needs SMTP credentials; test on the Vercel preview).
+- **Risk:** origin allow-list is `alffy.alfinega.com`, localhost, and `*.vercel.app` outside production. A new custom domain must be added to `ALLOWED_ORIGINS`.
+
+### CHG-2026-12-11-07 — Forms rebuilt + free audit endpoint
+- **Files:** `components/ui/ContactForm.tsx`, `components/ui/NewsletterForm.tsx`, `components/sections/LeadCaptureSection.tsx`, `lib/use-submit.ts` (new), `app/api/audit/route.ts` (new)
+- **Why:** the audit form posted to the newsletter API with only an email; labels were not linked to inputs; 14 px inputs zoom on iOS; contact form was two columns at every width.
+- **Now:** labelled fields, phone/WhatsApp field, budget ranges aligned to /pricing, inline errors, success states, GA4 `generate_lead`.
+- **Verification:** axe-core — no serious/critical issues on checked pages (VER-05). Submit flow end-to-end — NOT VERIFIED.
+
+### CHG-2026-12-11-08 — Sitemap and IndexNow
+- **Files:** `lib/sitemap-data.ts` (new), `app/sitemap.ts`, `app/api/indexnow/route.ts`, `.github/workflows/indexnow.yml`, `.env.example`
+- **Why:** every `lastModified` was build time; IndexNow pinged 6 URLs; endpoint was open to anyone.
+- **Now:** real dates, 27 URLs (empty portfolio pages removed), IndexNow sends every sitemap URL, optional trigger secret.
+- **Action needed:** set `INDEXNOW_TRIGGER_SECRET` in Vercel and in GitHub Actions secrets (same value). Until both are set the endpoint stays open, as before.
+- **Verification:** sitemap 27 `<url>` entries — VERIFIED. IndexNow call — NOT VERIFIED (production only).
+
+### CHG-2026-12-11-09 — Honest content
+- **Files:** `components/sections/HeroSection.tsx`, `components/sections/TestimonialsSection.tsx`, `components/sections/PortfolioPreview.tsx`, `app/portfolio/page.tsx`, `app/portfolio/web-design/page.tsx`, `lib/projects.ts` (new), `components/work/ProjectCard.tsx` (new), `app/contact/page.tsx`, service pages
+- **Now:** hero stats = 7 client sites (Alffy's own site no longer counted), 6 services, UGX prices published, founded 2025 (removed "24/7" and "5★"); testimonials hidden (DEC-006); case study no longer claims Next.js for a site built in HTML; "one working day" promise (DEC-007); browser-frame project cards with optional real screenshots (`image` field).
+- **Verification:** screenshots — VERIFIED.
+
+### CHG-2026-12-11-10 — Performance
+- **Files:** `components/3d/BabylonHero.tsx`, `BabylonSceneInner.tsx`, `babylon-shared.tsx`, `components/sections/PageHero.tsx`, `components/layout/LenisProvider.tsx`, `app/layout.tsx`, `components/layout/Footer.tsx`, `components/ui/HoverCard.tsx`, `public/*.png`, `vercel.json`
+- **Now:** 3D gate (DEC-005), render only when visible, frame-rate-independent animation; Lenis lazy and desktop-only; preloader removed (DEC-008); GA script `lazyOnload`; Footer and HoverCard are server components; PNGs compressed 1.2 MB → 280 KB; long cache headers for static assets.
+- **Verification:** VER-06 measurements — VERIFIED locally (no network throttling).
+
+### CHG-2026-12-11-11 — Dependencies and headers
+- **Files:** `package.json`, `package-lock.json`, `vercel.json`
+- **Now:** next 16.2.9 → 16.5.1, nodemailer 9 → 10.6.6, @types/nodemailer 8, `npm audit fix`. Headers: HSTS, COOP, baseline CSP (`base-uri`, `form-action`, `frame-ancestors`, `object-src`, `upgrade-insecure-requests`); removed obsolete X-XSS-Protection. A full script CSP is T-06.
+- **Verification:** `npm audit --omit=dev` → 0 vulnerabilities — VERIFIED. Headers — NOT VERIFIED (apply only on Vercel).
+
+### CHG-2026-12-11-12 — Accessibility and CI
+- **Files:** `app/globals.css` (skip link, reduced motion, focus, contrast tokens), `app/layout.tsx` (`lang="en-UG"`, skip link), `components/ui/PricingFAQ.tsx`, `.github/workflows/ci.yml` (new), `package.json` (`check` script, engines)
+- **Now:** `--text-dimmer` #6A6A8A (3.9:1) → #7E7EA2 (5.25:1); small blue text → `--blue-bright` #4C86F2; reduced-motion honoured site-wide; CI runs typecheck, audit and build on PRs.
+- **Verification:** axe-core before: 5–6 serious/critical rule failures per page; after: 0 on 6 checked pages — VERIFIED (VER-05).
+
+### CHG-2026-12-11-13 — Brain folder restructured
+- **Files:** `brain/README.md`, `PROJECT.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `CHANGES.md`, `RISKS.md`, `VERIFICATION.md`, `TASKS.md`, `SNAPSHOTS/2026-12-11.md` (all new); dated amendments appended to `PROJECT_BRAIN.md` and `STYLE_GUIDE.md`. Nothing deleted.
+
+---
+## 2026-12-12 — second round (CEO requests: process bug, logo, articles, screenshots, 3D on mobile, app design service)
+
+### CHG-2026-12-12-01 — Process section overlap on phones (bug from CEO screenshots)
+- **Files:** `components/sections/ProcessSection.tsx`, `app/globals.css` (`.process-grid`, `.process-aside`)
+- **Cause:** the heading column was `position: sticky; top: 100px` at every width. On phones the grid stacks, so the heading pinned under the navbar and the steps scrolled over it.
+- **Fix:** sticky only at ≥ 900 px (two columns). Steps are now an `<ol>` of `<li>`, titles are `<h3>`.
+- **Verification:** emulated 390 × 844 phone, scrolled to three positions through the section — no overlap — VERIFIED.
+
+### CHG-2026-12-12-02 — Logo redrawn as vector + full export set
+- **Files:** `scripts/brand/build_logo.py`, `scripts/brand/export.sh`, `public/brand/**` (SVG, PNG, WebP, PDF, EPS, README), `public/favicon.ico`, `favicon-16/32/48`, `icon.svg`, `apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png`, `logo.png`, `logo-nav.png`, `og-image.png`, `public/manifest.json`, `app/layout.tsx` (icons), `components/nav/Navbar.tsx`, `components/layout/Footer.tsx`
+- **Why:** the old logo was a raster AI image with a texture that blurred at small sizes and a generator sparkle mark (R-11).
+- **Now:** exact geometry (symmetric strokes, overhanging crossbar), continuous silver gradient, ALFINEGA in Cinzel 500 and Alffy in Syne 800 converted to outlines; variants: stacked, mark, horizontal lockup, mono black/white/blue, app icon, maskable icon, bold favicon geometry for 16–48 px, OG image.
+- **Verification:** rendered previews at 16, 32, 48, 64 px and full size — VERIFIED visually. Old raster files replaced in place (same paths); git history keeps them.
+
+### CHG-2026-12-12-03 — Real portfolio screenshots via a self-hosted tool
+- **Files:** `content/projects.json` (new source of project data), `lib/projects.ts`, `scripts/screenshots/capture.mjs`, `.github/workflows/screenshots.yml`, `public/work/*.webp`, `public/work/manifest.json`, `components/work/ProjectCard.tsx`, `app/portfolio/page.tsx`, `app/globals.css`
+- **How:** headless Chrome on GitHub's runner photographs each live site (desktop 1440 × 900, phone 390 × 844), saves WebP and a manifest, and commits them. Weekly (Mon 03:17 UTC), on demand from the Actions tab, and when the project list changes. No third-party screenshot API. A failed capture keeps the previous image.
+- **First run:** 2026-12-12 03:13 UTC, run 48923821374 — 6 of 7 captured (commit c1a638d). `makindyess.dev.alfinega.com` failed: `net::ERR_CERT_DATE_INVALID` (R-15).
+- **Note:** GitHub runs scheduled workflows only on the default branch, so the weekly refresh starts after merge to `alffy` (R-19).
+
+### CHG-2026-12-12-04 — 3D on phones (supersedes DEC-005, see DEC-010)
+- **Files:** `components/3d/BabylonHero.tsx`, `components/3d/BabylonSceneInner.tsx`, `components/3d/babylon-shared.tsx` (`ResponsiveRig`), `components/sections/HeroSection.tsx`, `app/globals.css`
+- **Now:** loads on any device with WebGL, ≥ 2 GB RAM (if reported), no reduce-motion, no data saver; after the hero is visible and the browser is idle. Render resolution capped at 1.5× on touch devices; portrait screens use a fixed horizontal field of view so scenes stay framed; home scene lifted behind the headline on portrait phones (CSS); canvas `tabindex=-1` and `pointer-events: none` so it never takes focus or hijacks scrolling.
+- **Tried and removed:** moving the camera target / `targetScreenOffset` — react-babylonjs re-applies camera props on render, so it did not stick on the home scene. Replaced by a CSS transform.
+- **Verification:** emulated phone (390 × 844, DPR 2, touch, SwiftShader WebGL): one canvas at 585 × 1266 px on `/` and on `/services/app-design`; framed behind headline — VERIFIED. Real-device battery/data impact — NOT VERIFIED (R-17).
+
+### CHG-2026-12-12-05 — New service: Web, Mobile & Desktop App Design
+- **Files:** `app/services/app-design/page.tsx` (new), `app/services/page.tsx`, `components/sections/ServicesSection.tsx`, `components/nav/Navbar.tsx`, `components/layout/Footer.tsx`, `components/ui/ContactForm.tsx`, `components/ui/WhatsAppButton.tsx`, `lib/sitemap-data.ts`, `app/layout.tsx` (schema), `components/sections/HeroSection.tsx` (7 services), service eyebrows renumbered 02→07, `app/about/story/page.tsx` (Dec 2026 milestone; "8 live projects" → "7 client sites")
+- **Content:** platforms, deliverables, three engagement types with fixed quotes after discovery (no invented prices), process, FAQ with FAQPage schema, Service schema.
+
+### CHG-2026-12-12-06 — Blog content system + 24 articles
+- **Files:** `lib/blog.ts`, `app/blog/[slug]/page.tsx`, `app/blog/page.tsx`, `components/blog/BlogIndex.tsx`, `components/blog/ShareBar.tsx`, `content/blog/*.md` (24), `app/sitemap.ts`, `lib/sitemap-data.ts`, `app/api/indexnow/route.ts` (reads live sitemap), `package.json` (`marked` 17); removed `app/blog/<6 slugs>/page.tsx`, `components/ui/BlogSchema.tsx`, `HoverBlogCard`
+- **Articles:** 6 existing rewritten and expanded at the same URLs (original dates kept, `updated: 2026-12-12`; unsourced figures removed); 18 new. ~22,000 words. Categories: Web Design, App Design, SEO, Marketing, Branding, Security, Media, Business.
+- **Article page:** table of contents, heading anchors, reading time, breadcrumbs, BlogPosting + BreadcrumbList schema, share bar (WhatsApp first), category CTA, related posts.
+- **Fact checks:** the data-protection article was checked against DLA Piper's summary and NITA-U (registration under Reg. 13; immediate breach notification to PDPO; PDPO decides on notifying individuals); payment providers checked against Flutterwave's Uganda docs and Pesapal's Uganda site. Sources listed in the article.
+- **Verification:** 24 posts statically generated; no broken internal links (script); axe clean on sampled articles — VERIFIED.
+
+### CHG-2026-12-12-07 — Page hero grows with its content
+- **Files:** `components/sections/PageHero.tsx`
+- **Why:** long titles on phones pushed the eyebrow under the navbar (/blog).
+- **Fix:** `minHeight` instead of `height`; padding below the navbar.
+
+### CHG-2026-12-12-08 — Accessibility follow-ups
+- **Files:** `lib/blog.ts` (checklists render as visual boxes, not unlabelled checkboxes), `app/globals.css` (active filter-chip count contrast)
+- **Verification:** axe-core serious/critical on `/`, `/blog`, two articles, `/services/app-design`, `/portfolio`, `/contact`, `/pricing` → 0 — VERIFIED.

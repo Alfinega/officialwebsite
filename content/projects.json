@@ -1,0 +1,103 @@
+{
+  "_comment": "Portfolio projects. The screenshot workflow (.github/workflows/screenshots.yml) photographs each url into public/work/<slug>.webp. Edit here; every card and page updates.",
+  "projects": [
+    {
+      "slug": "makindye-junior-academy",
+      "name": "Makindye Junior Academy",
+      "url": "https://makindyeja.dev.alfinega.com",
+      "sector": "Education",
+      "location": "Makindye, Kampala",
+      "accent": "#2C6FED",
+      "featured": true,
+      "tags": [
+        "School website",
+        "Admissions"
+      ],
+      "desc": "Mobile-first school website with a prospectus, admissions section, gallery and contact system."
+    },
+    {
+      "slug": "stand-up-africa-services",
+      "name": "Stand-Up Africa Services",
+      "url": "https://suas.dev.alfinega.com",
+      "sector": "NGO",
+      "location": "Kampala, Uganda",
+      "accent": "#D4A843",
+      "featured": true,
+      "tags": [
+        "NGO",
+        "English / French"
+      ],
+      "desc": "Bilingual English and French website for an African NGO working on community development and sustainable agriculture."
+    },
+    {
+      "slug": "e2e-hub-africa",
+      "name": "E2E Hub Africa",
+      "url": "https://e2ehub.dev.alfinega.com",
+      "sector": "Consulting",
+      "location": "Kampala, Uganda",
+      "accent": "#22B8A6",
+      "featured": true,
+      "tags": [
+        "Corporate",
+        "Lead generation"
+      ],
+      "desc": "Consulting firm website with service pages, team profiles and an enquiry funnel."
+    },
+    {
+      "slug": "makindye-secondary-school",
+      "name": "Makindye Secondary School",
+      "url": "https://makindyess.dev.alfinega.com",
+      "sector": "Education",
+      "location": "Makindye, Kampala",
+      "accent": "#4C86F2",
+      "featured": false,
+      "tags": [
+        "School website",
+        "News"
+      ],
+      "desc": "Secondary school website with academic programmes, staff directory, news and an online enquiry form."
+    },
+    {
+      "slug": "kennedy-secondary-school",
+      "name": "Kennedy Secondary School",
+      "url": "https://kennedyss.dev.alfinega.com",
+      "sector": "Education",
+      "location": "Kampala, Uganda",
+      "accent": "#8B7CF6",
+      "featured": false,
+      "tags": [
+        "School website",
+        "Calendar"
+      ],
+      "desc": "SDA secondary school website with an academic calendar, parents section and event announcements."
+    },
+    {
+      "slug": "light-high-school",
+      "name": "Light High School",
+      "url": "https://lighths.dev.alfinega.com",
+      "sector": "Education",
+      "location": "Uganda",
+      "accent": "#F59E0B",
+      "featured": false,
+      "tags": [
+        "School website",
+        "Local SEO"
+      ],
+      "desc": "Secondary school website built to be found in local Google searches."
+    },
+    {
+      "slug": "nagaba-association",
+      "name": "NAGABA Association",
+      "url": "https://nagaba.proj.alfinega.com",
+      "sector": "NGO",
+      "location": "Uganda",
+      "accent": "#E11D74",
+      "featured": false,
+      "tags": [
+        "NGO",
+        "Donations"
+      ],
+      "desc": "Website for a women, youth and needy association with a clear mission and donation call to action."
+    }
+  ]
+}

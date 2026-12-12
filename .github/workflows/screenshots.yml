@@ -1,0 +1,67 @@
+name: Portfolio screenshots
+
+# Photographs every live client site with headless Chrome on GitHub's runner and commits
+# the images to public/work/. No third-party screenshot API. CHG-2026-12-12-03
+#
+# Runs:
+#  • every Monday 03:17 UTC (06:17 in Kampala)
+#  • on demand: Actions tab → "Portfolio screenshots" → Run workflow (optionally a list of slugs)
+#  • when content/projects.json or the capture script changes
+# The commit it makes only touches public/work/, which is not in the paths below, so it
+# never re-triggers itself.
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Comma-separated project slugs (empty = all)'
+        required: false
+        default: ''
+  push:
+    paths:
+      - content/projects.json
+      - scripts/screenshots/**
+      - .github/workflows/screenshots.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install capture tools (not added to package.json)
+        run: |
+          mkdir -p /tmp/shot && cd /tmp/shot
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund puppeteer-core@24 sharp@0.34
+      - name: Fonts for faithful rendering
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-color-emoji >/dev/null
+      - name: Capture
+        env:
+          NODE_PATH: /tmp/shot/node_modules
+          CHROME: /usr/bin/google-chrome
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          cp scripts/screenshots/capture.mjs /tmp/shot/capture.mjs
+          node /tmp/shot/capture.mjs
+        working-directory: ${{ github.workspace }}
+      - name: Commit screenshots
+        run: |
+          git config user.name "alffy-screenshots[bot]"
+          git config user.email "screenshots@alfinega.com"
+          git add public/work
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "chore(work): refresh portfolio screenshots [$(date -u +%Y-%m-%d)]"
+          git push

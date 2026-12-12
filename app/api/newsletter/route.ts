@@ -1,35 +1,18 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { checkRateLimit } from '@/lib/api-utils'
-import nodemailer from 'nodemailer'
+import type { NextRequest } from 'next/server'
+import { readForm, clean, isEmail, sendMail, rowsHtml, rowsText, json } from '@/lib/api-utils'
 
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get('x-forwarded-for') ?? 'unknown'
-  if (!checkRateLimit(ip)) return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
+  const r = await readForm(req)
+  if ('res' in r) return r.res
+  const email = clean(r.body.email, 254)
+  if (!isEmail(email)) return json({ error: 'Please enter a valid email address.' }, 400)
 
-  let body: { email?: string }
-  try { body = await req.json() } catch { return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 }) }
-
-  const { email } = body
-  if (!email || !email.includes('@')) return NextResponse.json({ error: 'Valid email required' }, { status: 400 })
-
+  const rows: [string, string][] = [['Email', email], ['Date', new Date().toISOString()]]
   try {
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST ?? 'smtp.gmail.com',
-      port: Number(process.env.SMTP_PORT ?? 587),
-      secure: false,
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-    })
-
-    await transporter.sendMail({
-      from: `"Alffy Newsletter" <${process.env.SMTP_USER}>`,
-      to: 'contact@alfinega.com',
-      subject: `New newsletter subscriber: ${email}`,
-      text: `New subscriber: ${email}\nDate: ${new Date().toISOString()}`,
-    })
-
-    return NextResponse.json({ success: true })
+    await sendMail({ fromName: 'Alffy Newsletter', subject: `New newsletter subscriber: ${email}`, html: rowsHtml('New newsletter subscriber', rows), text: rowsText(rows) })
+    return json({ success: true })
   } catch (err) {
     console.error('Newsletter email error:', err)
-    return NextResponse.json({ error: 'Failed to subscribe' }, { status: 500 })
+    return json({ error: 'Subscription failed. Please try again later.' }, 502)
   }
 }

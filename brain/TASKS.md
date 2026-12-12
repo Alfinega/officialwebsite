@@ -1,0 +1,39 @@
+---
+tags: [brain, tasks]
+created: 2026-12-11
+---
+# TASKS
+
+Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
+
+## Needs the CEO
+- [ ] T-01 Confirm or delete the three testimonials (R-03). To show one: `verified: true` in `components/sections/TestimonialsSection.tsx` and add the client to `lib/projects.ts`.
+- [ ] T-02 Confirm the public email (DEC-004) — one line in `lib/site.ts`.
+- [ ] T-03 Review the Vercel preview of this branch, then merge to `alffy`.
+
+## Setup after merge
+- [ ] T-04 Set `INDEXNOW_TRIGGER_SECRET` in Vercel (Production) and as a GitHub Actions secret.
+- [ ] T-05 Vercel Firewall: rate-limit rule on `/api/*` (e.g. 10 requests / minute / IP).
+- [ ] T-11 Search Console: resubmit the sitemap and request indexing of the service pages and blog posts.
+- [ ] T-12 Send a test message through each form on the preview and production.
+
+## Next work
+- [ ] T-06 Full script CSP (nonce-based, allow GTM, Vercel Insights).
+- [ ] T-07 Move email to a transactional provider; store newsletter subscribers in a list, not only an inbox.
+- [ ] T-08 Continue moving inline styles into shared components (DEC-003).
+- [ ] T-09 Redraw the logo as SVG without the generator mark (R-11).
+- [ ] T-10 Decide the service range; build a "Websites for schools in Uganda" landing page.
+- [ ] T-13 Real screenshots for every project card: `public/work/<slug>.webp` + `image` in `lib/projects.ts`.
+- [ ] T-14 Finish client sites and move them to their own domains (R-04).
+- [ ] T-15 Two case studies from real projects; two blog posts a month (consider MDX).
+- [ ] T-16 Publish payment terms (deposit, Mobile Money) on /pricing.
+
+## Added 2026-12-12
+- [ ] T-17 Renew the SSL certificate on makindyess.dev.alfinega.com (R-15), then run "Portfolio screenshots" from the Actions tab.
+- [ ] T-18 Confirm NAGABA vs NWYNA naming (R-16).
+- [ ] T-19 Update the hiring line on /about/story (R-18).
+- [ ] T-20 Replace social profile pictures with `public/brand/png/alffy-profile-800.png`; send printers the files in `public/brand/print/`.
+- [ ] T-21 After merge, watch mobile Core Web Vitals in Speed Insights for two weeks (R-17).
+- T-09 Redraw the logo as SVG — DONE 2026-12-12 (CHG-2026-12-12-02)
+- T-13 Real screenshots for every project card — DONE 2026-12-12 for 6 of 7 (CHG-2026-12-12-03); makindyess blocked by R-15
+- T-15 Articles — PARTLY DONE 2026-12-12: 24 posts on the new system (CHG-2026-12-12-06); case studies still open

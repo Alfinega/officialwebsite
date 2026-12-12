@@ -1,301 +1,173 @@
 'use client'
 
-import Link from 'next/link'
-import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
+/**
+ * Navbar — CHG-2026-12-11-04
+ *
+ * Layout switches with CSS media queries (globals.css → .nav-*), not a JS width
+ * check, so the server HTML is already correct on phones (no desktop-menu flash).
+ * Desktop breakpoint is 1080px: six links + logo + CTA do not fit at 768–1079px.
+ * Dropdowns open on hover, keyboard focus, or click/tap; Escape closes everything.
+ * The mobile sheet is `inert` while closed so its links are not tab-reachable.
+ */
 
-const NAV = [
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
+import { SITE } from '@/lib/site'
+
+type Item = { label: string; href: string; children?: { label: string; href: string }[] }
+
+const NAV: Item[] = [
   { label: 'Services', href: '/services', children: [
-    { label: 'Web Design & Development',        href: '/services/web-design' },
+    { label: 'All services',                     href: '/services' },
+    { label: 'Web Design & Development',         href: '/services/web-design' },
+    { label: 'Web, Mobile & Desktop App Design', href: '/services/app-design' },
     { label: 'SEO & Digital Marketing',          href: '/services/seo-marketing' },
     { label: 'Branding & Graphic Design',        href: '/services/branding-design' },
     { label: 'Video, Animation & Image Editing', href: '/services/media-production' },
     { label: 'Architectural Visualisation',      href: '/services/architectural-visualisation' },
     { label: 'Cybersecurity & Data Services',    href: '/services/cybersecurity-data' },
   ]},
-  { label: 'Portfolio', href: '/portfolio', children: [
-    { label: 'All Work',            href: '/portfolio' },
-    { label: 'Web Design',          href: '/portfolio/web-design' },
-    { label: 'Branding & Graphics', href: '/portfolio/branding' },
-    { label: 'Video & Animation',   href: '/portfolio/video' },
-  ]},
+  { label: 'Work', href: '/portfolio' },
   { label: 'About', href: '/about', children: [
-    { label: 'Our Story', href: '/about/story' },
-    { label: 'The Team',  href: '/about/team' },
-    { label: 'Why Alffy', href: '/about/why' },
+    { label: 'About Alffy', href: '/about' },
+    { label: 'Our Story',   href: '/about/story' },
+    { label: 'The Team',    href: '/about/team' },
+    { label: 'Why Alffy',   href: '/about/why' },
   ]},
-  { label: 'Blog',    href: '/blog' },
   { label: 'Pricing', href: '/pricing' },
+  { label: 'Blog',    href: '/blog' },
   { label: 'Careers', href: '/careers' },
 ]
 
+const Chevron = () => (
+  <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" style={{ opacity: 0.5 }}>
+    <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+const isActive = (path: string, href: string) => href === '/' ? path === '/' : path === href || path.startsWith(href + '/')
+
 export default function Navbar() {
-  const [scrolled,   setScrolled]   = useState(false)
-  const [menuOpen,   setMenuOpen]   = useState(false)
-  const [activeDrop, setActiveDrop] = useState<string | null>(null)
-  const [isMobile,   setIsMobile]   = useState(false)
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const path = usePathname() || '/'
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [drop, setDrop] = useState<string | null>(null)
+  const sheetRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768)
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-    return () => window.removeEventListener('resize', checkMobile)
-  }, [])
-
-  useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 50)
+    const fn = () => setScrolled(window.scrollY > 24)
+    fn()
     window.addEventListener('scroll', fn, { passive: true })
     return () => window.removeEventListener('scroll', fn)
   }, [])
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
-  }, [menuOpen])
+  // Close menus on navigation
+  useEffect(() => { setOpen(false); setDrop(null) }, [path])
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenuOpen(false); setActiveDrop(null) } }
+    document.documentElement.style.overflow = open ? 'hidden' : ''
+    const sheet = sheetRef.current
+    if (sheet) {
+      if (open) sheet.removeAttribute('inert')
+      else sheet.setAttribute('inert', '')
+    }
+    return () => { document.documentElement.style.overflow = '' }
+  }, [open])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); setDrop(null) } }
+    const onClick = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest('.nav-item')) setDrop(null) }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    document.addEventListener('click', onClick)
+    return () => { window.removeEventListener('keydown', onKey); document.removeEventListener('click', onClick) }
   }, [])
-
-  const openDrop  = (l: string) => { clearTimeout(timer.current); setActiveDrop(l) }
-  const closeDrop = () => { timer.current = setTimeout(() => setActiveDrop(null), 140) }
-
-  const navBg = scrolled
-    ? 'rgba(4,4,12,0.94)'
-    : menuOpen ? '#04040C' : 'transparent'
 
   return (
     <>
-      <style>{`
-        .nav-link:hover { color: #2C6FED !important; }
-        .drop-link:hover { color: #2C6FED !important; background: rgba(44,111,237,0.06) !important; }
-        .mob-link:hover { color: #2C6FED !important; }
-        .nav-cta:hover { opacity: 0.88; transform: scale(0.98); }
-        .ham-bar { display: block; width: 22px; height: 1.5px; background: #E4E4F0; border-radius: 1px; transition: all 0.32s cubic-bezier(0.16,1,0.3,1); }
-      `}</style>
-
-      <nav
-        role="navigation"
-        aria-label="Main"
-        style={{
-          position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200,
-          height: 68, display: 'flex', alignItems: 'center',
-          background: navBg,
-          backdropFilter: scrolled ? 'blur(20px)' : 'none',
-          WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(28,28,52,0.8)' : '1px solid transparent',
-          transition: 'background 0.4s ease, border-color 0.4s ease',
-        }}
-      >
-        <div style={{
-          width: '100%', maxWidth: 1440, margin: '0 auto',
-          padding: '0 24px',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        }}>
-
-          {/* Logo */}
+      <header className="nav" data-scrolled={scrolled} data-open={open}>
+        <div className="nav-inner">
           <Link href="/" aria-label="Alffy home" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', flexShrink: 0 }}>
-            <Image src="/logo-nav.png" alt="Alffy" width={34} height={34} priority style={{ borderRadius: 6 }} />
-            <span style={{ fontFamily: "'Syne',sans-serif", fontWeight: 800, fontSize: 14, color: '#E4E4F0', letterSpacing: '-0.02em', lineHeight: 1 }}>
-              Alffy
-              <span style={{ fontWeight: 400, fontSize: 11, opacity: 0.45, marginLeft: 4 }}>(Alfinega)</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/alffy-icon.svg" alt="" width={34} height={34} style={{ display: 'block', borderRadius: 8 }} />
+            <span style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800, fontSize: 15, color: 'var(--text)', letterSpacing: '-0.02em', lineHeight: 1 }}>
+              Alffy<span style={{ fontWeight: 400, fontSize: 11, color: 'var(--text-dimmer)', marginLeft: 5 }}>(Alfinega)</span>
             </span>
           </Link>
 
-          {/* Desktop links — hidden on mobile via JS state */}
-          {!isMobile && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-              {NAV.map(item => (
-                <div
-                  key={item.label}
-                  style={{ position: 'relative' }}
-                  onMouseEnter={() => item.children && openDrop(item.label)}
-                  onMouseLeave={closeDrop}
-                >
-                  <Link
-                    href={item.href}
-                    className="nav-link"
-                    aria-haspopup={item.children ? 'true' : undefined}
-                    style={{
-                      display: 'flex', alignItems: 'center', gap: 4,
-                      padding: '7px 13px', borderRadius: 8, textDecoration: 'none',
-                      fontFamily: "'Outfit',sans-serif", fontSize: 14, fontWeight: 400,
-                      color: '#CCCCEE',
-                      background: activeDrop === item.label ? 'rgba(255,255,255,0.05)' : 'transparent',
-                      transition: 'color 0.2s, background 0.2s',
-                    }}
-                  >
-                    {item.label}
-                    {item.children && (
-                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style={{ opacity: 0.4, marginTop: 1, transition: 'transform 0.2s', transform: activeDrop === item.label ? 'rotate(180deg)' : 'none' }}>
-                        <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    )}
-                  </Link>
-
-                  {/* Dropdown */}
-                  {item.children && activeDrop === item.label && (
-                    <div
-                      onMouseEnter={() => openDrop(item.label)}
-                      onMouseLeave={closeDrop}
-                      style={{
-                        position: 'absolute', top: 'calc(100% + 6px)', left: 0,
-                        background: '#0A0A16', border: '1px solid rgba(28,28,52,0.9)',
-                        borderRadius: 14, overflow: 'hidden', minWidth: 230,
-                        boxShadow: '0 20px 60px rgba(0,0,0,0.7)',
-                        animation: 'fadeUp 0.22s cubic-bezier(0.16,1,0.3,1) forwards',
-                      }}
+          <nav aria-label="Main">
+            <ul className="nav-links" style={{ listStyle: 'none' }}>
+              {NAV.map(item => {
+                const active = isActive(path, item.href)
+                if (!item.children) {
+                  return (
+                    <li key={item.label} className="nav-item">
+                      <Link href={item.href} className="nav-link" aria-current={active ? 'page' : undefined}>{item.label}</Link>
+                    </li>
+                  )
+                }
+                const isOpen = drop === item.label
+                return (
+                  <li key={item.label} className="nav-item" data-open={isOpen}>
+                    <button
+                      type="button"
+                      className="nav-link"
+                      aria-expanded={isOpen}
+                      aria-haspopup="true"
+                      aria-current={active ? 'page' : undefined}
+                      onClick={() => setDrop(isOpen ? null : item.label)}
                     >
+                      {item.label} <Chevron />
+                    </button>
+                    <div className="nav-drop">
                       {item.children.map(c => (
-                        <Link
-                          key={c.href}
-                          href={c.href}
-                          className="drop-link"
-                          onClick={() => setActiveDrop(null)}
-                          style={{
-                            display: 'block', padding: '10px 16px', textDecoration: 'none',
-                            fontFamily: "'Outfit',sans-serif", fontSize: 13, color: '#CCCCEE',
-                            transition: 'color 0.18s, background 0.18s',
-                          }}
-                        >
-                          {c.label}
-                        </Link>
+                        <Link key={c.href} href={c.href} aria-current={path === c.href ? 'page' : undefined}>{c.label}</Link>
                       ))}
                     </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
 
-          {/* Right: CTA + hamburger */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
-            {!isMobile && (
-              <Link
-                href="/contact"
-                className="nav-cta"
-                style={{
-                  padding: '9px 22px', borderRadius: 100,
-                  background: 'linear-gradient(135deg,#2C6FED,#1A52C4)',
-                  color: '#fff', textDecoration: 'none',
-                  fontFamily: "'Syne',sans-serif", fontWeight: 600, fontSize: 13,
-                  boxShadow: '0 0 22px rgba(44,111,237,0.28)',
-                  transition: 'opacity 0.2s, transform 0.2s cubic-bezier(0.16,1,0.3,1)',
-                  display: 'inline-block',
-                }}
-              >
-                Get Started
-              </Link>
-            )}
-
-            {/* Hamburger — only on mobile */}
-            {isMobile && (
-              <button
-                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-                aria-expanded={menuOpen}
-                onClick={() => setMenuOpen(p => !p)}
-                style={{
-                  background: 'none', border: 'none', cursor: 'pointer',
-                  padding: 8, display: 'flex', flexDirection: 'column',
-                  gap: 5, alignItems: 'center', justifyContent: 'center',
-                }}
-              >
-                <span className="ham-bar" style={{ transform: menuOpen ? 'rotate(45deg) translate(4.5px, 4.5px)' : 'none' }} />
-                <span className="ham-bar" style={{ transform: menuOpen ? 'scaleX(0)' : 'none', opacity: menuOpen ? 0 : 1 }} />
-                <span className="ham-bar" style={{ transform: menuOpen ? 'rotate(-45deg) translate(4.5px, -4.5px)' : 'none' }} />
-              </button>
-            )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+            <Link href="/contact" className="btn-primary nav-cta" style={{ minHeight: 40, fontSize: 13, padding: '0 20px' }}>Start a project</Link>
+            <button
+              type="button"
+              className="nav-burger"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              onClick={() => setOpen(o => !o)}
+            >
+              <span /><span /><span />
+            </button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* Mobile full-screen overlay */}
-      {isMobile && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          style={{
-            position: 'fixed', inset: 0, zIndex: 190,
-            background: '#04040C',
-            transform: menuOpen ? 'translateX(0)' : 'translateX(100%)',
-            transition: 'transform 0.38s cubic-bezier(0.16,1,0.3,1)',
-            overflowY: 'auto',
-            paddingTop: 68,
-            display: 'flex', flexDirection: 'column',
-          }}
-        >
-          <div style={{ padding: '24px 28px', flex: 1 }}>
-            {/* Nav items with staggered appear */}
-            {NAV.map((item, i) => (
-              <div key={item.label}>
-                <Link
-                  href={item.href}
-                  className="mob-link"
-                  onClick={() => setMenuOpen(false)}
-                  style={{
-                    display: 'block', padding: '14px 0',
-                    borderBottom: '1px solid #111120', textDecoration: 'none',
-                    fontFamily: "'Syne',sans-serif", fontWeight: 700,
-                    fontSize: 'clamp(1.4rem,5vw,2rem)', color: '#E4E4F0',
-                    transition: 'color 0.2s',
-                    opacity: 0,
-                    animation: menuOpen ? `fadeUp 0.5s ${0.05 + i * 0.06}s cubic-bezier(0.16,1,0.3,1) forwards` : 'none',
-                  }}
-                >
-                  {item.label}
-                </Link>
-                {item.children && (
-                  <div style={{ paddingLeft: 12, paddingTop: 6, paddingBottom: 6 }}>
-                    {item.children.map((c, j) => (
-                      <Link
-                        key={c.href}
-                        href={c.href}
-                        className="mob-link"
-                        onClick={() => setMenuOpen(false)}
-                        style={{
-                          display: 'block', padding: '5px 0',
-                          fontFamily: "'Outfit',sans-serif", fontSize: 14, color: '#6A6A8A',
-                          textDecoration: 'none', transition: 'color 0.2s',
-                          opacity: 0,
-                          animation: menuOpen ? `fadeUp 0.5s ${0.12 + i * 0.06 + j * 0.03}s cubic-bezier(0.16,1,0.3,1) forwards` : 'none',
-                        }}
-                      >
-                        {c.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
+      <div id="mobile-nav" ref={sheetRef} className="nav-sheet" data-open={open} aria-label="Site menu">
+        <nav aria-label="Mobile">
+          {NAV.map(item => item.children ? (
+            <details key={item.label} open={isActive(path, item.href)}>
+              <summary>{item.label}<Chevron /></summary>
+              <div className="sheet-sub">
+                {item.children.map(c => (
+                  <Link key={c.href} href={c.href} aria-current={path === c.href ? 'page' : undefined}>{c.label}</Link>
+                ))}
               </div>
-            ))}
-
-            {/* Contact info */}
-            <div style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid #111120', opacity: 0, animation: menuOpen ? 'fadeUp 0.5s 0.5s cubic-bezier(0.16,1,0.3,1) forwards' : 'none' }}>
-              <a href="mailto:contact@alfinega.com" style={{ display: 'block', color: '#2C6FED', fontFamily: "'Outfit',sans-serif", fontSize: 15, textDecoration: 'none', marginBottom: 8 }}>
-                contact@alfinega.com
-              </a>
-              <a href="tel:+256747113059" style={{ display: 'block', color: '#6A6A8A', fontFamily: "'Outfit',sans-serif", fontSize: 14, textDecoration: 'none', marginBottom: 20 }}>
-                +256 747 113 059
-              </a>
-              <Link
-                href="/contact"
-                onClick={() => setMenuOpen(false)}
-                style={{
-                  display: 'inline-block', padding: '13px 32px', borderRadius: 100,
-                  background: 'linear-gradient(135deg,#2C6FED,#1A52C4)', color: '#fff',
-                  fontFamily: "'Syne',sans-serif", fontWeight: 600, fontSize: 14,
-                  textDecoration: 'none',
-                }}
-              >
-                Start a Project →
-              </Link>
-            </div>
-          </div>
+            </details>
+          ) : (
+            <Link key={item.label} href={item.href} className="sheet-top" aria-current={isActive(path, item.href) ? 'page' : undefined}>{item.label}</Link>
+          ))}
+        </nav>
+        <div style={{ marginTop: 28, display: 'grid', gap: 10 }}>
+          <Link href="/contact" className="btn-primary" style={{ minHeight: 52 }}>Start a project</Link>
+          <a href={SITE.whatsappHref('Hello Alffy, I would like to discuss a project')} className="btn-ghost" style={{ minHeight: 52 }} target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+          <a href={`mailto:${SITE.email}`} style={{ marginTop: 12, color: 'var(--blue-bright)', fontSize: 15, textDecoration: 'none' }}>{SITE.email}</a>
+          <a href={`tel:${SITE.phoneE164}`} style={{ color: 'var(--text-faint)', fontSize: 15, textDecoration: 'none' }}>{SITE.phoneDisplay}</a>
         </div>
-      )}
+      </div>
     </>
   )
 }

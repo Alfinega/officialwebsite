@@ -1,0 +1,63 @@
+---
+tags: [brain, architecture]
+created: 2026-12-11
+---
+# ARCHITECTURE
+
+```mermaid
+graph LR
+  subgraph Data
+    SITE[lib/site.ts<br/>SITE + pageMeta]
+    PROJ[lib/projects.ts]
+    SMAP[lib/sitemap-data.ts]
+  end
+  subgraph Shell
+    L[app/layout.tsx] --> NAV[Navbar]
+    L --> FOOT[Footer]
+    L --> CB[CookieBanner]
+    L --> WA[WhatsAppButton]
+    L --> AE[AnalyticsEvents]
+  end
+  subgraph Pages
+    P[app/**/page.tsx] -->|metadata| SITE
+    P --> PH[PageHero] --> BH[BabylonHero gate] -.capable desktop only.-> BSI[BabylonSceneInner + scenes]
+  end
+  subgraph Forms
+    CF[ContactForm] --> US[lib/use-submit] --> API1[/api/contact/]
+    NF[NewsletterForm] --> US --> API2[/api/newsletter/]
+    LC[LeadCaptureSection] --> US --> API3[/api/audit/]
+    API1 & API2 & API3 --> AU[lib/api-utils: readForm, clean, escape, sendMail]
+  end
+  SMAP --> SM[app/sitemap.ts]
+  SMAP --> IN[/api/indexnow/]
+  PROJ --> PC[ProjectCard] --> PP[PortfolioPreview, /portfolio, /portfolio/web-design]
+```
+
+## Styling
+- Tokens in `app/globals.css` `:root` (`--bg`, `--surface`, `--text*`, `--blue`, `--blue-bright`, `--gutter`, `--nav-h`).
+- Shared classes in globals.css: `.container`, `.btn-primary`, `.btn-ghost`, `.field`, `.field-label`, `.form-grid`, `.nav-*`, `.work-*`, `.card-link`, `.svc-row`, `.quote-*`, `.chip`, `.section-index`, `.section-title`, `.hero-backdrop`, `.sr-only`, `.skip-link`.
+- Components still carry inline styles for one-off layout; anything responsive or interactive (hover, focus, breakpoints) is a class. See [[DECISIONS#DEC-003]].
+- Fonts: next/font (Syne, Outfit, JetBrains Mono) exposed as `var(--font-syne|outfit|mono)`. Never write a literal family name.
+
+## 3D (Babylon)
+`BabylonHero` renders `.hero-backdrop` always, then loads the 3D chunk only if: ≥900 px, fine pointer, no reduced motion, no data saver, not 2G/3G, ≥4 cores, ≥4 GB (if reported), WebGL; when in view and the browser is idle. `Engine renderOptions.whenVisibleOnly`. Animation uses engine delta time. Height chain: absolute `inset:0` wrapper inside a sized section.
+
+## APIs
+| Route | Purpose | Guards |
+| --- | --- | --- |
+| POST /api/contact | Project enquiry → email | origin, rate limit (per instance), 10 KB cap, honeypot, validation, HTML escaping |
+| POST /api/newsletter | Subscriber → email | same |
+| POST /api/audit | Free audit request (website URL) → email | same |
+| POST /api/indexnow | Ping IndexNow with every sitemap URL | `x-indexnow-secret` when `INDEXNOW_TRIGGER_SECRET` is set |
+
+Env: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO`, `INDEXNOW_KEY`, `INDEXNOW_TRIGGER_SECRET`.
+
+## CI
+`.github/workflows/ci.yml`: npm ci → typecheck → `npm audit --omit=dev --audit-level=high` → build, on every PR and push to `alffy`. `.github/workflows/indexnow.yml` pings after deploys.
+
+## Amendment 2026-12-12
+- **Content:** `content/projects.json` (portfolio), `content/blog/*.md` (articles). `lib/projects.ts` merges `public/work/manifest.json` screenshots into projects.
+- **Blog:** `lib/blog.ts` (front matter, `marked` renderer with heading ids, external-link rel, table wrapper, checklist boxes) → `app/blog/[slug]/page.tsx` (SSG, `dynamicParams = false`) and `app/blog/page.tsx` (featured + `BlogIndex` filter). Sitemap adds posts; IndexNow reads `/sitemap.xml`.
+- **3D:** `ResponsiveRig` inside every `<Scene>`: resolution cap (1.5× touch / 2× desktop), portrait FOV mode, canvas tabindex. Gate in `BabylonHero.canRun3D()`.
+- **Brand:** `scripts/brand/build_logo.py` → SVGs; `scripts/brand/export.sh` → PNG/ICO/WebP/PDF/EPS.
+- **Screenshots:** `scripts/screenshots/capture.mjs` (puppeteer-core + sharp, installed only in the workflow).

@@ -1,0 +1,49 @@
+---
+tags: [brain, decisions]
+created: 2026-12-11
+---
+# DECISIONS
+
+Append new decisions at the end. To change one, add a new decision that supersedes it.
+
+## DEC-001 — 2026-07-04 (recorded retroactively from STYLE_GUIDE.md)
+Inline styles + CSS variables in components; Tailwind only for reset/tokens. **Status:** partly superseded by DEC-003.
+
+## DEC-002 — 2026-12-11 — One metadata helper sets canonical per page
+Root layout must not set `alternates.canonical`, `openGraph.url` or `openGraph.title`. Every page uses `pageMeta()` from `lib/site.ts`. Reason: the layout canonical was inherited by all 29 pages (see R-01).
+
+## DEC-003 — 2026-12-11 — Responsive and interactive styling lives in CSS classes
+Inline style objects cannot hold media queries, hover or focus states. Breakpoints, hover, focus and reusable UI (buttons, fields, nav, cards) are classes in `app/globals.css`. One-off inline layout may stay. Supersedes the "inline styles everywhere" part of DEC-001. Not done: a full migration of every inline style (T-08).
+
+## DEC-004 — 2026-12-11 — contact@alfinega.com is the single public email
+Used by forms, schema and most pages before this change; the footer alone showed alffy@ (commit e39b129). Unified in `SITE.email`. **Pending CEO confirmation** — if alffy@ is correct, change one line.
+
+## DEC-005 — 2026-12-11 — 3D is a progressive enhancement, desktop only
+The CSS `.hero-backdrop` is the design; 3D fades in on capable desktops. Reason: ~820 KB compressed engine on prepaid mobile data in Uganda.
+
+## DEC-006 — 2026-12-11 — Only verified testimonials are shown
+A testimonial appears only with `verified: true`: real client, written permission, numbers confirmed. The three existing quotes are hidden pending confirmation (R-03).
+
+## DEC-007 — 2026-12-11 — Response promise is "one working day"
+Replaces "within 24 hours" and "24/7 support", which a three-person team cannot guarantee.
+
+## DEC-008 — 2026-12-11 — Remove the preloader
+It hid every page for 1.8 s and delayed largest paint. No replacement.
+
+## DEC-009 — 2026-12-11 — Empty portfolio sub-pages are noindex
+/portfolio/branding and /portfolio/video have no work: `noindex`, out of the sitemap and the nav until real projects exist. /portfolio/web-design now lists the projects.
+
+## DEC-010 — 2026-12-12 — 3D runs on phones too (supersedes DEC-005)
+At the CEO's request. Cost is contained instead of avoided: load after the hero is visible and the browser is idle, 1.5× resolution cap on touch screens, render only while visible, skip on reduce-motion / data-saver / no WebGL / < 2 GB RAM. The CSS backdrop remains the fallback. Trade-off accepted: ~820 KB compressed download on phones that load it (R-17).
+
+## DEC-011 — 2026-12-12 — Articles are Markdown files
+`content/blog/<slug>.md` with front matter, rendered at build time by `lib/blog.ts`. Anyone can add a post without touching components. Only claims that can be sourced are stated as fact; legal and payment topics cite sources.
+
+## DEC-012 — 2026-12-12 — Portfolio screenshots come from our own headless browser
+No third-party screenshot API. GitHub Actions runs headless Chrome against the live sites and commits images. Chosen over a runtime screenshot function on Vercel (cold starts, a 50 MB+ Chromium bundle, cost per request).
+
+## DEC-013 — 2026-12-12 — The logo is code
+`scripts/brand/build_logo.py` defines the geometry; every file is generated from it. Change the script, rerun `export.sh`, commit the outputs.
+
+## DEC-014 — 2026-12-12 — App design is Service 02
+Placed next to web design; later services renumbered. Priced by fixed quote after discovery; no published price until real projects set a range.

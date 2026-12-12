@@ -579,3 +579,24 @@ between ServicesSection and CTASection.
 | OI-014 | 🟢 P2 | Google Fonts external — use next/font/google | Open |
 | OI-015 | 🟢 P2 | No lead capture on homepage | Open |
 
+
+---
+
+## 19. AMENDMENT — 2026-12-11
+This file is now historical. Current state lives in `brain/README.md` → `PROJECT.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `CHANGES.md`, `RISKS.md`, `VERIFICATION.md`, `TASKS.md`, `SNAPSHOTS/`.
+Open-issues tracker (section 18) status as found on 2026-12-11, without editing the table above:
+- OI-001 scene monolith — already split into 6 lazy scene groups before 2026-12-11 (stale entry)
+- OI-002 aspirational hero stats — closed by CHG-2026-12-11-09
+- OI-003 dev subdomains — still open → RISKS R-04
+- OI-004 WhatsApp CTA — done before 2026-12-11; repositioned in CHG-2026-12-11-05
+- OI-005 Babylon error boundary — done before 2026-12-11
+- OI-006 blog CMS — open → TASKS T-15
+- OI-007 portfolio preview — done before 2026-12-11; rebuilt in CHG-2026-12-11-09
+- OI-008 testimonials unverified — mitigated → RISKS R-03
+- OI-009 mixed styling — superseded by DECISIONS DEC-003
+- OI-011 case studies — open → T-15
+- OI-012 cybersecurity credibility — open → R-14
+- OI-013 Article schema — done before 2026-12-11
+- OI-014 next/font — done before 2026-12-11
+- OI-015 homepage lead capture — done before 2026-12-11; fixed to /api/audit in CHG-2026-12-11-07
+Token drift noted: `--text-dimmer` was #6A6A8A in code (#7A7A9A here); now #7E7EA2 (CHG-2026-12-11-12).
