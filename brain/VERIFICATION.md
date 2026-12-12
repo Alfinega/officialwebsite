@@ -88,3 +88,5 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - `npm audit --omit=dev` → VERIFIED 0 vulnerabilities.
 - Weight vs previous build (home, 390 px, local) → 1476 KB vs 1458 KB transferred → VERIFIED (+~1 %).
 - Real-device performance → NOT VERIFIED (T-23). GitHub CI on `alffy` → pending at time of writing.
+
+> Amendment VER-2026-12-12-06: GitHub CI on alffy commit 4029bef — "CI — typecheck, audit, build" completed success (real Google Fonts); IndexNow workflow success → VERIFIED.
