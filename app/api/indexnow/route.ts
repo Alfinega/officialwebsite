@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
 import { SITE } from '@/lib/site'
-import { SITEMAP } from '@/lib/sitemap-data'
 
 // IndexNow key — not a secret; the protocol requires it to be publicly readable at
 // https://alffy.alfinega.com/<key>.txt. The trigger secret below IS secret: set
@@ -15,7 +14,13 @@ export async function POST(req: Request) {
   }
   const key = process.env.INDEXNOW_KEY || DEFAULT_KEY
   const host = new URL(SITE.url).host
-  const urlList = SITEMAP.map(([p]) => (p === '/' ? SITE.url : `${SITE.url}${p}`))
+  // Read the live sitemap so every page and blog post is submitted, with no list to keep in sync
+  let urlList: string[] = []
+  try {
+    const xml = await (await fetch(`${SITE.url}/sitemap.xml`, { cache: 'no-store' })).text()
+    urlList = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).slice(0, 10000)
+  } catch { /* fall through */ }
+  if (urlList.length === 0) return NextResponse.json({ error: 'Could not read sitemap.xml' }, { status: 502 })
 
   try {
     const res = await fetch('https://api.indexnow.org/indexnow', {

@@ -54,3 +54,10 @@ Env: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO`, `INDEXNOW
 
 ## CI
 `.github/workflows/ci.yml`: npm ci → typecheck → `npm audit --omit=dev --audit-level=high` → build, on every PR and push to `alffy`. `.github/workflows/indexnow.yml` pings after deploys.
+
+## Amendment 2026-12-12
+- **Content:** `content/projects.json` (portfolio), `content/blog/*.md` (articles). `lib/projects.ts` merges `public/work/manifest.json` screenshots into projects.
+- **Blog:** `lib/blog.ts` (front matter, `marked` renderer with heading ids, external-link rel, table wrapper, checklist boxes) → `app/blog/[slug]/page.tsx` (SSG, `dynamicParams = false`) and `app/blog/page.tsx` (featured + `BlogIndex` filter). Sitemap adds posts; IndexNow reads `/sitemap.xml`.
+- **3D:** `ResponsiveRig` inside every `<Scene>`: resolution cap (1.5× touch / 2× desktop), portrait FOV mode, canvas tabindex. Gate in `BabylonHero.canRun3D()`.
+- **Brand:** `scripts/brand/build_logo.py` → SVGs; `scripts/brand/export.sh` → PNG/ICO/WebP/PDF/EPS.
+- **Screenshots:** `scripts/screenshots/capture.mjs` (puppeteer-core + sharp, installed only in the workflow).

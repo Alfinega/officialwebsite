@@ -41,7 +41,7 @@ export default function ProjectCard({ p, headingLevel = 3 }: { p: Project; headi
       </a>
       <div style={{ padding: '18px 20px 22px' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
-          {[p.sector, ...p.tags].map(t => <span key={t} className="chip">{t}</span>)}
+          {[...new Set([p.sector, ...p.tags])].map(t => <span key={t} className="chip">{t}</span>)}
         </div>
         <H style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700, fontSize: 18, color: 'var(--text)', marginBottom: 4 }}>{p.name}</H>
         <p style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 11, color: 'var(--text-dimmer)', marginBottom: 10, letterSpacing: '0.04em' }}>{p.location}</p>

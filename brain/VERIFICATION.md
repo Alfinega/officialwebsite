@@ -48,3 +48,22 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Vercel headers (HSTS, CSP), redirects — NOT VERIFIED (Vercel only)
 - GA4 events — NOT VERIFIED (googletagmanager.com blocked in sandbox; check GA4 DebugView)
 - CI workflow — NOT VERIFIED until it runs on the pull request
+
+### VER-2026-12-12-01 — CI on GitHub (real Google Fonts, Node 22)
+- Run 48921646739 (commit c6f8157) and 48923825834 (06992e3): typecheck, audit, build — VERIFIED (success). This closes the "CI not verified" item in VER-2026-12-11-07.
+
+### VER-2026-12-12-02 — Screenshot workflow
+- Run 48923821374: 6 of 7 sites captured, committed as c1a638d — VERIFIED. makindyess: ERR_CERT_DATE_INVALID — FAILED (site issue, R-15).
+- Local test of `capture.mjs` against a locally served client repo — VERIFIED.
+
+### VER-2026-12-12-03 — Build and pages (local, fonts swapped for offline copies)
+- `npx tsc --noEmit` — VERIFIED; `next build` — VERIFIED; 24 `/blog/[slug]` pages prerendered (SSG) — VERIFIED; sitemap 46 URLs — VERIFIED.
+- No horizontal overflow at 360 px on `/`, `/blog`, 3 articles, `/services/app-design`, `/services`, `/portfolio`, `/portfolio/web-design`, `/about/story` — VERIFIED.
+- axe-core serious/critical: 0 on `/`, `/blog`, `/blog/website-cost-uganda-2026`, `/blog/school-website-checklist-uganda`, `/services/app-design`, `/portfolio`, `/contact`, `/pricing` — VERIFIED.
+- `npm audit --omit=dev` after adding `marked` — 0 vulnerabilities — VERIFIED.
+
+### VER-2026-12-12-04 — Phone emulation (390 × 844, DPR 2, touch, SwiftShader)
+- 3D canvas present on `/` (585 × 1266 px = 1.5× cap) and `/services/app-design` — VERIFIED
+- Canvas `tabindex=-1`, `pointer-events: none`; element under an empty hero spot is not the canvas — VERIFIED
+- Process section at three scroll positions: no overlap — VERIFIED
+- Real devices, battery and data use — NOT VERIFIED

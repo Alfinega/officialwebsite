@@ -67,19 +67,27 @@ export function ResponsiveRig() {
     const touch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
     const maxRatio = touch ? 1.5 : 2
     const apply = () => {
+      // The canvas is decoration: keep it out of the tab order (Babylon sets tabindex
+      // when inputs attach), and pointer-events are off in CSS so touches scroll the page.
+      engine.getRenderingCanvas()?.setAttribute('tabindex', '-1')
       const dpr = Math.min(window.devicePixelRatio || 1, maxRatio)
       engine.setHardwareScalingLevel(1 / dpr)
       const cam = scene.activeCamera
       if (cam) {
         const aspect = engine.getRenderWidth() / Math.max(1, engine.getRenderHeight())
-        cam.fovMode = aspect < 1 ? Camera.FOVMODE_HORIZONTAL_FIXED : Camera.FOVMODE_VERTICAL_FIXED
-        cam.fov = aspect < 1 ? 1.05 : 0.8
+        const portrait = aspect < 1
+        cam.fovMode = portrait ? Camera.FOVMODE_HORIZONTAL_FIXED : Camera.FOVMODE_VERTICAL_FIXED
+        // 0.78 rad across the width keeps a ~2-unit orbit on screen while staying large
+        cam.fov = portrait ? 0.78 : 0.8
+        // Vertical placement on tall phone heroes is done in CSS (.hero-3d), not here:
+        // react-babylonjs re-applies camera props on render, so camera offsets do not stick.
       }
     }
     apply()
+    const late = window.setTimeout(apply, 1500) // after cameras attach their inputs
     const obs = engine.onResizeObservable.add(apply)
     const camObs = scene.onActiveCameraChanged.add(apply)
-    return () => { engine.onResizeObservable.remove(obs); scene.onActiveCameraChanged.remove(camObs) }
+    return () => { clearTimeout(late); engine.onResizeObservable.remove(obs); scene.onActiveCameraChanged.remove(camObs) }
   }, [scene])
   return null
 }

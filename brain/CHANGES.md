@@ -77,3 +77,50 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 
 ### CHG-2026-12-11-13 — Brain folder restructured
 - **Files:** `brain/README.md`, `PROJECT.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `CHANGES.md`, `RISKS.md`, `VERIFICATION.md`, `TASKS.md`, `SNAPSHOTS/2026-12-11.md` (all new); dated amendments appended to `PROJECT_BRAIN.md` and `STYLE_GUIDE.md`. Nothing deleted.
+
+---
+## 2026-12-12 — second round (CEO requests: process bug, logo, articles, screenshots, 3D on mobile, app design service)
+
+### CHG-2026-12-12-01 — Process section overlap on phones (bug from CEO screenshots)
+- **Files:** `components/sections/ProcessSection.tsx`, `app/globals.css` (`.process-grid`, `.process-aside`)
+- **Cause:** the heading column was `position: sticky; top: 100px` at every width. On phones the grid stacks, so the heading pinned under the navbar and the steps scrolled over it.
+- **Fix:** sticky only at ≥ 900 px (two columns). Steps are now an `<ol>` of `<li>`, titles are `<h3>`.
+- **Verification:** emulated 390 × 844 phone, scrolled to three positions through the section — no overlap — VERIFIED.
+
+### CHG-2026-12-12-02 — Logo redrawn as vector + full export set
+- **Files:** `scripts/brand/build_logo.py`, `scripts/brand/export.sh`, `public/brand/**` (SVG, PNG, WebP, PDF, EPS, README), `public/favicon.ico`, `favicon-16/32/48`, `icon.svg`, `apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png`, `logo.png`, `logo-nav.png`, `og-image.png`, `public/manifest.json`, `app/layout.tsx` (icons), `components/nav/Navbar.tsx`, `components/layout/Footer.tsx`
+- **Why:** the old logo was a raster AI image with a texture that blurred at small sizes and a generator sparkle mark (R-11).
+- **Now:** exact geometry (symmetric strokes, overhanging crossbar), continuous silver gradient, ALFINEGA in Cinzel 500 and Alffy in Syne 800 converted to outlines; variants: stacked, mark, horizontal lockup, mono black/white/blue, app icon, maskable icon, bold favicon geometry for 16–48 px, OG image.
+- **Verification:** rendered previews at 16, 32, 48, 64 px and full size — VERIFIED visually. Old raster files replaced in place (same paths); git history keeps them.
+
+### CHG-2026-12-12-03 — Real portfolio screenshots via a self-hosted tool
+- **Files:** `content/projects.json` (new source of project data), `lib/projects.ts`, `scripts/screenshots/capture.mjs`, `.github/workflows/screenshots.yml`, `public/work/*.webp`, `public/work/manifest.json`, `components/work/ProjectCard.tsx`, `app/portfolio/page.tsx`, `app/globals.css`
+- **How:** headless Chrome on GitHub's runner photographs each live site (desktop 1440 × 900, phone 390 × 844), saves WebP and a manifest, and commits them. Weekly (Mon 03:17 UTC), on demand from the Actions tab, and when the project list changes. No third-party screenshot API. A failed capture keeps the previous image.
+- **First run:** 2026-12-12 03:13 UTC, run 48923821374 — 6 of 7 captured (commit c1a638d). `makindyess.dev.alfinega.com` failed: `net::ERR_CERT_DATE_INVALID` (R-15).
+- **Note:** GitHub runs scheduled workflows only on the default branch, so the weekly refresh starts after merge to `alffy` (R-19).
+
+### CHG-2026-12-12-04 — 3D on phones (supersedes DEC-005, see DEC-010)
+- **Files:** `components/3d/BabylonHero.tsx`, `components/3d/BabylonSceneInner.tsx`, `components/3d/babylon-shared.tsx` (`ResponsiveRig`), `components/sections/HeroSection.tsx`, `app/globals.css`
+- **Now:** loads on any device with WebGL, ≥ 2 GB RAM (if reported), no reduce-motion, no data saver; after the hero is visible and the browser is idle. Render resolution capped at 1.5× on touch devices; portrait screens use a fixed horizontal field of view so scenes stay framed; home scene lifted behind the headline on portrait phones (CSS); canvas `tabindex=-1` and `pointer-events: none` so it never takes focus or hijacks scrolling.
+- **Tried and removed:** moving the camera target / `targetScreenOffset` — react-babylonjs re-applies camera props on render, so it did not stick on the home scene. Replaced by a CSS transform.
+- **Verification:** emulated phone (390 × 844, DPR 2, touch, SwiftShader WebGL): one canvas at 585 × 1266 px on `/` and on `/services/app-design`; framed behind headline — VERIFIED. Real-device battery/data impact — NOT VERIFIED (R-17).
+
+### CHG-2026-12-12-05 — New service: Web, Mobile & Desktop App Design
+- **Files:** `app/services/app-design/page.tsx` (new), `app/services/page.tsx`, `components/sections/ServicesSection.tsx`, `components/nav/Navbar.tsx`, `components/layout/Footer.tsx`, `components/ui/ContactForm.tsx`, `components/ui/WhatsAppButton.tsx`, `lib/sitemap-data.ts`, `app/layout.tsx` (schema), `components/sections/HeroSection.tsx` (7 services), service eyebrows renumbered 02→07, `app/about/story/page.tsx` (Dec 2026 milestone; "8 live projects" → "7 client sites")
+- **Content:** platforms, deliverables, three engagement types with fixed quotes after discovery (no invented prices), process, FAQ with FAQPage schema, Service schema.
+
+### CHG-2026-12-12-06 — Blog content system + 24 articles
+- **Files:** `lib/blog.ts`, `app/blog/[slug]/page.tsx`, `app/blog/page.tsx`, `components/blog/BlogIndex.tsx`, `components/blog/ShareBar.tsx`, `content/blog/*.md` (24), `app/sitemap.ts`, `lib/sitemap-data.ts`, `app/api/indexnow/route.ts` (reads live sitemap), `package.json` (`marked` 17); removed `app/blog/<6 slugs>/page.tsx`, `components/ui/BlogSchema.tsx`, `HoverBlogCard`
+- **Articles:** 6 existing rewritten and expanded at the same URLs (original dates kept, `updated: 2026-12-12`; unsourced figures removed); 18 new. ~22,000 words. Categories: Web Design, App Design, SEO, Marketing, Branding, Security, Media, Business.
+- **Article page:** table of contents, heading anchors, reading time, breadcrumbs, BlogPosting + BreadcrumbList schema, share bar (WhatsApp first), category CTA, related posts.
+- **Fact checks:** the data-protection article was checked against DLA Piper's summary and NITA-U (registration under Reg. 13; immediate breach notification to PDPO; PDPO decides on notifying individuals); payment providers checked against Flutterwave's Uganda docs and Pesapal's Uganda site. Sources listed in the article.
+- **Verification:** 24 posts statically generated; no broken internal links (script); axe clean on sampled articles — VERIFIED.
+
+### CHG-2026-12-12-07 — Page hero grows with its content
+- **Files:** `components/sections/PageHero.tsx`
+- **Why:** long titles on phones pushed the eyebrow under the navbar (/blog).
+- **Fix:** `minHeight` instead of `height`; padding below the navbar.
+
+### CHG-2026-12-12-08 — Accessibility follow-ups
+- **Files:** `lib/blog.ts` (checklists render as visual boxes, not unlabelled checkboxes), `app/globals.css` (active filter-chip count contrast)
+- **Verification:** axe-core serious/critical on `/`, `/blog`, two articles, `/services/app-design`, `/portfolio`, `/contact`, `/pricing` → 0 — VERIFIED.

@@ -8,7 +8,7 @@ export default function HeroSection() {
 
       {/* 3D background */}
       <div style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
-        <BabylonHero variant="home" />
+        <BabylonHero variant="home" className="hero-3d" />
       </div>
 
       {/* Grid overlay */}

@@ -32,3 +32,18 @@ It hid every page for 1.8 s and delayed largest paint. No replacement.
 
 ## DEC-009 — 2026-12-11 — Empty portfolio sub-pages are noindex
 /portfolio/branding and /portfolio/video have no work: `noindex`, out of the sitemap and the nav until real projects exist. /portfolio/web-design now lists the projects.
+
+## DEC-010 — 2026-12-12 — 3D runs on phones too (supersedes DEC-005)
+At the CEO's request. Cost is contained instead of avoided: load after the hero is visible and the browser is idle, 1.5× resolution cap on touch screens, render only while visible, skip on reduce-motion / data-saver / no WebGL / < 2 GB RAM. The CSS backdrop remains the fallback. Trade-off accepted: ~820 KB compressed download on phones that load it (R-17).
+
+## DEC-011 — 2026-12-12 — Articles are Markdown files
+`content/blog/<slug>.md` with front matter, rendered at build time by `lib/blog.ts`. Anyone can add a post without touching components. Only claims that can be sourced are stated as fact; legal and payment topics cite sources.
+
+## DEC-012 — 2026-12-12 — Portfolio screenshots come from our own headless browser
+No third-party screenshot API. GitHub Actions runs headless Chrome against the live sites and commits images. Chosen over a runtime screenshot function on Vercel (cold starts, a 50 MB+ Chromium bundle, cost per request).
+
+## DEC-013 — 2026-12-12 — The logo is code
+`scripts/brand/build_logo.py` defines the geometry; every file is generated from it. Change the script, rerun `export.sh`, commit the outputs.
+
+## DEC-014 — 2026-12-12 — App design is Service 02
+Placed next to web design; later services renumbered. Priced by fixed quote after discovery; no published price until real projects set a range.

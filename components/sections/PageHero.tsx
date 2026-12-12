@@ -17,9 +17,11 @@ export default function PageHero({ eyebrow, title, subtitle, variant = 'home', h
   return (
     <section
       style={{
-        height: `min(${height}, 560px)`,
-        minHeight: 360,
-        paddingTop: 'var(--nav-h)',
+        // minHeight (not height): long titles on phones grow the hero instead of
+        // pushing the eyebrow up under the navbar (CHG-2026-12-12-07). The canvas
+        // wrapper is absolute inset:0, so its height stays concrete either way.
+        minHeight: `max(360px, min(${height}, 560px))`,
+        paddingTop: 'calc(var(--nav-h) + 24px)',
         position: 'relative',
         overflow: 'hidden',
         background: '#04040C',
