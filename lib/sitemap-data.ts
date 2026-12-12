@@ -18,7 +18,7 @@ export const SITEMAP: Entry[] = [
   ['/about', 0.7, 'yearly'], ['/about/story', 0.5, 'yearly'], ['/about/team', 0.6, 'yearly'], ['/about/why', 0.5, 'yearly'],
   ['/blog', 0.8, 'weekly'], ['/careers', 0.5, 'monthly'],
   ['/services/web-design', 0.8, 'monthly'], ['/services/app-design', 0.8, 'monthly'], ['/services/seo-marketing', 0.8, 'monthly'], ['/services/branding-design', 0.7, 'monthly'],
-  ['/services/media-production', 0.6, 'monthly'], ['/services/architectural-visualisation', 0.6, 'monthly'], ['/services/cybersecurity-data', 0.6, 'monthly'],
+  ['/services/media-production', 0.6, 'monthly'], ['/services/event-coverage-streaming', 0.7, 'monthly'], ['/services/architectural-visualisation', 0.6, 'monthly'], ['/services/cybersecurity-data', 0.6, 'monthly'],
   ['/privacy-policy', 0.2, 'yearly', LEGAL_UPDATED], ['/terms', 0.2, 'yearly', LEGAL_UPDATED], ['/data-handling', 0.2, 'yearly', LEGAL_UPDATED],
 ]
 

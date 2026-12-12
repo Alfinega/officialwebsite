@@ -73,7 +73,7 @@ export default function HeroSection() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 40px' }}>
             {[
               { value: String(CLIENT_COUNT), label: 'Client sites live' },
-              { value: '7',    label: 'Services in-house' },
+              { value: '8',    label: 'Services in-house' },
               { value: 'UGX',  label: 'Prices published', gold: true },
               { value: '2025', label: 'Founded in Kampala' },
             ].map((s, i) => (

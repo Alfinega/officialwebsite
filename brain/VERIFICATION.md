@@ -67,3 +67,14 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Canvas `tabindex=-1`, `pointer-events: none`; element under an empty hero spot is not the canvas — VERIFIED
 - Process section at three scroll positions: no overlap — VERIFIED
 - Real devices, battery and data use — NOT VERIFIED
+
+### VER-2026-12-12-05 — Event Coverage & Live Streaming service (CHG-2026-12-12-09)
+- `npx tsc --noEmit -p .` → VERIFIED (pass).
+- Local `next build` (offline fonts via preview.sh) → VERIFIED: /services/event-coverage-streaming static; blog post live-streaming-event-checklist-uganda prerendered.
+- Sitemap → VERIFIED: 48 URLs, includes both new URLs.
+- Overflow probe 360px on new page, /services, /, new article, /contact → VERIFIED: none.
+- axe serious/critical → first run FAILED (link-in-text-block ×2 on FAQ footnote links); fixed by underlining links; rerun VERIFIED 0 on new page; 0 on /services, /, article, /contact.
+- Visual check screenshots 390 and 1440 → VERIFIED layout; footer/nav list the new service.
+- GitHub CI on the branch → NOT VERIFIED at time of writing (pending push).
+
+> Amendment VER-2026-12-12-05: no CI run triggered by the branch push (workflow triggers on PR / default branch). CI remains NOT VERIFIED until the owner opens the PR.

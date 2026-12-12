@@ -18,7 +18,7 @@ export default function Page() {
   return (
     <div style={{ minHeight: '100vh' }}>
       <PageHero
-        eyebrow="Service 06"
+        eyebrow="Service 07"
         title={<>Architectural<br /><span style={{ color: '#2C6FED' }}>Visualisation.</span></>}
         subtitle="See it before it is built. Photorealistic 3D renders and architectural visualisations for developers and architects in Uganda."
         variant="svc-archviz"

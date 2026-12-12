@@ -12,7 +12,7 @@ import { SITE } from '@/lib/site'
 
 const SERVICES = [
   'Website design & development', 'Web, mobile or desktop app design', 'SEO & digital marketing', 'Branding & graphic design',
-  'Video, animation & image editing', 'Architectural visualisation', 'Cybersecurity & data services',
+  'Video, animation & image editing', 'Event coverage & live streaming', 'Architectural visualisation', 'Cybersecurity & data services',
   'Not sure yet',
 ]
 // Ranges line up with the packages on /pricing

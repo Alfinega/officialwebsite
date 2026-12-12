@@ -37,3 +37,6 @@ Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
 - T-09 Redraw the logo as SVG — DONE 2026-12-12 (CHG-2026-12-12-02)
 - T-13 Real screenshots for every project card — DONE 2026-12-12 for 6 of 7 (CHG-2026-12-12-03); makindyess blocked by R-15
 - T-15 Articles — PARTLY DONE 2026-12-12: 24 posts on the new system (CHG-2026-12-12-06); case studies still open
+
+### T-22 — 2026-12-12 — Owner: review and merge feature/event-coverage-streaming
+- Confirm R-21 claims; supply rates if prices should be shown; add real event photos/videos; open PR from compare link and merge.
