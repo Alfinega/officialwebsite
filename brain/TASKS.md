@@ -43,3 +43,9 @@ Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
 
 ### T-23 — 2026-12-12 — Check the new 3D heroes on real devices
 - Open home, a service page and the portfolio on a mid-range Android phone and a laptop; confirm smoothness and framing. Report any scene that looks wrong or slow.
+
+### T-24 — 2026-12-12 — Owner: finish the SMTP2GO switch (CHG-2026-12-12-11)
+- ~~Merge PR~~ — pushed directly to `alffy` on CEO instruction (DEC-019); confirm the production deployment is READY.
+- In SMTP2GO → Sending → Verified Senders: verify domain `alfinega.com` and add its DNS records at Namecheap (R-23).
+- Rotate the SMTP2GO user password; update `SMTP_PASS` in Vercel; redeploy.
+- Then do T-12 (test each form).

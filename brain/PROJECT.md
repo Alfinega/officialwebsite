@@ -47,3 +47,5 @@ Next.js 16.5.1 (App Router, Turbopack) · React 19.2 · TypeScript 6 · Tailwind
 - Open: R-15 expired certificate on a client site; R-16 client name; R-18 stale hiring line.
 
 > Amendment 2026-12-12 (CHG-2026-12-12-09): site now lists 8 services; Service 06 = Event Coverage & Live Streaming, 07 = Architectural Visualisation, 08 = Cybersecurity & Data. Blog has 25 posts.
+
+> Amendment 2026-12-12 (CHG-2026-12-12-11): form email configured for SMTP2GO in Vercel (6 env vars). Change pushed to `alffy` (DEC-019). Forms work once that deployment is live and `alfinega.com` is a verified sender in SMTP2GO (R-23, T-24).

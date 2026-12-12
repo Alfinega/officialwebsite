@@ -63,3 +63,5 @@ Env: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO`, `INDEXNOW
 - **Screenshots:** `scripts/screenshots/capture.mjs` (puppeteer-core + sharp, installed only in the workflow).
 
 > Amendment 2026-12-12 (CHG-2026-12-12-10): 3D layer is now BabylonHero (gate + lazy) → BabylonSceneInner (Engine/Scene, ResponsiveRig) → lazy `scenes.tsx` chunk → `Stage` (lights, camera, auto-framing, animation, disposal) building one composition from `models.ts` (built with `kit.ts`, textures from `screens.ts`). Old components/3d/scenes/* removed.
+
+> Amendment 2026-12-12 (CHG-2026-12-12-11): mail env adds `SMTP_FROM` (sender address; falls back to `SMTP_USER`). Production values (SMTP2GO EU relay, port 587, login, password, sender, inbox) are set only as Vercel environment variables (Production + Preview); nothing is hard-coded.

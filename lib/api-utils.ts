@@ -2,6 +2,7 @@
  * Shared helpers for the form API routes (contact, newsletter, audit).
  * CHG-2026-12-11-06 — escapes user input, validates fields, checks origin,
  * rejects honeypot submissions, and sends mail through one transport.
+ * CHG-2026-12-12-11 — sender comes from SMTP_FROM (SMTP2GO logins are not addresses).
  */
 import nodemailer from 'nodemailer'
 import { NextResponse } from 'next/server'
@@ -94,7 +95,8 @@ function mailer() {
 export async function sendMail(opts: { fromName: string; subject: string; html: string; text: string; replyTo?: string }) {
   const to = process.env.CONTACT_TO || 'contact@alfinega.com'
   await mailer().sendMail({
-    from: `"${opts.fromName}" <${process.env.SMTP_USER}>`,
+    // SMTP_FROM must be an address on a domain verified in the mail provider.
+    from: `"${opts.fromName}" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
     to,
     replyTo: opts.replyTo,
     subject: opts.subject.replace(/[\r\n]+/g, ' ').slice(0, 180),

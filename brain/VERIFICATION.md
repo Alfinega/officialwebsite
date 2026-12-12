@@ -90,3 +90,11 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Real-device performance → NOT VERIFIED (T-23). GitHub CI on `alffy` → pending at time of writing.
 
 > Amendment VER-2026-12-12-06: GitHub CI on alffy commit 4029bef — "CI — typecheck, audit, build" completed success (real Google Fonts); IndexNow workflow success → VERIFIED.
+
+### VER-2026-12-12-07 — SMTP2GO variables and sender fix (CHG-2026-12-12-11)
+- Vercel env list after creation (MCP `filter_project_envs`) → VERIFIED: 6 variables present on Production + Preview; `SMTP_PASS` is type sensitive; no security issues reported.
+- `npm ci` + `npx tsc --noEmit -p .` on the change (based on alffy c8afdae) → VERIFIED (pass).
+- Repo scan for SMTP login/password (`grep -rn` over the tree, excluding node_modules/.git) → VERIFIED: none committed; values only in Vercel.
+- Live email send from /api/contact, /api/newsletter, /api/audit → NOT VERIFIED (sandbox cannot reach SMTP; needs a deployment with the new variables — T-12).
+- SMTP2GO sender-domain verification for alfinega.com → NOT VERIFIED (R-23).
+- GitHub CI on the push to `alffy` → NOT VERIFIED at time of writing.

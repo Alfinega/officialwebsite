@@ -60,3 +60,13 @@ Placed next to web design; later services renumbered. Priced by fixed quote afte
 
 ### DEC-017 — 2026-12-12 — Push directly to `alffy` for this change
 - CEO instruction: "Don't branch, push to Alffy directly". Previous changes went through PRs (#2, #3). This change is committed on `alffy` and pushed; CI runs on push to `alffy`.
+
+### DEC-018 — 2026-12-12 — SMTP2GO for form email; separate sender variable
+- Provider: SMTP2GO EU relay (`mail-eu.smtp2go.com`, port 587 STARTTLS; code sets `secure` only for 465). Chosen by the CEO; replaces the Gmail plan and partly answers T-07 (transactional provider). Newsletter subscribers are still only emailed, not stored.
+- Sender: new `SMTP_FROM` (default `contact@alfinega.com`) because SMTP2GO usernames are not addresses. `SMTP_USER` stays as the fallback so a Gmail-style setup still works.
+- Secrets: `SMTP_PASS` stored as a Vercel *sensitive* variable (write-only); never committed.
+
+### DEC-019 — 2026-12-12 — Push CHG-2026-12-12-11 directly to `alffy`; credentials only in Vercel
+- CEO instruction: "Push directly to the Alffy default branch" and "credentials as environment variables in Vercel, not hard coded".
+- The code reads `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `CONTACT_TO` from `process.env` only. The repository is public, so the SMTP login and password are not written anywhere in it (code, `.env.example` or brain notes).
+- A branch `fix/smtp2go-sender` was also pushed during an interrupted attempt; it holds an earlier version of this commit and is superseded by `alffy`.

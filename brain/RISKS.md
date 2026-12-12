@@ -43,3 +43,10 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 - GPU cost is higher than the old 4–6 primitive scenes (up to ~60 meshes + canvas textures). Mitigated by existing gates (reduced motion, save-data, <2 GB RAM, render only when visible, 1.5× resolution cap on touch). Not tested on a real low-end Android phone — NOT VERIFIED.
 - In headless SwiftShader (CPU rendering) the heaviest scenes (home) take 10–25 s to appear; on real GPUs expected to be ~1–2 s after idle. Real-device check outstanding (T-23).
 - Long headlines can still overlap models slightly on some widths; text is always above the canvas.
+
+> Amendment 2026-12-12 (CHG-2026-12-12-11) to R-10: mail now goes through SMTP2GO, not Gmail. Gmail app-password risk no longer applies; deliverability now depends on R-23.
+
+### R-23 — 2026-12-12 — SMTP2GO sender and credentials
+- `alfinega.com` must be a verified sender domain in SMTP2GO (SPF/DKIM CNAMEs at Namecheap DNS), or SMTP2GO rejects mail from `contact@alfinega.com`. Not checked — NOT VERIFIED. Severity: High until checked (forms silently fail; users see an error).
+- The SMTP2GO password was shared in a chat screenshot and is short/guessable. Rotate it in SMTP2GO, then update `SMTP_PASS` in Vercel. Severity: Medium. OPEN.
+- SMTP user rate limit is "Unlimited (default)"; abuse protection relies on the form guards and T-05.
