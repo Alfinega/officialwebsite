@@ -54,3 +54,6 @@ Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
 - Give a street address or Google Maps business link if the map should show the exact office; otherwise it stays on "Makindye, Kampala".
 - Send the TikTok profile URL (and any YouTube) to add to the social section and footer (`lib/socials.ts`).
 - T-05 (Vercel Firewall rate limit on /api/*) raised to High because of auto-replies (R-24).
+
+### T-26 — 2026-12-13 — Owner: Gmail filter for form emails
+- In Gmail (alffy.alfinega@gmail.com): filter `from:contact@alfinega.com to:contact@alfinega.com` → Never send to Spam, Always mark as important, Categorise as Primary, label "Website forms". Three test emails (2026-12-13 00:36 EAT, "Claude Test (please ignore)") can be deleted.
