@@ -70,3 +70,5 @@ Placed next to web design; later services renumbered. Priced by fixed quote afte
 - CEO instruction: "Push directly to the Alffy default branch" and "credentials as environment variables in Vercel, not hard coded".
 - The code reads `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `CONTACT_TO` from `process.env` only. The repository is public, so the SMTP login and password are not written anywhere in it (code, `.env.example` or brain notes).
 - A branch `fix/smtp2go-sender` was also pushed during an interrupted attempt; it holds an earlier version of this commit and is superseded by `alffy`.
+
+> Amendment 2026-12-12 to DEC-019: the superseded branch `fix/smtp2go-sender` was deleted from GitHub on CEO instruction. `git ls-remote origin 'refs/heads/fix/*'` → no branches — VERIFIED. All of CHG-2026-12-12-11 lives on `alffy` (02933f5).
