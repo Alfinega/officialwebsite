@@ -22,6 +22,8 @@ export const SITE = {
   street: 'Barracks Drive',
   geo: { lat: 0.2870913, lng: 32.5775217 },
   mapsUrl: 'https://maps.google.com/maps?cid=1573173094512985203',
+  // CHG-2026-12-13-04 — official Google Maps embed for the business profile, supplied by the CEO
+  mapsEmbed: 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3989.768234266388!2d32.5775217!3d0.2870913!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4b88296941cd0bb3%3A0x15d508982ca60473!2sAlffy%20(Alfinega)!5e0!3m2!1sen!2sug!4v1797141662585!5m2!1sen!2sug',
   hours: { days: 'Mon–Fri', open: '08:00', close: '18:00', label: 'Mon–Fri, 8 am – 6 pm' },
   country: 'UG',
   founded: '2025-01-01',

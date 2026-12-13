@@ -122,3 +122,9 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - axe serious/critical → VERIFIED 0 on /contact (desktop, tablet, phone), / and /about (`.fab-wa` fixed).
 - Map tiles and live auto-reply limits → NOT VERIFIED in sandbox (google hosts blocked); check after deploy.
 - Vercel Firewall rule → BLOCKED (MCP 404 "Seawall Config not found … denied access").
+
+### VER-2026-12-13-03 — Official map embed (CHG-2026-12-13-04)
+- `npx tsc --noEmit -p .` and `next build --webpack` (offline fonts) → VERIFIED (pass).
+- Built `/contact` HTML contains the embed `src` (google.com/maps/embed?pb=…Alffy%20(Alfinega)…) and `referrerPolicy="strict-origin-when-cross-origin"` → VERIFIED.
+- No CSP `frame-src`/`default-src` in next.config or vercel.json, so the frame is not blocked → VERIFIED.
+- Map rendering → NOT VERIFIED in sandbox (google hosts blocked); check on the live page.

@@ -20,7 +20,8 @@ const ICONS: Record<string, React.ReactNode> = {
 
 // CHG-2026-12-13-02 — map and social sections.
 // CHG-2026-12-13-03 — map now pins the Google Business Profile location (Barracks Drive, Makindye).
-const MAP_EMBED = `https://maps.google.com/maps?q=${SITE.geo.lat},${SITE.geo.lng}&z=16&output=embed`
+// CHG-2026-12-13-04 — Google's own embed for the business profile (shows the Alffy place card, not just a pin).
+const MAP_EMBED = SITE.mapsEmbed
 const MAP_LINK = SITE.mapsUrl
 
 /** Handle shown under each network name, derived from the profile URL. */
@@ -98,7 +99,7 @@ export default function ContactPage() {
               title="Map showing Alffy (Alfinega), Barracks Drive, Makindye, Kampala"
               src={MAP_EMBED}
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
               style={{ position:'absolute', inset:0, width:'100%', height:'100%', border:0, filter:'grayscale(0.25) contrast(1.05)' }}
             />
