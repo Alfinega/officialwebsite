@@ -1,47 +1,54 @@
 {
-  "capturedAt": "2026-12-14T19:02:46.632Z",
+  "capturedAt": "2026-12-17T10:32:16.395Z",
   "shots": {
     "makindye-junior-academy": {
       "ok": true,
       "desktop": "/work/makindye-junior-academy.webp",
       "mobile": "/work/makindye-junior-academy-mobile.webp",
-      "capturedAt": "2026-12-14T19:02:46.632Z",
+      "capturedAt": "2026-12-17T10:32:16.395Z",
       "url": "https://makindyeja.dev.alfinega.com"
     },
     "stand-up-africa-services": {
       "ok": true,
       "desktop": "/work/stand-up-africa-services.webp",
       "mobile": "/work/stand-up-africa-services-mobile.webp",
-      "capturedAt": "2026-12-14T19:02:46.632Z",
+      "capturedAt": "2026-12-17T10:32:16.395Z",
       "url": "https://suas.dev.alfinega.com"
     },
     "e2e-hub-africa": {
       "ok": true,
       "desktop": "/work/e2e-hub-africa.webp",
       "mobile": "/work/e2e-hub-africa-mobile.webp",
-      "capturedAt": "2026-12-14T19:02:46.632Z",
+      "capturedAt": "2026-12-17T10:32:16.395Z",
       "url": "https://e2ehub.dev.alfinega.com"
     },
     "kennedy-secondary-school": {
       "ok": true,
       "desktop": "/work/kennedy-secondary-school.webp",
       "mobile": "/work/kennedy-secondary-school-mobile.webp",
-      "capturedAt": "2026-12-14T19:02:46.632Z",
+      "capturedAt": "2026-12-17T10:32:16.395Z",
       "url": "https://kennedyss.dev.alfinega.com"
     },
     "light-high-school": {
       "ok": true,
       "desktop": "/work/light-high-school.webp",
       "mobile": "/work/light-high-school-mobile.webp",
-      "capturedAt": "2026-12-14T19:02:46.632Z",
+      "capturedAt": "2026-12-17T10:32:16.395Z",
       "url": "https://lighths.dev.alfinega.com"
     },
     "nagaba-association": {
       "ok": true,
       "desktop": "/work/nagaba-association.webp",
       "mobile": "/work/nagaba-association-mobile.webp",
-      "capturedAt": "2026-12-14T19:02:46.632Z",
+      "capturedAt": "2026-12-17T10:32:16.395Z",
       "url": "https://nagaba.proj.alfinega.com"
+    },
+    "educom": {
+      "ok": true,
+      "desktop": "/work/educom.webp",
+      "mobile": "/work/educom-mobile.webp",
+      "capturedAt": "2026-12-17T10:32:16.395Z",
+      "url": "https://educom.alfinega.com"
     }
   }
 }
