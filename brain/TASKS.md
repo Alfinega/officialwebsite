@@ -62,3 +62,5 @@ Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
 
 ### T-27 — 2026-12-13 — Owner: enable the WAF rate limit (T-05)
 - Either re-authorise the Vercel connector in Claude with firewall access and ask Claude again, or in the Vercel dashboard → alffy → Firewall → Add rule: name "Form rate limit"; If Request Path is one of /api/contact, /api/newsletter, /api/audit AND Method equals POST; Then Rate Limit, fixed window 60 s, 10 requests, key IP, action 429; Publish.
+
+> Amendment 2026-12-17 (CHG-2026-12-17-01): T-17 is obsolete — Makindye Secondary School was removed from the portfolio (R-15 closed). T-13 status: 6 of 7 still have screenshots; EDUCOM (`educom.alfinega.com`) replaces makindyess and awaits the next "Portfolio screenshots" workflow run on push.

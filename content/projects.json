@@ -44,18 +44,18 @@
       "desc": "Consulting firm website with service pages, team profiles and an enquiry funnel."
     },
     {
-      "slug": "makindye-secondary-school",
-      "name": "Makindye Secondary School",
-      "url": "https://makindyess.dev.alfinega.com",
+      "slug": "educom",
+      "name": "EDUCOM",
+      "url": "https://educom.alfinega.com",
       "sector": "Education",
-      "location": "Makindye, Kampala",
-      "accent": "#4C86F2",
+      "location": "Uganda",
+      "accent": "#22B8A6",
       "featured": false,
       "tags": [
-        "School website",
-        "News"
+        "School management",
+        "Mobile money"
       ],
-      "desc": "Secondary school website with academic programmes, staff directory, news and an online enquiry form."
+      "desc": "School management platform for Ugandan primary and secondary schools — admissions, attendance, marks, report cards and fees paid by MTN MoMo or Airtel Money."
     },
     {
       "slug": "kennedy-secondary-school",

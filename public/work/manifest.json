@@ -22,11 +22,6 @@
       "capturedAt": "2026-12-14T19:02:46.632Z",
       "url": "https://e2ehub.dev.alfinega.com"
     },
-    "makindye-secondary-school": {
-      "lastError": "net::ERR_CERT_DATE_INVALID at https://makindyess.dev.alfinega.com",
-      "lastAttempt": "2026-12-14T19:02:46.632Z",
-      "url": "https://makindyess.dev.alfinega.com"
-    },
     "kennedy-secondary-school": {
       "ok": true,
       "desktop": "/work/kennedy-secondary-school.webp",

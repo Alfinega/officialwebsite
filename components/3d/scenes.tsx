@@ -203,19 +203,15 @@ const aboutStory: Build = (k) => {
 
 const aboutTeam: Build = (k) => {
   const root = k.node('root')
-  const people = [
-    M.person(k, root, { pos: [-1.6, 0, 0.3], rot: [0, 0.35, 0], shirt: C.teal, skin: '#6B4423' }),
-    M.person(k, root, { pos: [0, 0, -0.1], shirt: C.blue, skin: '#4A2E1C', scale: 1.08 }),
-    M.person(k, root, { pos: [1.6, 0, 0.3], rot: [0, -0.35, 0], shirt: C.gold, skin: '#8D5A35', hair: '#2A1A12' }),
-  ]
-  const b1 = M.chatBubble(k, root, [-1.3, 2.55, 0.2], C.blue, 0.7)
-  const b2 = M.chatBubble(k, root, [1.5, 2.85, 0.2], C.purple, 0.6)
+  const person = M.person(k, root, { pos: [0, 0, 0], shirt: C.blue, skin: '#4A2E1C', scale: 1.1 })
+  const b1 = M.chatBubble(k, root, [0.9, 2.55, 0.2], C.blue, 0.7)
+  const b2 = M.chatBubble(k, root, [-1.0, 2.85, 0.2], C.purple, 0.6)
   return {
     root, view: { sway: 0.1 },
     tick: (t) => {
       bob(b1.node, 2.55, t, 0.08, 1.2); bob(b2.node, 2.85, t, 0.08, 1.2, 1.5)
       ;[...b1.dots, ...b2.dots].forEach((d, i) => { d.position.y = Math.max(0, Math.sin(t * 5 - i * 0.7)) * 0.08 })
-      people.forEach((p, i) => { p.node.rotation.y = [0.35, 0, -0.35][i] + Math.sin(t * 0.8 + i) * 0.08 })
+      person.node.rotation.y = Math.sin(t * 0.8) * 0.08
     },
   }
 }

@@ -128,3 +128,11 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Built `/contact` HTML contains the embed `src` (google.com/maps/embed?pb=…Alffy%20(Alfinega)…) and `referrerPolicy="strict-origin-when-cross-origin"` → VERIFIED.
 - No CSP `frame-src`/`default-src` in next.config or vercel.json, so the frame is not blocked → VERIFIED.
 - Map rendering → NOT VERIFIED in sandbox (google hosts blocked); check on the live page.
+
+### VER-2026-12-17-01 — EDUCOM portfolio entry; CEO-only team (CHG-2026-12-17-01)
+- `grep -rniE "musoke|mwawule|christiana|makindye-secondary|makindyess|Makindye Secondary"` over app, components, lib, content, public, scripts, types, .github, config → VERIFIED: no matches remain outside historical brain records.
+- `npm ci --no-audit --no-fund` → VERIFIED (76 packages installed).
+- `npm run typecheck` → VERIFIED (pass).
+- `npm run build` → VERIFIED (pass; /portfolio and /about/team prerendered; 25 blog slugs still generated).
+- Built HTML contains "EDUCOM" on /portfolio and /portfolio/web-design; no built output under `.next/server/app` contains Musoke, Mwawule or Makindye Secondary → VERIFIED.
+- EDUCOM screenshot capture in CI / live rendering of the new portfolio card without a screenshot (drawn preview) → NOT VERIFIED in this session (screenshot workflow runs on push).

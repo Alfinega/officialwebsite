@@ -71,3 +71,5 @@ Env: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO`, `INDEXNOW
 > Amendment 2026-12-13 (CHG-2026-12-13-03): business location/hours live in `SITE.street/geo/mapsUrl/hours` (lib/site.ts) and feed the contact page, footer and JSON-LD. `deliver()` checks `autoReplyAllowed()` before the thank-you; templates pass free text through `noLinks()`.
 
 > Amendment 2026-12-13 (CHG-2026-12-13-04): /contact map iframe = `SITE.mapsEmbed` (Google business embed); `SITE.mapsUrl` stays the "Open in Google Maps" link.
+
+> Amendment 2026-12-17 (CHG-2026-12-17-01): `content/projects.json` portfolio = 7 projects; `makindye-secondary-school` replaced by `educom` (`https://educom.alfinega.com`). Stale `makindye-secondary-school` entry removed from `public/work/manifest.json`; next screenshot workflow run captures `educom` and writes `public/work/educom.webp` + `-mobile.webp`. `components/3d/scenes.tsx` `aboutTeam` composition reduced to one person.
