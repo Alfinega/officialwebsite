@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbLd, webPageLd } from '@/lib/schema'
 import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import PageHero from '@/components/sections/PageHero'
@@ -21,6 +23,7 @@ const TIMELINE = [
 export default function StoryPage() {
   return (
     <div style={{ minHeight: '100vh' }}>
+      <JsonLd data={[webPageLd('AboutPage', '/about/story', 'Our Story', 'How Alfinega started in Kampala in 2025 and grew into the Alffy digital agency.'), breadcrumbLd([['About', '/about'], ['Our Story', '/about/story']])]} />
       <PageHero
         eyebrow="Our Story"
         title={<>Why we started<br /><span style={{ color: '#2C6FED' }}>Alffy.</span></>}

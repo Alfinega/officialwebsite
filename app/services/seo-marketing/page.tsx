@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import PageHero from '@/components/sections/PageHero'
+import ServiceFAQ from '@/components/seo/ServiceFAQ'
+import { SERVICE_FAQ, serviceSchema } from '@/lib/services'
 
 export const metadata: Metadata = pageMeta({
   path: '/services/seo-marketing',
@@ -71,6 +73,9 @@ export default function SeoPage() {
             ))}
           </div>
         </section>
+        <div style={{ marginTop: 64 }}>
+          <ServiceFAQ service={serviceSchema('seo-marketing', 'SEO and digital marketing services in Kampala, Uganda. Rank higher on Google, grow organic traffic, and convert visitors into customers. From UGX 450,000/month.')} faq={SERVICE_FAQ['seo-marketing']} />
+        </div>
       </div>
     </div>
   )

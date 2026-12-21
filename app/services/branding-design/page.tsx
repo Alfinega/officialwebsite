@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import PageHero from '@/components/sections/PageHero'
+import ServiceFAQ from '@/components/seo/ServiceFAQ'
+import { SERVICE_FAQ, serviceSchema } from '@/lib/services'
 
 export const metadata: Metadata = pageMeta({
   path: '/services/branding-design',
@@ -36,6 +38,8 @@ export default function Page() {
             ))}
           </div>
         </section>
+
+        <ServiceFAQ service={serviceSchema('branding-design', 'Brand identity, logos, and visual design for Ugandan businesses. Based in Kampala, Uganda.')} faq={SERVICE_FAQ['branding-design']} />
 
         <div style={{ padding: '32px', border: '1px solid rgba(44,111,237,0.2)', borderRadius: 16, background: 'rgba(44,111,237,0.04)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 20 }}>
           <div>

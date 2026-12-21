@@ -1,4 +1,7 @@
 import type { Metadata } from 'next'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbLd, webPageLd } from '@/lib/schema'
+import { SITE } from '@/lib/site'
 import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -34,6 +37,7 @@ const tagStyle = (active = false): React.CSSProperties => ({
 export default function TeamPage() {
   return (
     <div style={{ minHeight: '100vh' }}>
+      <JsonLd data={[webPageLd('AboutPage', '/about/team', 'The Team', 'The leadership behind Alffy (Alfinega).'), breadcrumbLd([['About', '/about'], ['The Team', '/about/team']]), { '@context': 'https://schema.org', '@type': 'Person', '@id': `${SITE.url}/#founder`, name: 'Mullo Nashiifu', honorificPrefix: 'Mr.', jobTitle: 'CEO & Founder', image: `${SITE.url}/team/mullo-nashiifu.jpg`, worksFor: { '@id': `${SITE.url}/#business` }, url: `${SITE.url}/about/team` }]} />
       <PageHero
         eyebrow="Leadership Team"
         title={<>The people<br /><span style={{ color: '#2C6FED' }}>behind the work.</span></>}
@@ -51,9 +55,9 @@ export default function TeamPage() {
           padding: '36px var(--gutter)', marginBottom: 24,
           display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'flex-start',
         }}>
-          <div style={{
+          <div className="skel-bg" style={{
             position: 'relative', width: 140, height: 140, borderRadius: 18,
-            overflow: 'hidden', flexShrink: 0, background: '#10101E',
+            overflow: 'hidden', flexShrink: 0, backgroundColor: '#10101E',
             border: '1px solid rgba(212,168,67,0.3)',
           }}>
             <Image src={CEO.photo} alt={CEO.name} fill sizes="140px" style={{ objectFit: 'cover' }} />

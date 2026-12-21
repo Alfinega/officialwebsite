@@ -1,4 +1,7 @@
 import type { Metadata } from 'next'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbLd, webPageLd, faqLd } from '@/lib/schema'
+import { PRICING_FAQ } from '@/lib/pricing-faq'
 import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import PricingFAQ from '@/components/ui/PricingFAQ'
@@ -33,6 +36,7 @@ const S: React.CSSProperties = { fontFamily:"var(--font-syne), sans-serif", font
 export default function PricingPage() {
   return (
     <div style={{ minHeight:'100vh' }}>
+      <JsonLd data={[webPageLd('WebPage', '/pricing', 'Pricing', 'Published UGX prices for websites, SEO and branding.'), breadcrumbLd([['Pricing', '/pricing']]), faqLd(PRICING_FAQ)]} />
       <PageHero
         eyebrow="Transparent Pricing"
         title={<>No hidden fees.<br /><span style={{ color:'#2C6FED' }}>Ever.</span></>}

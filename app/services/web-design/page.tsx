@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import PageHero from '@/components/sections/PageHero'
+import ServiceFAQ from '@/components/seo/ServiceFAQ'
+import { SERVICE_FAQ, serviceSchema } from '@/lib/services'
 
 export const metadata: Metadata = pageMeta({
   path: '/services/web-design',
@@ -97,6 +99,9 @@ export default function WebDesignPage() {
             ))}
           </div>
         </section>
+        <div style={{ marginTop: 64 }}>
+          <ServiceFAQ service={serviceSchema('web-design', 'Professional website design and development in Kampala, Uganda. Built on Next.js. Fast, mobile-first, SEO-ready. From UGX 1,000,000.')} faq={SERVICE_FAQ['web-design']} />
+        </div>
       </div>
     </div>
   )

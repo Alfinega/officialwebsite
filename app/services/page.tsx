@@ -3,6 +3,10 @@ import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import { HoverServiceRow } from '@/components/ui/HoverCard'
 import PageHero from '@/components/sections/PageHero'
+import JsonLd from '@/components/seo/JsonLd'
+import { SERVICES } from '@/lib/services'
+import { breadcrumbLd, webPageLd } from '@/lib/schema'
+import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = pageMeta({
   path: '/services',
@@ -10,20 +14,15 @@ export const metadata: Metadata = pageMeta({
   description: 'Web design, app design, SEO, branding, video, event coverage and live streaming, architectural visualisation, and cybersecurity services in Kampala, Uganda.',
 })
 
-const SERVICES = [
-  { n:'01', slug:'web-design',                title:'Web Design & Development',         icon:'🌐', price:'From UGX 1,000,000',    desc:'Fast, modern Next.js websites. Mobile-first, SEO-ready, and built to last. From 5-page business sites to complex multi-page platforms.' },
-  { n:'02', slug:'app-design',                title:'Web, Mobile & Desktop App Design', icon:'📱', price:'Custom quote',         desc:'UX and UI design for web apps, Android and iOS apps, and desktop software. Research, clickable prototypes, user testing and a developer-ready design system.' },
-  { n:'03', slug:'seo-marketing',             title:'SEO & Digital Marketing',          icon:'📈', price:'From UGX 450,000/mo',  desc:'Keyword research, on-page optimisation, technical SEO, and link building. Monthly ranking reports in plain language.' },
-  { n:'04', slug:'branding-design',           title:'Branding & Graphic Design',        icon:'🎨', price:'From UGX 600,000',    desc:'Logo design, brand guidelines, typography systems, and visual identity. Everything a business needs to look professional and consistent.' },
-  { n:'05', slug:'media-production',          title:'Video, Animation & Image Editing', icon:'🎬', price:'Custom',              desc:'Video editing, 2D and 3D animation, motion graphics, and image editing. Media that tells your story across every platform.' },
-  { n:'06', slug:'event-coverage-streaming',  title:'Event Coverage & Live Streaming',  icon:'📸', price:'Quote per event',     desc:'Photo and video crews for weddings, conferences, graduations, church services and launches, with live streaming to YouTube, Facebook or a private link.' },
-  { n:'07', slug:'architectural-visualisation',title:'Architectural Visualisation',      icon:'🏗️', price:'Custom',              desc:'Photorealistic 3D renders and walkthroughs of architectural designs. Used by developers, architects, and real estate businesses.' },
-  { n:'08', slug:'cybersecurity-data',        title:'Cybersecurity & Data Services',    icon:'🔒', price:'Custom',              desc:'Security audits, vulnerability assessments, mass data entry, and digital data management. Keeping your business and its data safe.' },
-]
 
 export default function ServicesPage() {
   return (
     <div style={{ minHeight:'100vh' }}>
+      <JsonLd data={[
+        { ...webPageLd('CollectionPage', '/services', 'Services', 'Eight digital services delivered in-house from Kampala, Uganda.'),
+          mainEntity: { '@type': 'ItemList', itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title, url: `${SITE.url}/services/${s.slug}` })) } },
+        breadcrumbLd([['Services', '/services']]),
+      ]} />
       <PageHero
         eyebrow="What We Do"
         title={<>8 services.<br /><span style={{ color:'#2C6FED' }}>All in-house.</span></>}

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbLd, webPageLd } from '@/lib/schema'
 import { pageMeta, SITE } from '@/lib/site'
 import ContactForm from '@/components/ui/ContactForm'
 import PageHero from '@/components/sections/PageHero'
@@ -55,6 +57,7 @@ const INFO = [
 export default function ContactPage() {
   return (
     <div style={{ minHeight:'100vh' }}>
+      <JsonLd data={[webPageLd('ContactPage', '/contact', 'Contact Alffy (Alfinega)', 'Call, WhatsApp, email or visit us on Barracks Drive, Makindye, Kampala.'), breadcrumbLd([['Contact', '/contact']])]} />
       <PageHero
         eyebrow="Get In Touch"
         title={<>{"Let's build something"}<br /><span style={{ color:'#2C6FED' }}>great together.</span></>}
@@ -94,7 +97,7 @@ export default function ContactPage() {
           <p style={eyebrow}>Find us</p>
           <h2 id="contact-map-h" style={sectionTitle}>Find us on Barracks Drive, Makindye.</h2>
           <p style={sectionLead}>Our office is open {SITE.hours.label}. We also meet clients across Kampala and work with businesses all over Uganda and East Africa — call or WhatsApp before visiting so we can agree on a time.</p>
-          <div style={{ position:'relative', borderRadius:16, overflow:'hidden', border:'1px solid #1C1C34', background:'#0A0A16', width:'100%', height:'clamp(280px, 42vw, 480px)' }}>
+          <div className="skel-bg" style={{ position:'relative', borderRadius:16, overflow:'hidden', border:'1px solid #1C1C34', backgroundColor:'#0A0A16', width:'100%', height:'clamp(280px, 42vw, 480px)' }}>
             <iframe
               title="Map showing Alffy (Alfinega), Barracks Drive, Makindye, Kampala"
               src={MAP_EMBED}
