@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbLd, webPageLd } from '@/lib/schema'
 import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import PageHero from '@/components/sections/PageHero'
@@ -18,6 +20,7 @@ const ROLES = [
 export default function CareersPage() {
   return (
     <div style={{ minHeight:'100vh' }}>
+      <JsonLd data={[webPageLd('WebPage', '/careers', 'Careers', 'Jobs at Alffy (Alfinega) in Kampala, Uganda.'), breadcrumbLd([['Careers', '/careers']])]} />
       <PageHero
         eyebrow="Careers at Alffy"
         title={<>Build your career<br /><span style={{ color:'#2C6FED' }}>in Kampala.</span></>}

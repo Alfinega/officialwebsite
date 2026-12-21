@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbLd, webPageLd } from '@/lib/schema'
 import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import PageHero from '@/components/sections/PageHero'
@@ -14,6 +16,7 @@ export const metadata: Metadata = pageMeta({
 export default function Page() {
   return (
     <div style={{ minHeight: '100vh' }}>
+      <JsonLd data={[webPageLd('CollectionPage', '/portfolio/web-design', 'Web Design Portfolio', 'Client websites designed and built by Alffy.'), breadcrumbLd([['Work', '/portfolio'], ['Web Design', '/portfolio/web-design']])]} />
       <PageHero
         eyebrow="Portfolio"
         title="Web Design Portfolio"

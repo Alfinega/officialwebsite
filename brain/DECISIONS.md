@@ -83,3 +83,6 @@ Placed next to web design; later services renumbered. Priced by fixed quote afte
 - Business location, coordinates and hours come from the Google Business Profile (the listing Google shows customers), so the site and Google Maps agree. Displayed as "Barracks Drive, Makindye, Kampala": street from the profile, "Makindye" from the owner-stated locality already in `lib/site.ts`. If the profile changes, update `SITE.street/geo/hours/mapsUrl` in one place.
 - Social profiles live only in `lib/socials.ts` (icons) and `SITE.social` (schema sameAs). TikTok added from TikTok's own account emails, not from guesswork.
 - Abuse limits are done in code (recipient cap + link removal) because the firewall could not be configured from this session; they complement, not replace, a WAF rate limit.
+
+### DEC-022 — 2026-12-21 — Loader once per session; skeletons via loading.tsx plus a progress bar
+- The CEO asked for a branded loader and skeleton screens. To keep SEO and speed, the loader is server-rendered CSS, shown once per browser session and capped at 1.6 s. Skeletons use Next.js `loading.tsx` (shown when only the loading shell was prefetched) and shimmer placeholders behind images and the map; a route progress bar gives feedback on slow networks where `loading.tsx` cannot show. See CHG-2026-12-21-02.

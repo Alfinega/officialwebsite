@@ -55,3 +55,8 @@ Next.js 16.5.1 (App Router, Turbopack) · React 19.2 · TypeScript 6 · Tailwind
 > Amendment 2026-12-13 (CHG-2026-12-13-03): location = Barracks Drive, Makindye (Google Business Profile pin), hours Mon–Fri 8 am – 6 pm, TikTok @alffy.alfinega; thank-you emails limited to 3 per address per hour and never repeat links.
 
 > Amendment 2026-12-17 (CHG-2026-12-17-01): portfolio project Makindye Secondary School (makindyess.dev.alfinega.com) removed and replaced by EDUCOM (https://educom.alfinega.com) — still 7 projects. Team reduced to Mr. Mullo Nashiifu (CEO & Founder) only on /about/team, /about, /about/story; other team members' photos removed. /about/team 3D scene now shows one person.
+
+## Current state — amendment 2026-12-21
+- SEO/AEO/GEO pass (CHG-2026-12-21-01): llms.txt + llms-full.txt, AI crawler rules, Service/FAQ/Breadcrumb schema on every service page, 404 robots fix, verification env tags.
+- Branded first-visit loader, route progress bar, skeleton screens (CHG-2026-12-21-02).
+- Off-site visibility is the main gap: owner tasks T-28 … T-31.

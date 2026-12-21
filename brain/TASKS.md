@@ -64,3 +64,16 @@ Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
 - Either re-authorise the Vercel connector in Claude with firewall access and ask Claude again, or in the Vercel dashboard → alffy → Firewall → Add rule: name "Form rate limit"; If Request Path is one of /api/contact, /api/newsletter, /api/audit AND Method equals POST; Then Rate Limit, fixed window 60 s, 10 requests, key IP, action 429; Publish.
 
 > Amendment 2026-12-17 (CHG-2026-12-17-01): T-17 is obsolete — Makindye Secondary School was removed from the portfolio (R-15 closed). T-13 status: 6 of 7 still have screenshots; EDUCOM (`educom.alfinega.com`) replaces makindyess and awaits the next "Portfolio screenshots" workflow run on push.
+
+### T-28 — 2026-12-21 — Owner: Search Console and Bing Webmaster Tools
+- Add the site in Google Search Console and Bing Webmaster Tools (HTML-tag method), put the codes in Vercel as `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION`, redeploy, verify, submit `https://alffy.alfinega.com/sitemap.xml` in both. Bing feeds ChatGPT and Copilot search. Replaces T-11.
+
+### T-29 — 2026-12-21 — Owner: permanent apex redirect
+- Vercel → alffy → Settings → Domains → `alfinega.com` → Edit → redirect to `alffy.alfinega.com` with **308 Permanent** (currently no status code is set; `www` already uses 308).
+
+### T-30 — 2026-12-21 — Owner: directory listings and reviews (AEO/GEO)
+- Free profiles on Clutch, GoodFirms, DesignRush, TechBehemoths, Sortlist, The Manifest; ask 3–5 clients for Google Business Profile reviews. AI assistants answer "best agency in Kampala" from these lists; Alffy is on none of them (checked 2026-12-21).
+
+### T-31 — 2026-12-21 — Owner: repo visibility; careers copy
+- `Alfinega/officialwebsite` is public and is the top search result for the domain. Make it private unless public is intended.
+- `/careers` still says "work closely with our Lead Developer" although the team page is CEO-only since CHG-2026-12-17-01.

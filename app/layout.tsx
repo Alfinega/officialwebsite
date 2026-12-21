@@ -11,6 +11,9 @@ import Analytics      from '@/components/ui/AnalyticsEvents'
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { SITE } from '@/lib/site'
+import { SERVICES } from '@/lib/services'
+import PageLoader, { LOADER_HEAD_SCRIPT } from '@/components/ui/PageLoader'
+import RouteProgress from '@/components/ui/RouteProgress'
 
 // Self-hosted via next/font. Components must reference these through the CSS
 // variables (var(--font-syne) etc.), never by literal family name.
@@ -48,6 +51,13 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.json',
   robots: { index: true, follow: true, 'max-image-preview': 'large' },
+  // CHG-2026-12-21-01 — Search Console / Bing Webmaster verification. Set the codes in Vercel
+  // (GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION); nothing is printed until they exist.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } } : {}),
+  },
+  alternates: { types: { 'text/plain': [{ url: '/llms.txt', title: 'LLM-readable summary' }] } },
   formatDetection: { telephone: true, email: true, address: false },
 }
 
@@ -74,6 +84,25 @@ const ld = {
       currenciesAccepted: 'UGX',
       knowsAbout: ['Web design', 'App design', 'UX design', 'UI design', 'Search engine optimisation', 'Branding', 'Digital marketing', 'Video production', 'Event photography', 'Live streaming'],
       sameAs: Object.values(SITE.social),
+      // CHG-2026-12-21-01 — fuller entity description for search and AI answer engines
+      description: 'Alffy (Alfinega) is a full-service digital agency in Makindye, Kampala, Uganda, offering web design and development, app design, SEO, branding, video and animation, event coverage and live streaming, architectural visualisation, and cybersecurity and data services across East Africa.',
+      slogan: 'Your Digital Agency in Kampala',
+      founder: { '@id': `${SITE.url}/#founder` },
+      contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: SITE.phoneE164, email: SITE.email, areaServed: 'UG', availableLanguage: ['English'] }],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Digital services',
+        itemListElement: SERVICES.map(sv => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: sv.title, url: `${SITE.url}/services/${sv.slug}` } })),
+      },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE.url}/#founder`,
+      name: 'Mullo Nashiifu',
+      honorificPrefix: 'Mr.',
+      jobTitle: 'CEO & Founder',
+      worksFor: { '@id': `${SITE.url}/#business` },
+      url: `${SITE.url}/about/team`,
     },
     {
       '@type': 'WebSite',
@@ -88,11 +117,15 @@ const ld = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-UG" data-theme="dark" className={`${syne.variable} ${outfit.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en-UG" data-theme="dark" suppressHydrationWarning className={`${syne.variable} ${outfit.variable} ${jetbrainsMono.variable}`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: LOADER_HEAD_SCRIPT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       </head>
       <body>
+        {/* CHG-2026-12-21-02 — branded first-visit loader (server-rendered, removed by its own inline script) */}
+        <PageLoader />
+        <RouteProgress />
         {/* GA4 Consent Mode — analytics denied until the visitor accepts in CookieBanner */}
         <Script id="ga-consent-default" strategy="beforeInteractive">{`
           window.dataLayer=window.dataLayer||[];

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbLd, webPageLd } from '@/lib/schema'
 import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import { HoverCard } from '@/components/ui/HoverCard'
@@ -24,6 +26,7 @@ const VALUES = [
 export default function AboutPage() {
   return (
     <div style={{ minHeight:'100vh' }}>
+      <JsonLd data={[webPageLd('AboutPage', '/about', 'About Alffy (Alfinega)', 'Who we are: a digital agency in Makindye, Kampala, founded in January 2025.'), breadcrumbLd([['About', '/about']])]} />
       <PageHero
         eyebrow="About Alffy"
         title={<>A digital agency<br /><span style={{ color:'#2C6FED' }}>built in Kampala.</span></>}

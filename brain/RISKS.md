@@ -63,3 +63,6 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 > Amendment 2026-12-13 (CHG-2026-12-13-03) to R-25: map now pins the Google Business Profile location (precise-location item CLOSED); `.fab-wa` label mismatch FIXED (axe 0 on /, /about, /contact). Third-party Google Maps frame note remains OPEN.
 
 > Amendment 2026-12-17 (CHG-2026-12-17-01): R-15 CLOSED — Makindye Secondary School (`makindyess.dev.alfinega.com`) removed from the portfolio and replaced by EDUCOM (`educom.alfinega.com`); the expired-cert risk no longer applies to the site.
+
+### R-26 — 2026-12-21 — First-visit loader and LCP (CHG-2026-12-21-02)
+- A full-screen overlay for up to 1.6 s on the first page of a visit may raise measured LCP. Mitigations: once per session, leaves at `load`, CSS failsafe, none without JS. Watch Speed Insights (T-21). OPEN, Low.

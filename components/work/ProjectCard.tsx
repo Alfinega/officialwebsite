@@ -17,12 +17,12 @@ export default function ProjectCard({ p, headingLevel = 3 }: { p: Project; headi
           <span /><span /><span />
           <em>{hostOf(p.url)}</em>
         </div>
-        <div className="work-shot" style={{ ['--accent' as string]: p.accent }}>
+        <div className={p.image ? 'work-shot skel-bg' : 'work-shot'} style={{ ['--accent' as string]: p.accent }}>
           {p.image ? (
             <>
               <Image src={p.image} alt={`${p.name} homepage on desktop`} fill sizes="(max-width: 700px) 100vw, 33vw" style={{ objectFit: 'cover', objectPosition: 'top' }} />
               {p.mobileImage && (
-                <span className="work-phone">
+                <span className="work-phone skel-bg">
                   <Image src={p.mobileImage} alt={`${p.name} homepage on a phone`} fill sizes="90px" style={{ objectFit: 'cover', objectPosition: 'top' }} />
                 </span>
               )}

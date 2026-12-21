@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { breadcrumbLd } from '@/lib/schema'
 import Link from 'next/link'
 import { pageMeta, SITE } from '@/lib/site'
 import NewsletterForm from '@/components/ui/NewsletterForm'
@@ -24,7 +25,7 @@ export default function BlogPage() {
 
   return (
     <div style={{ minHeight: '100vh' }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, breadcrumbLd([['Blog', '/blog']])]) }} />
       <PageHero
         eyebrow={`Blog · ${posts.length} guides`}
         title={<>Plain-language guides.<br /><span style={{ color: '#2C6FED' }}>Written for Uganda.</span></>}

@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import PageHero from '@/components/sections/PageHero'
+import ServiceFAQ from '@/components/seo/ServiceFAQ'
+import { SERVICE_FAQ, serviceSchema } from '@/lib/services'
 
 export const metadata: Metadata = pageMeta({
   path: '/services/cybersecurity-data',
@@ -87,6 +89,8 @@ export default function Page() {
             For enterprise security requirements, we are happy to refer you to a specialist firm.
           </p>
         </section>
+
+        <ServiceFAQ service={serviceSchema('cybersecurity-data', 'Website security audits, SSL configuration, vulnerability assessments, and mass data digitisation for businesses in Uganda and East Africa.')} faq={SERVICE_FAQ['cybersecurity-data']} />
 
         {/* CTA */}
         <div style={{ padding: '32px', border: '1px solid rgba(44,111,237,0.2)', borderRadius: 16, background: 'rgba(44,111,237,0.04)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 20 }}>

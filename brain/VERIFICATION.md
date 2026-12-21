@@ -136,3 +136,15 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - `npm run build` → VERIFIED (pass; /portfolio and /about/team prerendered; 25 blog slugs still generated).
 - Built HTML contains "EDUCOM" on /portfolio and /portfolio/web-design; no built output under `.next/server/app` contains Musoke, Mwawule or Makindye Secondary → VERIFIED.
 - EDUCOM screenshot capture in CI / live rendering of the new portfolio card without a screenshot (drawn preview) → NOT VERIFIED in this session (screenshot workflow runs on push).
+
+### VER-2026-12-21-01 — SEO/AEO/GEO (CHG-2026-12-21-01)
+- `npm ci`, `npx tsc --noEmit`, `npm run build` → VERIFIED (pass; `/llms.txt`, `/llms-full.txt` prerendered static).
+- `next start` + curl: `/robots.txt` lists the AI crawler group; `/llms.txt` lists 8 services, company pages and 25 guides; `/llms-full.txt` 10.2 KB → VERIFIED.
+- `/nope` → 404 with only noindex robots tags (`noindex` + `noindex, follow`) → VERIFIED (was `noindex` + `index, follow`).
+- JSON-LD parsed on 10 pages; types found: home ProfessionalService/Person/WebSite; service pages + Service/FAQPage/BreadcrumbList; pricing WebPage/BreadcrumbList/FAQPage; team AboutPage/Person; contact ContactPage; blog Blog/BreadcrumbList; posts BlogPosting/BreadcrumbList → VERIFIED. Google Rich Results Test → NOT VERIFIED (run on the preview URL).
+
+### VER-2026-12-21-02 — Loader, progress bar, skeletons (CHG-2026-12-21-02)
+- Playwright 1440×900 and 390×844: loader opaque at 0.2 s and 0.6 s, `loader-done` + hidden by 2.4 s after `commit`; second page in the same session → loader `display:none` → VERIFIED.
+- Internal link click → `.route-progress[data-state=loading]` → VERIFIED.
+- Skeleton components rendered on a temporary preview route (removed before commit), desktop and mobile screenshots → VERIFIED visually. Skeleton appearing during a real navigation → NOT OBSERVED locally (pages fully prefetched; see CHG-2026-12-21-02 decision).
+- No new console errors from the loader (only existing 404s for `/_vercel/*` scripts and blocked googletagmanager in the sandbox) → VERIFIED.

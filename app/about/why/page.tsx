@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbLd, webPageLd } from '@/lib/schema'
 import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import PageHero from '@/components/sections/PageHero'
@@ -23,6 +25,7 @@ const REASONS = [
 export default function WhyPage() {
   return (
     <div style={{ minHeight: '100vh' }}>
+      <JsonLd data={[webPageLd('AboutPage', '/about/why', 'Why Alffy', 'Why Ugandan businesses choose Alffy: local, in-house, fixed quotes.'), breadcrumbLd([['About', '/about'], ['Why Alffy', '/about/why']])]} />
       <PageHero
         eyebrow="Why Alffy"
         title={<>Why agencies fail.<br /><span style={{ color: '#2C6FED' }}>Why we do not.</span></>}

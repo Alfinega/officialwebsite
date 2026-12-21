@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { pageMeta, SITE } from '@/lib/site'
 import PageHero from '@/components/sections/PageHero'
+import { breadcrumbLd } from '@/lib/schema'
 
 // Service 02 — added 2026-12-12 (CHG-2026-12-12-05)
 export const metadata: Metadata = pageMeta({
@@ -86,7 +87,7 @@ const h2 = { fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700, fontSi
 export default function AppDesignPage() {
   return (
     <div style={{ minHeight: '100vh' }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([serviceLd, faqLd]) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([serviceLd, faqLd, breadcrumbLd([['Services', '/services'], ['Web, Mobile & Desktop App Design', '/services/app-design']])]) }} />
       <PageHero
         eyebrow="Service 02"
         title={<>Web, Mobile &amp;<br /><span style={{ color: '#2C6FED' }}>Desktop App Design.</span></>}
