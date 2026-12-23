@@ -1,54 +1,68 @@
 {
-  "capturedAt": "2026-12-21T10:27:18.423Z",
+  "capturedAt": "2026-12-23T18:41:21.048Z",
   "shots": {
     "makindye-junior-academy": {
       "ok": true,
       "desktop": "/work/makindye-junior-academy.webp",
       "mobile": "/work/makindye-junior-academy-mobile.webp",
-      "capturedAt": "2026-12-21T10:27:18.423Z",
+      "capturedAt": "2026-12-23T18:41:21.048Z",
       "url": "https://makindyeja.dev.alfinega.com"
     },
     "stand-up-africa-services": {
       "ok": true,
       "desktop": "/work/stand-up-africa-services.webp",
       "mobile": "/work/stand-up-africa-services-mobile.webp",
-      "capturedAt": "2026-12-21T10:27:18.423Z",
+      "capturedAt": "2026-12-23T18:41:21.048Z",
       "url": "https://suas.dev.alfinega.com"
     },
     "e2e-hub-africa": {
       "ok": true,
       "desktop": "/work/e2e-hub-africa.webp",
       "mobile": "/work/e2e-hub-africa-mobile.webp",
-      "capturedAt": "2026-12-21T10:27:18.423Z",
+      "capturedAt": "2026-12-23T18:41:21.048Z",
       "url": "https://e2ehub.dev.alfinega.com"
     },
     "kennedy-secondary-school": {
       "ok": true,
       "desktop": "/work/kennedy-secondary-school.webp",
       "mobile": "/work/kennedy-secondary-school-mobile.webp",
-      "capturedAt": "2026-12-21T10:27:18.423Z",
+      "capturedAt": "2026-12-23T18:41:21.048Z",
       "url": "https://kennedyss.dev.alfinega.com"
     },
     "light-high-school": {
       "ok": true,
       "desktop": "/work/light-high-school.webp",
       "mobile": "/work/light-high-school-mobile.webp",
-      "capturedAt": "2026-12-21T10:27:18.423Z",
+      "capturedAt": "2026-12-23T18:41:21.048Z",
       "url": "https://lighths.dev.alfinega.com"
     },
     "nagaba-association": {
       "ok": true,
       "desktop": "/work/nagaba-association.webp",
       "mobile": "/work/nagaba-association-mobile.webp",
-      "capturedAt": "2026-12-21T10:27:18.423Z",
+      "capturedAt": "2026-12-23T18:41:21.048Z",
       "url": "https://nagaba.proj.alfinega.com"
     },
     "educom": {
       "ok": true,
       "desktop": "/work/educom.webp",
       "mobile": "/work/educom-mobile.webp",
-      "capturedAt": "2026-12-21T10:27:18.423Z",
+      "capturedAt": "2026-12-23T18:41:21.048Z",
       "url": "https://educom.alfinega.com"
+    },
+    "hidden-bliss": {
+      "ok": true,
+      "desktop": "/work/hidden-bliss.webp",
+      "mobile": "/work/hidden-bliss-mobile.webp",
+      "capturedAt": "2026-12-23T18:41:21.048Z",
+      "url": "https://hiddenblissea.dev.alfinega.com"
+    },
+    "innovation-club": {
+      "ok": true,
+      "desktop": "/work/innovation-club.webp",
+      "mobile": "/work/innovation-club-mobile.webp",
+      "capturedAt": "2026-12-23T18:41:21.048Z",
+      "url": "https://innovate.alfinega.com"
     }
   }
 }
