@@ -158,3 +158,7 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 ### VER-2026-12-23-02 — EDUCOM as an Alffy initiative (CHG-2026-12-23-02)
 - `npm run typecheck` and `npm run build` → VERIFIED (pass).
 - Built HTML: "7 client sites" on `/`, `/portfolio` and `/about/story`; two cards tagged "Alffy initiative" on `/portfolio` → VERIFIED.
+
+### VER-2026-12-23-03 — Fresh screenshots of all 9 projects (CHG-2026-12-23-03)
+- Screenshot workflow run 51410014321: 9 captured, 0 failed; all desktop and phone images viewed → VERIFIED.
+- Without WebGL, innovate.alfinega.com shows "Something went wrong"; with software WebGL it renders → VERIFIED on the GitHub runner. Visitors whose browser has no WebGL probably see the same error (to fix in that site's own code) → NOT VERIFIED on a real device.
