@@ -207,3 +207,9 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 - **Risks:** R-04 also applies to Hidden Bliss (`*.dev.alfinega.com`, `noindex, nofollow`).
 - **Verification:** VER-2026-12-23-01.
 - **Unresolved:** screenshots come from the "Portfolio screenshots" workflow; until it runs, both cards show the drawn preview.
+
+### CHG-2026-12-23-02 — EDUCOM marked as an Alffy initiative
+- Requested by CEO (2026-12-23): "infact educom is also an alffy initiative".
+- **Files:** `content/projects.json` (`educom`: `own: true`, tag "Alffy initiative"), `app/about/story/page.tsx` (EDUCOM no longer described as a client project; client count back to 7).
+- **Supersedes** the count in CHG-2026-12-23-01: 9 cards, 7 client sites, 2 Alffy initiatives (EDUCOM, Innovation Club).
+- **Verification:** VER-2026-12-23-02.

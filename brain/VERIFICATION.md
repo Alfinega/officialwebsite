@@ -154,3 +154,7 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - `npm run typecheck` and `npm run build` → VERIFIED (pass).
 - `next start` + Playwright at 1280 px and 390 px: /portfolio shows 9 cards and "8 client sites"; new cards use the drawn preview → VERIFIED.
 - Real screenshots of both sites → NOT VERIFIED (taken by the screenshot workflow after push).
+
+### VER-2026-12-23-02 — EDUCOM as an Alffy initiative (CHG-2026-12-23-02)
+- `npm run typecheck` and `npm run build` → VERIFIED (pass).
+- Built HTML: "7 client sites" on `/`, `/portfolio` and `/about/story`; two cards tagged "Alffy initiative" on `/portfolio` → VERIFIED.

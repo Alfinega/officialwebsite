@@ -51,7 +51,9 @@
       "location": "Uganda",
       "accent": "#22B8A6",
       "featured": false,
+      "own": true,
       "tags": [
+        "Alffy initiative",
         "School management",
         "Mobile money"
       ],

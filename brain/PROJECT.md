@@ -62,3 +62,5 @@ Next.js 16.5.1 (App Router, Turbopack) · React 19.2 · TypeScript 6 · Tailwind
 - Off-site visibility is the main gap: owner tasks T-28 … T-31.
 
 > Amendment 2026-12-23 (CHG-2026-12-23-01): portfolio now has 9 cards: 8 client sites (Hidden Bliss added) and Alffy's own Innovation Club, which is not counted as a client.
+
+> Amendment 2026-12-23 (CHG-2026-12-23-02): EDUCOM is also an Alffy initiative. Portfolio: 9 cards, 7 client sites, 2 own projects (EDUCOM, Innovation Club).
