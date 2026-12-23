@@ -199,3 +199,21 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 - **Decisions (DEC-022):** loader shows once per browser session, leaves at `load` (min 0.7 s, max 1.6 s; CSS failsafe 2.4 s), hidden without JS, still mark under reduced motion — so crawlers and repeat page views are not delayed. Next.js shows `loading.tsx` only when the route's loading shell was prefetched but its data was not; this site is fully static and prefetches whole pages, so on normal connections navigation is instant and the skeleton rarely appears. The progress bar covers slow navigations where the shell was not prefetched (per Next.js docs "Slow networks").
 - **Risk:** R-26 — a full-screen first-visit loader can delay Largest Contentful Paint as measured by Lighthouse/CrUX. Watch Speed Insights for two weeks (T-21); if mobile LCP worsens, shorten the max or remove the overlay and keep the progress bar.
 - **Verification:** VER-2026-12-21-02.
+
+### CHG-2026-12-23-01 — Hidden Bliss and Innovation Club added to the portfolio
+- Requested by CEO (2026-12-23): "add innovate.alfinega.com and hiddenblissea.dev.alfinega.com to the portfolio".
+- **Files:** `content/projects.json` (`hidden-bliss`, `innovation-club`; descriptions written from the live sites), `lib/projects.ts` (optional `own` flag; `CLIENT_COUNT` skips own projects), `app/about/story/page.tsx` (7 → 8 client sites).
+- **Decision:** Innovation Club calls itself "An Alffy (Alfinega) initiative", so it has a card tagged "Alffy initiative" but is not counted as a client site. Cards: 9. Client sites: 8.
+- **Risks:** R-04 also applies to Hidden Bliss (`*.dev.alfinega.com`, `noindex, nofollow`).
+- **Verification:** VER-2026-12-23-01.
+- **Unresolved:** screenshots come from the "Portfolio screenshots" workflow; until it runs, both cards show the drawn preview.
+
+### CHG-2026-12-23-02 — EDUCOM marked as an Alffy initiative
+- Requested by CEO (2026-12-23): "infact educom is also an alffy initiative".
+- **Files:** `content/projects.json` (`educom`: `own: true`, tag "Alffy initiative"), `app/about/story/page.tsx` (EDUCOM no longer described as a client project; client count back to 7).
+- **Supersedes** the count in CHG-2026-12-23-01: 9 cards, 7 client sites, 2 Alffy initiatives (EDUCOM, Innovation Club).
+- **Verification:** VER-2026-12-23-02.
+
+### CHG-2026-12-23-03 — Screenshot tool: software WebGL, error-page guard
+- **Files:** `scripts/screenshots/capture.mjs`, `public/work/` (first Innovation Club capture removed: it showed the site's "Something went wrong" screen).
+- **Now:** Chrome renders WebGL in software on the runner, page errors are logged, and a capture that shows an error screen counts as failed, so the previous image (or the drawn preview) stays.

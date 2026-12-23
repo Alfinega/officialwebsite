@@ -20,6 +20,8 @@ export type Project = {
   desc: string
   accent: string
   featured?: boolean
+  /** Alffy's own project, not client work: shown as a card but left out of CLIENT_COUNT */
+  own?: boolean
   tags: string[]
   /** Desktop screenshot (1440×900 viewport), set automatically from the manifest */
   image?: string
@@ -36,7 +38,7 @@ export const PROJECTS: Project[] = (data.projects as Project[]).map(p => {
   return s?.ok ? { ...p, image: s.desktop, mobileImage: s.mobile, capturedAt: s.capturedAt } : p
 })
 
-export const CLIENT_COUNT = PROJECTS.length
+export const CLIENT_COUNT = PROJECTS.filter(p => !p.own).length
 export const SHOTS_CAPTURED_AT = (manifest as { capturedAt: string | null }).capturedAt
 
 export const hostOf = (url: string) => { try { return new URL(url).host } catch { return url } }

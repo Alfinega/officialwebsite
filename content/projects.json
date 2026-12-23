@@ -51,7 +51,9 @@
       "location": "Uganda",
       "accent": "#22B8A6",
       "featured": false,
+      "own": true,
       "tags": [
+        "Alffy initiative",
         "School management",
         "Mobile money"
       ],
@@ -98,6 +100,35 @@
         "Donations"
       ],
       "desc": "Website for a women, youth and needy association with a clear mission and donation call to action."
+    },
+    {
+      "slug": "hidden-bliss",
+      "name": "Hidden Bliss",
+      "url": "https://hiddenblissea.dev.alfinega.com",
+      "sector": "Travel",
+      "location": "Uganda",
+      "accent": "#4A9478",
+      "featured": false,
+      "tags": [
+        "Safari website",
+        "Trip planning"
+      ],
+      "desc": "Safari website with sample trips, an interactive map of Uganda, gorilla permit prices, travel guides and a trip planning page."
+    },
+    {
+      "slug": "innovation-club",
+      "name": "Innovation Club",
+      "url": "https://innovate.alfinega.com",
+      "sector": "Education",
+      "location": "Makindye, Kampala",
+      "accent": "#2C6FED",
+      "featured": false,
+      "own": true,
+      "tags": [
+        "Alffy initiative",
+        "Registration"
+      ],
+      "desc": "Website for our own ICT and software development programme for secondary school students, with lessons, student projects, published fees and online registration."
     }
   ]
 }
