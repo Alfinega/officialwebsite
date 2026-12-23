@@ -60,3 +60,5 @@ Next.js 16.5.1 (App Router, Turbopack) · React 19.2 · TypeScript 6 · Tailwind
 - SEO/AEO/GEO pass (CHG-2026-12-21-01): llms.txt + llms-full.txt, AI crawler rules, Service/FAQ/Breadcrumb schema on every service page, 404 robots fix, verification env tags.
 - Branded first-visit loader, route progress bar, skeleton screens (CHG-2026-12-21-02).
 - Off-site visibility is the main gap: owner tasks T-28 … T-31.
+
+> Amendment 2026-12-23 (CHG-2026-12-23-01): portfolio now has 9 cards: 8 client sites (Hidden Bliss added) and Alffy's own Innovation Club, which is not counted as a client.

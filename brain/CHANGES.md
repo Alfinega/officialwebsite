@@ -199,3 +199,11 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 - **Decisions (DEC-022):** loader shows once per browser session, leaves at `load` (min 0.7 s, max 1.6 s; CSS failsafe 2.4 s), hidden without JS, still mark under reduced motion — so crawlers and repeat page views are not delayed. Next.js shows `loading.tsx` only when the route's loading shell was prefetched but its data was not; this site is fully static and prefetches whole pages, so on normal connections navigation is instant and the skeleton rarely appears. The progress bar covers slow navigations where the shell was not prefetched (per Next.js docs "Slow networks").
 - **Risk:** R-26 — a full-screen first-visit loader can delay Largest Contentful Paint as measured by Lighthouse/CrUX. Watch Speed Insights for two weeks (T-21); if mobile LCP worsens, shorten the max or remove the overlay and keep the progress bar.
 - **Verification:** VER-2026-12-21-02.
+
+### CHG-2026-12-23-01 — Hidden Bliss and Innovation Club added to the portfolio
+- Requested by CEO (2026-12-23): "add innovate.alfinega.com and hiddenblissea.dev.alfinega.com to the portfolio".
+- **Files:** `content/projects.json` (`hidden-bliss`, `innovation-club`; descriptions written from the live sites), `lib/projects.ts` (optional `own` flag; `CLIENT_COUNT` skips own projects), `app/about/story/page.tsx` (7 → 8 client sites).
+- **Decision:** Innovation Club calls itself "An Alffy (Alfinega) initiative", so it has a card tagged "Alffy initiative" but is not counted as a client site. Cards: 9. Client sites: 8.
+- **Risks:** R-04 also applies to Hidden Bliss (`*.dev.alfinega.com`, `noindex, nofollow`).
+- **Verification:** VER-2026-12-23-01.
+- **Unresolved:** screenshots come from the "Portfolio screenshots" workflow; until it runs, both cards show the drawn preview.

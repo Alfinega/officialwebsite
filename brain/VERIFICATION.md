@@ -148,3 +148,9 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Internal link click → `.route-progress[data-state=loading]` → VERIFIED.
 - Skeleton components rendered on a temporary preview route (removed before commit), desktop and mobile screenshots → VERIFIED visually. Skeleton appearing during a real navigation → NOT OBSERVED locally (pages fully prefetched; see CHG-2026-12-21-02 decision).
 - No new console errors from the loader (only existing 404s for `/_vercel/*` scripts and blocked googletagmanager in the sandbox) → VERIFIED.
+
+### VER-2026-12-23-01 — Two new portfolio entries (CHG-2026-12-23-01)
+- Both sites fetched through Vercel → HTTP 200 — VERIFIED.
+- `npm run typecheck` and `npm run build` → VERIFIED (pass).
+- `next start` + Playwright at 1280 px and 390 px: /portfolio shows 9 cards and "8 client sites"; new cards use the drawn preview → VERIFIED.
+- Real screenshots of both sites → NOT VERIFIED (taken by the screenshot workflow after push).
