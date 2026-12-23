@@ -44,6 +44,7 @@ const HIDE_CSS = `
 
 async function shoot(browser, p, { width, height, mobile }) {
   const page = await browser.newPage()
+  page.on('pageerror', e => console.log(`  ${p.slug} page error: ${String(e.message || e).slice(0, 300)}`))
   await page.setViewport({ width, height, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile })
   if (mobile) await page.setUserAgent('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36')
   const res = await page.goto(p.url, { waitUntil: 'networkidle2', timeout: 60000 })
@@ -56,6 +57,9 @@ async function shoot(browser, p, { width, height, mobile }) {
   })
   await page.evaluate(() => document.fonts && document.fonts.ready)
   await sleep(2500)
+  // Never publish a picture of a crashed page: failing here keeps the previous screenshot
+  const crashed = await page.evaluate(() => /something went wrong|application error/i.test((document.body.innerText || '').slice(0, 300)))
+  if (crashed) throw new Error('page shows an error screen')
   const png = await page.screenshot({ type: 'png', clip: { x: 0, y: 0, width, height } })
   await page.close()
   return png
@@ -63,7 +67,9 @@ async function shoot(browser, p, { width, height, mobile }) {
 
 const browser = await puppeteer.launch({
   executablePath: CHROME,
-  args: ['--no-sandbox', '--disable-dev-shm-usage', '--hide-scrollbars', '--font-render-hinting=none'],
+  args: ['--no-sandbox', '--disable-dev-shm-usage', '--hide-scrollbars', '--font-render-hinting=none',
+    // GitHub's runners have no GPU: render WebGL in software so 3D sites do not fail
+    '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 })
 
 let ok = 0, failed = 0

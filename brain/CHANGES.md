@@ -213,3 +213,7 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 - **Files:** `content/projects.json` (`educom`: `own: true`, tag "Alffy initiative"), `app/about/story/page.tsx` (EDUCOM no longer described as a client project; client count back to 7).
 - **Supersedes** the count in CHG-2026-12-23-01: 9 cards, 7 client sites, 2 Alffy initiatives (EDUCOM, Innovation Club).
 - **Verification:** VER-2026-12-23-02.
+
+### CHG-2026-12-23-03 — Screenshot tool: software WebGL, error-page guard
+- **Files:** `scripts/screenshots/capture.mjs`, `public/work/` (first Innovation Club capture removed: it showed the site's "Something went wrong" screen).
+- **Now:** Chrome renders WebGL in software on the runner, page errors are logged, and a capture that shows an error screen counts as failed, so the previous image (or the drawn preview) stays.
