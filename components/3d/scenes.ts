@@ -1,5 +1,3 @@
-'use client'
-
 // ─────────────────────────────────────────────────────────────────────────────
 // scenes.tsx — one composed 3D scene per page (CHG-2026-12-12-10)
 // Every hero shows objects a visitor recognises at a glance and that say what
@@ -12,7 +10,7 @@ import type { StandardMaterial } from '@babylonjs/core/Materials/standardMateria
 import type { BaseTexture } from '@babylonjs/core/Materials/Textures/baseTexture'
 import manifest from '@/public/work/manifest.json'
 import type { SceneVariant } from './BabylonHero'
-import type { Build, Built } from './stage'
+import type { Build } from './stage'
 import { Kit, C, type V3 } from './kit'
 import * as M from './models'
 import * as P from './screens'
@@ -24,14 +22,21 @@ const bob = (m: { position: { y: number } }, base: number, t: number, amp = 0.08
 type Shot = { ok?: boolean; desktop?: string; mobile?: string }
 const SHOTS = Object.values((manifest as { shots: Record<string, Shot> }).shots).filter(s => s.ok && s.desktop && s.mobile) as Required<Shot>[]
 
-function cycle(mats: StandardMaterial[], textures: BaseTexture[][], every = 6) {
-  let last = -1
+/**
+ * Slideshow over portfolio screenshots. Only the first set is loaded with the scene;
+ * each following set is fetched while the current one is showing and swapped in once it
+ * is ready, so the scene appears sooner and never flashes an empty screen.
+ */
+function cycle(mats: StandardMaterial[], count: number, get: (i: number, j: number) => BaseTexture, every = 6) {
+  let i = 0, due = every
   return (t: number) => {
-    if (!textures.length) return
-    const i = Math.floor(t / every) % textures.length
-    if (i === last) return
-    last = i
-    mats.forEach((m, j) => { m.emissiveTexture = textures[i][j] })
+    if (count < 2 || t < due - every + 1.5) return
+    const n = (i + 1) % count
+    const next = mats.map((_, j) => get(n, j))
+    if (t < due || !next.every(x => x.isReady())) return
+    mats.forEach((m, j) => { m.emissiveTexture = next[j] })
+    i = n
+    due = t + every
   }
 }
 
@@ -226,24 +231,21 @@ const aboutWhy: Build = (k) => {
 
 const portfolioHub: Build = (k) => {
   const root = k.node('root')
-  const pairs = SHOTS.map(s => [k.image(s.desktop)])
   const cfg: [V3, number][] = [[[0, 1.7, 0], 0], [[-2.8, 1.45, 1.0], 0.5], [[2.8, 1.45, 1.0], -0.5]]
-  const fallback = k.canvas(1024, 640, P.website())
-  const wins = cfg.map(([p, ry], i) => M.browserWindow(k, root, pairs.length ? pairs[i % pairs.length][0] : fallback, 3.0, 1.875, p, [0, ry, 0]))
+  const shot = (i: number) => k.image(SHOTS[i % SHOTS.length].desktop)
+  const wins = cfg.map(([p, ry], i) => M.browserWindow(k, root, SHOTS.length ? shot(i) : k.canvas(1024, 640, P.website()), 3.0, 1.875, p, [0, ry, 0]))
   const mats = wins.map(w => w.screen.material as StandardMaterial)
-  const setFor = (i: number) => mats.map((_, j) => pairs[(i + j) % pairs.length]?.[0] ?? fallback)
-  const tex = pairs.map((_, i) => setFor(i))
-  const cyc = cycle(mats, tex, 5)
+  const cyc = cycle(mats, SHOTS.length, (i, j) => shot(i + j), 5)
   const nodes = wins.map(w => w.node)
   return { root, view: { sway: 0.1 }, tick: (t) => { cyc(t); nodes.forEach((n, i) => bob(n, cfg[i][0][1], t, 0.07, 0.9, i * 1.4)) } }
 }
 
 const portfolioWeb: Build = (k) => {
   const root = k.node('root')
-  const desk = SHOTS.map(s => k.image(s.desktop)), mob = SHOTS.map(s => k.image(s.mobile))
-  const lap = M.laptop(k, root, desk.length ? { screen: desk[0] } : {})
-  const ph = M.phone(k, root, { pos: [2.5, 0, -0.75], rot: [0.14, -0.35, 0], ...(mob.length ? { screen: mob[0] } : {}) })
-  const cyc = cycle([lap.screen.material as StandardMaterial, ph.screen.material as StandardMaterial], desk.map((d, i) => [d, mob[i]]), 6)
+  const shot = (i: number, j: number) => k.image(j ? SHOTS[i].mobile : SHOTS[i].desktop)
+  const lap = M.laptop(k, root, SHOTS.length ? { screen: shot(0, 0) } : {})
+  const ph = M.phone(k, root, { pos: [2.5, 0, -0.75], rot: [0.14, -0.35, 0], ...(SHOTS.length ? { screen: shot(0, 1) } : {}) })
+  const cyc = cycle([lap.screen.material as StandardMaterial, ph.screen.material as StandardMaterial], SHOTS.length, shot, 6)
   return { root, view: { sway: 0.14 }, tick: (t) => { cyc(t); bob(ph.node, 0, t, 0.05) } }
 }
 
@@ -415,10 +417,3 @@ const SCENES: Record<SceneVariant, Build> = {
 }
 
 export function sceneFor(variant: SceneVariant): Build { return SCENES[variant] ?? home }
-export type { Built }
-
-// The component BabylonSceneInner lazy-loads: one chunk holds the toolkit, models and scenes
-import Stage from './stage'
-export default function HeroScene({ variant, compact }: { variant: SceneVariant; compact?: boolean }) {
-  return <Stage build={sceneFor(variant)} compact={compact} />
-}

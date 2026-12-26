@@ -162,3 +162,10 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 ### VER-2026-12-23-03 — Fresh screenshots of all 9 projects (CHG-2026-12-23-03)
 - Screenshot workflow run 51410014321: 9 captured, 0 failed; all desktop and phone images viewed → VERIFIED.
 - Without WebGL, innovate.alfinega.com shows "Something went wrong"; with software WebGL it renders → VERIFIED on the GitHub runner. Visitors whose browser has no WebGL probably see the same error (to fix in that site's own code) → NOT VERIFIED on a real device.
+
+### VER-2026-12-26-01 — 3D loading (CHG-2026-12-26-01)
+- `npm run typecheck`, `npm run build` → VERIFIED (pass).
+- Local production builds, Chromium with software WebGL, network limited to 4 Mbps / 100 ms, homepage, two runs each at 1440 px and 390 px: 3D visible at 4.2–4.3 s before, 2.4–2.5 s after; first 3D frame about 3.1 s after the loader left before, about 0.05 s after; JavaScript 1,252 KB → 488 KB; LCP unchanged (about 0.8 s) → VERIFIED.
+- 34 pages opened: no 3D errors; 32 compared side by side with the previous build, same models and framing → VERIFIED.
+- Off-screen pause, client-side navigation, portfolio slideshow, reduced motion (no 3D code, loader leaves normally) → VERIFIED.
+- Frame rate in software WebGL is the same as before (28 → 27 fps). Smoothness and the resolution step-down on a real phone → NOT VERIFIED.

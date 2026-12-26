@@ -46,6 +46,7 @@ export class Kit {
   readonly scene: Scene
   private mats = new Map<string, StandardMaterial>()
   private textures: BaseTexture[] = []
+  private images = new Map<string, Texture>()
   private extraMats: StandardMaterial[] = []
   constructor(scene: Scene) { this.scene = scene }
 
@@ -104,8 +105,12 @@ export class Kit {
     this.textures.push(t)
     return t
   }
+  /** Image texture, loaded on first use and shared after that. */
   image(url: string) {
+    const hit = this.images.get(url)
+    if (hit) return hit
     const t = new Texture(url, this.scene, false, true, Texture.TRILINEAR_SAMPLINGMODE)
+    this.images.set(url, t)
     this.textures.push(t)
     return t
   }

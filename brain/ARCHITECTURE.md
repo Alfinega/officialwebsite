@@ -73,3 +73,5 @@ Env: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO`, `INDEXNOW
 > Amendment 2026-12-13 (CHG-2026-12-13-04): /contact map iframe = `SITE.mapsEmbed` (Google business embed); `SITE.mapsUrl` stays the "Open in Google Maps" link.
 
 > Amendment 2026-12-17 (CHG-2026-12-17-01): `content/projects.json` portfolio = 7 projects; `makindye-secondary-school` replaced by `educom` (`https://educom.alfinega.com`). Stale `makindye-secondary-school` entry removed from `public/work/manifest.json`; next screenshot workflow run captures `educom` and writes `public/work/educom.webp` + `-mobile.webp`. `components/3d/scenes.tsx` `aboutTeam` composition reduced to one person.
+
+> Amendment 2026-12-26 (CHG-2026-12-26-01): 3D layer is now `BabylonHero` (gate, early request, fade) → one lazy chunk `mount.ts` (Engine, Scene, render loop, resolution) → `stage.ts` (lights, camera, framing, animation) → `scenes.ts` / `models.ts` / `kit.ts` / `screens.ts`. No react-babylonjs. `BabylonHero` fires the `hero3d` window event that `PageLoader` waits for.

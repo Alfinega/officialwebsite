@@ -86,3 +86,7 @@ Placed next to web design; later services renumbered. Priced by fixed quote afte
 
 ### DEC-022 — 2026-12-21 — Loader once per session; skeletons via loading.tsx plus a progress bar
 - The CEO asked for a branded loader and skeleton screens. To keep SEO and speed, the loader is server-rendered CSS, shown once per browser session and capped at 1.6 s. Skeletons use Next.js `loading.tsx` (shown when only the loading shell was prefetched) and shimmer placeholders behind images and the map; a route progress bar gives feedback on slow networks where `loading.tsx` cannot show. See CHG-2026-12-21-02.
+
+### DEC-023 — 2026-12-26 — Babylon used directly, requested with the page
+- `mount.ts` imports single `@babylonjs/core/...` modules. Never import from `@babylonjs/core` itself or add react-babylonjs back: either one ships the whole library.
+- 3D no longer waits for browser idle, because the CEO wants page and 3D to appear together. Trade-off: on a first visit the loader can stay until its 1.6 s cap instead of leaving at page load.
