@@ -217,3 +217,11 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 ### CHG-2026-12-23-03 — Screenshot tool: software WebGL, error-page guard
 - **Files:** `scripts/screenshots/capture.mjs`, `public/work/` (first Innovation Club capture removed: it showed the site's "Something went wrong" screen).
 - **Now:** Chrome renders WebGL in software on the runner, page errors are logged, and a capture that shows an error screen counts as failed, so the previous image (or the drawn preview) stays.
+
+### CHG-2026-12-26-01 — 3D loads with the page, 61 % less JavaScript
+- Requested by CEO: 3D should "load smoothly lightly and in time with the page, not loading the page then the 3d assets".
+- **Cause:** react-babylonjs imports all of `@babylonjs/core` and `@babylonjs/gui`; the engine was requested only after the page went idle; the scenes chunk and the shaders were two further round trips; the canvas faded in before anything was drawn.
+- **Files:** `components/3d/mount.ts` (new: engine, render loop, resolution), `components/3d/BabylonHero.tsx`, `components/3d/stage.ts` and `scenes.ts` (were `.tsx`, now plain functions), `components/3d/kit.ts` (image cache), `components/ui/PageLoader.tsx`, `package.json`.
+- **Removed:** `BabylonSceneInner.tsx`, `babylon-shared.tsx`, `BabylonErrorBoundary.tsx` (errors are caught in BabylonHero), dependencies `react-babylonjs` and `@babylonjs/gui`.
+- **Now:** one 3D chunk, requested with the page's own scripts; the first-visit loader waits for the scene inside its existing 1.6 s cap; the canvas fades in only after its first full frame; portfolio scenes load the first screenshots, then fetch the next ones while showing; resolution steps down when frames run long. Models, layout and gates (reduced motion, data saver, under 2 GB RAM, no WebGL) are unchanged.
+- **Decision:** DEC-023. **Verification:** VER-2026-12-26-01.
