@@ -66,3 +66,13 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 
 ### R-26 — 2026-12-21 — First-visit loader and LCP (CHG-2026-12-21-02)
 - A full-screen overlay for up to 1.6 s on the first page of a visit may raise measured LCP. Mitigations: once per session, leaves at `load`, CSS failsafe, none without JS. Watch Speed Insights (T-21). OPEN, Low.
+
+### R-27 — 2026-12-30 — Children in portfolio pictures
+- Kensington Academy's picture is taken without photos (DEC-024). The pictures of Kennedy Secondary School and Light High School still show students, as their live home pages do, and no written agreement is recorded here. Severity: Medium. OPEN (T-33).
+
+### R-28 — 2026-12-30 — Placeholder content on client sites the portfolio links to
+- Seen on 2026-12-30: Makindye Junior Academy has news dated March 2024, sample phone numbers and `#` social links; NAGABA's home page shows a stock diagram about what a non-profit website should include; E2E Hub Africa and Stand-Up Africa have `#` social links. A visitor who clicks a card sees this. Part of R-04. Severity: Medium. OPEN (T-34).
+
+> Amendment 2026-12-30 (CHG-2026-12-30-01) to R-04: Hidden Bliss EA and Kensington Academy now run on their own domains and the cards link there. Six client sites remain on Alffy subdomains.
+> Amendment 2026-12-30 (CHG-2026-12-30-01) to R-12: the bilingual claims in the same case study were wrong and are corrected. The launch window and the grant-applications result have no support in this repository or on the client's site. Still OPEN; needs the client's confirmation or removal (T-32).
+> Amendment 2026-12-30 (CHG-2026-12-30-01) to R-16: the site's footer and title say "NAGABA Women Youth and Needy Association"; "NWYNA" in its header is the short form. The card's name matches. CLOSED.

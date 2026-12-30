@@ -12,6 +12,8 @@
  * list changes). Locally:  CHROME=/path/to/chrome node scripts/screenshots/capture.mjs
  * Needs puppeteer-core and sharp (the workflow installs them without touching package.json).
  *
+ * A project with "hidePhotos": true is photographed without its photos and videos.
+ *
  * A failed capture keeps the previous screenshot, so a site that is briefly down never
  * blanks its card.
  */
@@ -60,6 +62,27 @@ async function shoot(browser, p, { width, height, mobile }) {
   // Never publish a picture of a crashed page: failing here keeps the previous screenshot
   const crashed = await page.evaluate(() => /something went wrong|application error/i.test((document.body.innerText || '').slice(0, 300)))
   if (crashed) throw new Error('page shows an error screen')
+  // Sites whose photos show children (hidePhotos in projects.json): only the logo in the header
+  // stays. Anything still visible after hiding fails the capture, so no face is ever published.
+  if (p.hidePhotos) {
+    await page.addStyleTag({ content: 'img:not(header img), picture:not(header picture), video, iframe { visibility: hidden !important; }' })
+    const left = await page.evaluate(() => {
+      for (const el of document.querySelectorAll('body, body *')) {
+        for (const pseudo of [null, '::before', '::after']) {
+          if (!getComputedStyle(el, pseudo).backgroundImage.includes('url(')) continue
+          if (pseudo) return `background picture on ${el.className || el.tagName}${pseudo}`
+          el.style.setProperty('background-image', 'none', 'important')
+        }
+      }
+      const seen = [...document.querySelectorAll('img, video, iframe')].filter(el => {
+        const r = el.getBoundingClientRect()
+        const small = el.closest('header') && r.width <= 120 && r.height <= 120
+        return !small && r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'
+      })
+      return seen.length ? `${seen.length} photo(s) still visible` : ''
+    })
+    if (left) throw new Error(`hidePhotos: ${left}`)
+  }
   const png = await page.screenshot({ type: 'png', clip: { x: 0, y: 0, width, height } })
   await page.close()
   return png

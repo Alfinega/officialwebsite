@@ -64,3 +64,5 @@ Next.js 16.5.1 (App Router, Turbopack) · React 19.2 · TypeScript 6 · Tailwind
 > Amendment 2026-12-23 (CHG-2026-12-23-01): portfolio now has 9 cards: 8 client sites (Hidden Bliss added) and Alffy's own Innovation Club, which is not counted as a client.
 
 > Amendment 2026-12-23 (CHG-2026-12-23-02): EDUCOM is also an Alffy initiative. Portfolio: 9 cards, 7 client sites, 2 own projects (EDUCOM, Innovation Club).
+
+> Amendment 2026-12-30 (CHG-2026-12-30-01): portfolio has 10 cards: 8 client sites (Kensington Academy added) and 2 own products (EDUCOM, Innovation Club). Hidden Bliss EA and Kensington Academy link to the clients' own domains. The Stand-Up Africa case study now says French-language, not bilingual. The count on every page comes from `CLIENT_COUNT`.

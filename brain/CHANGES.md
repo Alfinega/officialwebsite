@@ -217,3 +217,22 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 ### CHG-2026-12-23-03 — Screenshot tool: software WebGL, error-page guard
 - **Files:** `scripts/screenshots/capture.mjs`, `public/work/` (first Innovation Club capture removed: it showed the site's "Something went wrong" screen).
 - **Now:** Chrome renders WebGL in software on the runner, page errors are logged, and a capture that shows an error screen counts as failed, so the previous image (or the drawn preview) stays.
+
+### CHG-2026-12-30-01 — Portfolio brought up to date; Kensington Academy added
+- Requested by CEO (2026-12-30): "check around, and update my portfolio page".
+- **Added:** Kensington Academy (https://kensingtonug.com), a football academy for children in Kisaasi, Kampala. Cards: 10. Client sites: 8. Own products: 2.
+- **Corrected from each live site:**
+  - Hidden Bliss → **Hidden Bliss EA**, link now https://hiddenblissea.com (was the dev address), wording follows the site's "itineraries", location Kisaasi, Kampala.
+  - Stand-Up Africa Services: the site is in French only and its office is in Goma, DR Congo. The card and the case study said bilingual, with a language toggle, in Kampala. No commit of its repository ever held an English version or a toggle. Title, subtitle, Challenge and Approach rewritten from the site. The Result paragraph is unchanged and still unsupported (R-12).
+  - Kennedy Secondary School: Kawuku, Wakiso (was Kampala); the calendar and parents section named on the card no longer exist.
+  - Light High School: Seguku, Wakiso; the card now lists what the site holds instead of a search-ranking claim.
+  - NAGABA Association: western Uganda; the card no longer presents donations as its main feature.
+  - Innovation Club: live classes, coding practice in the browser and marked assignments (relaunched 2026-12-24).
+  - EDUCOM: "for Ugandan schools", as in the site's own title. Makindye Junior Academy: "prospectus" removed, the site has none.
+- **Page wording:** "hosted on Alffy infrastructure" removed (Kensington and Hidden Bliss run on the clients' own hosting); "across Uganda" → "in Uganda and DR Congo, plus our own products" on /portfolio and /portfolio/web-design; `llms.txt` line.
+- **Count:** /about/story now reads `CLIENT_COUNT` instead of a typed number, so it cannot drift again.
+- **Files:** `content/projects.json`, `lib/projects.ts`, `lib/llms.ts`, `app/portfolio/page.tsx`, `app/portfolio/web-design/page.tsx`, `app/about/story/page.tsx`, `scripts/screenshots/capture.mjs`, `public/work/*`.
+- **Decisions:** DEC-024 (children's faces), DEC-025 (cards follow the live site). DEC-023 is used by open pull request 6.
+- **Risks:** R-27, R-28; R-04, R-12 and R-16 amended.
+- **Verification:** VER-2026-12-30-01.
+- **Unresolved:** T-32 … T-34.

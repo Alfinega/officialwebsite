@@ -2,6 +2,35 @@
   "_comment": "Portfolio projects. The screenshot workflow (.github/workflows/screenshots.yml) photographs each url into public/work/<slug>.webp. Edit here; every card and page updates.",
   "projects": [
     {
+      "slug": "kensington-academy",
+      "name": "Kensington Academy",
+      "url": "https://kensingtonug.com",
+      "sector": "Sport",
+      "location": "Kisaasi, Kampala",
+      "accent": "#FFD21F",
+      "featured": false,
+      "hidePhotos": true,
+      "tags": [
+        "Football academy",
+        "Club website"
+      ],
+      "desc": "Football academy website for girls and boys from 3 to 17, with training days and kits, trips and match results, news, videos and a page to join."
+    },
+    {
+      "slug": "hidden-bliss",
+      "name": "Hidden Bliss EA",
+      "url": "https://hiddenblissea.com",
+      "sector": "Travel",
+      "location": "Kisaasi, Kampala",
+      "accent": "#4A9478",
+      "featured": false,
+      "tags": [
+        "Travel website",
+        "Trip planning"
+      ],
+      "desc": "Travel website with Uganda itineraries, an interactive map of 15 places, gorilla permit prices, travel guides, and booking and trip planning forms."
+    },
+    {
       "slug": "makindye-junior-academy",
       "name": "Makindye Junior Academy",
       "url": "https://makindyeja.dev.alfinega.com",
@@ -13,21 +42,21 @@
         "School website",
         "Admissions"
       ],
-      "desc": "Mobile-first school website with a prospectus, admissions section, gallery and contact system."
+      "desc": "Mobile-first school website with academics, an admissions section, a gallery, news and a contact form."
     },
     {
       "slug": "stand-up-africa-services",
       "name": "Stand-Up Africa Services",
       "url": "https://suas.dev.alfinega.com",
-      "sector": "NGO",
-      "location": "Kampala, Uganda",
+      "sector": "Development",
+      "location": "Goma, DR Congo",
       "accent": "#D4A843",
       "featured": true,
       "tags": [
-        "NGO",
-        "English / French"
+        "French",
+        "Corporate"
       ],
-      "desc": "Bilingual English and French website for an African NGO working on community development and sustainable agriculture."
+      "desc": "French-language website for an organisation in Goma working in health, education, farming, sanitation and responsible mining."
     },
     {
       "slug": "e2e-hub-africa",
@@ -57,63 +86,49 @@
         "School management",
         "Mobile money"
       ],
-      "desc": "School management platform for Ugandan primary and secondary schools — admissions, attendance, marks, report cards and fees paid by MTN MoMo or Airtel Money."
+      "desc": "School management platform for Ugandan schools: admissions, attendance, marks, report cards, and fees paid by MTN MoMo or Airtel Money."
     },
     {
       "slug": "kennedy-secondary-school",
       "name": "Kennedy Secondary School",
       "url": "https://kennedyss.dev.alfinega.com",
       "sector": "Education",
-      "location": "Kampala, Uganda",
+      "location": "Kawuku, Wakiso",
       "accent": "#8B7CF6",
       "featured": false,
       "tags": [
         "School website",
-        "Calendar"
+        "Admissions"
       ],
-      "desc": "SDA secondary school website with an academic calendar, parents section and event announcements."
+      "desc": "Website for a day and boarding Adventist secondary school, with published fees, an application form, news, a gallery and videos of its choirs."
     },
     {
       "slug": "light-high-school",
       "name": "Light High School",
       "url": "https://lighths.dev.alfinega.com",
       "sector": "Education",
-      "location": "Uganda",
+      "location": "Seguku, Wakiso",
       "accent": "#F59E0B",
       "featured": false,
       "tags": [
         "School website",
-        "Local SEO"
+        "Admissions"
       ],
-      "desc": "Secondary school website built to be found in local Google searches."
+      "desc": "Website for a day and boarding secondary school, with an online application form, fees, academics, school news, a gallery and videos."
     },
     {
       "slug": "nagaba-association",
       "name": "NAGABA Association",
       "url": "https://nagaba.proj.alfinega.com",
       "sector": "NGO",
-      "location": "Uganda",
+      "location": "Western Uganda",
       "accent": "#E11D74",
       "featured": false,
       "tags": [
         "NGO",
-        "Donations"
+        "Volunteering"
       ],
-      "desc": "Website for a women, youth and needy association with a clear mission and donation call to action."
-    },
-    {
-      "slug": "hidden-bliss",
-      "name": "Hidden Bliss",
-      "url": "https://hiddenblissea.dev.alfinega.com",
-      "sector": "Travel",
-      "location": "Uganda",
-      "accent": "#4A9478",
-      "featured": false,
-      "tags": [
-        "Safari website",
-        "Trip planning"
-      ],
-      "desc": "Safari website with sample trips, an interactive map of Uganda, gorilla permit prices, travel guides and a trip planning page."
+      "desc": "Website for a women, youth and needy association in western Uganda, with its programmes, events and ways to get involved."
     },
     {
       "slug": "innovation-club",
@@ -126,9 +141,10 @@
       "own": true,
       "tags": [
         "Alffy initiative",
-        "Registration"
+        "Live classes",
+        "Coding practice"
       ],
-      "desc": "Website for our own ICT and software development programme for secondary school students, with lessons, student projects, published fees and online registration."
+      "desc": "Our own club that teaches secondary school students computing, from a first web page to an AI app. Members get live classes, Python and JavaScript practice in the browser, and assignments marked by their patron."
     }
   ]
 }

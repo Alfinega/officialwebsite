@@ -38,7 +38,7 @@ ${SERVICES.map(s => `- [${s.title}](${u(`/services/${s.slug}`)}): ${s.desc} Pric
 - [Team](${u('/about/team')}): leadership
 - [Why Alffy](${u('/about/why')}): what makes us different
 - [Pricing](${u('/pricing')}): published UGX prices, payment terms and FAQs
-- [Portfolio](${u('/portfolio')}): client websites we built
+- [Portfolio](${u('/portfolio')}): websites we built for clients, plus our own products
 - [Contact](${u('/contact')}): phone, WhatsApp, email, map and hours
 - [Careers](${u('/careers')}): open roles
 

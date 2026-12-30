@@ -16,11 +16,11 @@ export const metadata: Metadata = pageMeta({
 export default function PortfolioPage() {
   return (
     <div style={{ minHeight:'100vh' }}>
-      <JsonLd data={[webPageLd('CollectionPage', '/portfolio', 'Portfolio', 'Websites and digital work by Alffy for clients in Uganda.'), breadcrumbLd([['Work', '/portfolio']])]} />
+      <JsonLd data={[webPageLd('CollectionPage', '/portfolio', 'Portfolio', 'Websites by Alffy for clients in Uganda and DR Congo, and our own products.'), breadcrumbLd([['Work', '/portfolio']])]} />
       <PageHero
         eyebrow="Our Work"
         title={<>{CLIENT_COUNT} client sites.<br /><span style={{ color:'#2C6FED' }}>Click any of them.</span></>}
-        subtitle="Schools, NGOs and businesses across Uganda. Every card opens the real website, hosted on Alffy infrastructure."
+        subtitle="Schools, NGOs and businesses in Uganda and DR Congo, plus our own products. Every card opens the real website."
         variant="portfolio-hub"
       />
       <div style={{ maxWidth:1200, margin:'0 auto', padding:'56px var(--gutter) 80px' }}>
@@ -31,7 +31,7 @@ export default function PortfolioPage() {
         </div>
         <p style={{ fontFamily:'var(--font-mono), monospace', fontSize:11, color:'var(--text-dimmer)', marginBottom:72, letterSpacing:'0.04em' }}>
           {SHOTS_CAPTURED_AT
-            ? <>Screenshots are taken automatically from the live sites every week. Last captured {new Date(SHOTS_CAPTURED_AT).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })}.</>
+            ? <>Screenshots are taken automatically from the live sites every week. Last captured {new Date(SHOTS_CAPTURED_AT).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })}. Photos of children are left out of the Kensington Academy picture.</>
             : <>Screenshots are taken automatically from the live sites every week.</>}
         </p>
 
@@ -42,16 +42,16 @@ export default function PortfolioPage() {
           </div>
           <div style={{ padding:'36px var(--gutter) 40px' }}>
             <h2 style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:800, fontSize:'clamp(1.4rem,2.5vw,1.9rem)', color:'#E4E4F0', marginBottom:6 }}>
-              Stand-Up Africa Services — Bilingual NGO Website
+              Stand-Up Africa Services — French-Language Website
             </h2>
             <p style={{ fontFamily:"var(--font-mono), monospace", fontSize:10, color:'#7E7EA2', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:32 }}>
-              Web Design · Bilingual (English/French) · NGO
+              Web Design · French · Goma, DR Congo
             </p>
 
             <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(200px,100%),1fr))', gap:24, marginBottom:36 }}>
               {[
-                { label:'Challenge', text:'The client needed to reach both English-speaking donors and French-speaking beneficiaries with one unified web presence — without managing two separate sites.' },
-                { label:'Approach', text:'We built a single website with a language toggle that persists across sessions. All content was delivered in both languages. SEO metadata was fully bilingual.' },
+                { label:'Challenge', text:'One website had to explain five areas of work to French-speaking readers: health, education, farming, sanitation and responsible mining.' },
+                { label:'Approach', text:'We built a five-page site in French, with pages for activities, projects, subcontractors and contacts, a message form and the details of the Goma office.' },
                 { label:'Result', text:'The site launched within the agreed two-week window. The client reported increased grant applications from French-speaking partner organisations within the first 30 days.' },
               ].map((s) => (
                 <div key={s.label}>

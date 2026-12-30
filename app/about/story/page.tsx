@@ -4,6 +4,7 @@ import { breadcrumbLd, webPageLd } from '@/lib/schema'
 import { pageMeta } from '@/lib/site'
 import Link from 'next/link'
 import PageHero from '@/components/sections/PageHero'
+import { CLIENT_COUNT } from '@/lib/projects'
 
 export const metadata: Metadata = pageMeta({
   path: '/about/story',
@@ -17,7 +18,7 @@ const TIMELINE = [
   { year: 'Late 2025', title: 'Service expansion', body: 'Client demand pushes us to formalise all six service lines: web design, SEO, branding, media production, architectural visualisation, and cybersecurity. We build out our tooling and workflows for each.' },
   { year: 'Jan 2026', title: 'Alffy brand launches publicly', body: 'We launch the Alffy brand publicly — the consumer-facing name for Alfinega\'s agency services. The new website goes live at alffy.alfinega.com and we begin active marketing across Uganda.' },
   { year: 'Dec 2026', title: 'App design joins the line-up', body: 'We add web, mobile and desktop app design as our seventh service, building on the school and NGO platforms we already design and support.' },
-  { year: '2026 →',   title: 'Growing the team',    body: 'With 7 client sites live and growing demand, we open hiring for our first three roles: Junior Web Developer, Graphic Designer, and SEO & Content Specialist. The goal is to double capacity by mid-2026.' },
+  { year: '2026 →',   title: 'Growing the team',    body: `With ${CLIENT_COUNT} client sites live and growing demand, we open hiring for our first three roles: Junior Web Developer, Graphic Designer, and SEO & Content Specialist. The goal is to double capacity by mid-2026.` },
 ]
 
 export default function StoryPage() {

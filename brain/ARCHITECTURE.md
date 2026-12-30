@@ -73,3 +73,5 @@ Env: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO`, `INDEXNOW
 > Amendment 2026-12-13 (CHG-2026-12-13-04): /contact map iframe = `SITE.mapsEmbed` (Google business embed); `SITE.mapsUrl` stays the "Open in Google Maps" link.
 
 > Amendment 2026-12-17 (CHG-2026-12-17-01): `content/projects.json` portfolio = 7 projects; `makindye-secondary-school` replaced by `educom` (`https://educom.alfinega.com`). Stale `makindye-secondary-school` entry removed from `public/work/manifest.json`; next screenshot workflow run captures `educom` and writes `public/work/educom.webp` + `-mobile.webp`. `components/3d/scenes.tsx` `aboutTeam` composition reduced to one person.
+
+> Amendment 2026-12-30 (CHG-2026-12-30-01): `content/projects.json` accepts `hidePhotos: true`; `scripts/screenshots/capture.mjs` then hides every photo, video, frame and background picture outside the header and fails the capture if one is still visible (DEC-024). `app/about/story/page.tsx` reads `CLIENT_COUNT` from `lib/projects.ts`.

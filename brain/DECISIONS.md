@@ -86,3 +86,11 @@ Placed next to web design; later services renumbered. Priced by fixed quote afte
 
 ### DEC-022 — 2026-12-21 — Loader once per session; skeletons via loading.tsx plus a progress bar
 - The CEO asked for a branded loader and skeleton screens. To keep SEO and speed, the loader is server-rendered CSS, shown once per browser session and capped at 1.6 s. Skeletons use Next.js `loading.tsx` (shown when only the loading shell was prefetched) and shimmer placeholders behind images and the map; a route progress bar gives feedback on slow networks where `loading.tsx` cannot show. See CHG-2026-12-21-02.
+
+### DEC-024 — 2026-12-30 — A portfolio picture shows no child's face unless the families' agreement is on record
+- Kensington Academy is a children's football academy whose pages are built around photos of its players. Its portfolio picture is therefore taken with every photo and video hidden (`"hidePhotos": true` in `content/projects.json`); only the crest in the header stays. The tool fails the capture, and keeps the previous picture, if any photo is still visible, so the weekly run cannot publish one by accident.
+- The portfolio says so in the line under the cards, because the picture differs from the live page.
+- To show the photos later: get the academy's word that families agree, remove the flag, run "Portfolio screenshots".
+
+### DEC-025 — 2026-12-30 — Cards describe what the live site shows today
+- Location, tags and description of each card come from the project's own live site. A card links to the client's own domain as soon as the site runs there. Prototypes (Alffy Pass, Alffy Code) and work that has not been delivered stay off the page until the CEO says otherwise.
