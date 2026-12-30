@@ -16,11 +16,11 @@ export const metadata: Metadata = pageMeta({
 export default function Page() {
   return (
     <div style={{ minHeight: '100vh' }}>
-      <JsonLd data={[webPageLd('CollectionPage', '/portfolio/web-design', 'Web Design Portfolio', 'Client websites designed and built by Alffy.'), breadcrumbLd([['Work', '/portfolio'], ['Web Design', '/portfolio/web-design']])]} />
+      <JsonLd data={[webPageLd('CollectionPage', '/portfolio/web-design', 'Web Design Portfolio', 'Websites designed and built by Alffy for clients and for its own products.'), breadcrumbLd([['Work', '/portfolio'], ['Web Design', '/portfolio/web-design']])]} />
       <PageHero
         eyebrow="Portfolio"
         title="Web Design Portfolio"
-        subtitle="Websites we have designed and built for clients across Uganda and East Africa."
+        subtitle="Websites we have designed and built for clients in Uganda and DR Congo, and for our own products."
         variant="portfolio-web"
         height="42vh"
       />

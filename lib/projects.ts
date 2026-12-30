@@ -22,6 +22,8 @@ export type Project = {
   featured?: boolean
   /** Alffy's own project, not client work: shown as a card but left out of CLIENT_COUNT */
   own?: boolean
+  /** The screenshot tool leaves every photo and video out of this site's picture (children's faces) */
+  hidePhotos?: boolean
   tags: string[]
   /** Desktop screenshot (1440×900 viewport), set automatically from the manifest */
   image?: string

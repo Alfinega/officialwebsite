@@ -162,3 +162,11 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 ### VER-2026-12-23-03 — Fresh screenshots of all 9 projects (CHG-2026-12-23-03)
 - Screenshot workflow run 51410014321: 9 captured, 0 failed; all desktop and phone images viewed → VERIFIED.
 - Without WebGL, innovate.alfinega.com shows "Something went wrong"; with software WebGL it renders → VERIFIED on the GitHub runner. Visitors whose browser has no WebGL probably see the same error (to fix in that site's own code) → NOT VERIFIED on a real device.
+
+### VER-2026-12-30-01 — Portfolio update (CHG-2026-12-30-01)
+- All 9 listed sites, hiddenblissea.com and kensingtonug.com opened in a browser on 2026-12-30 → every page loads — VERIFIED.
+- Stand-Up Africa Services: `git grep -iE 'English|localStorage'` over all 5 commits of its repository → no match; every page is `lang="fr"`; contact page gives Goma → VERIFIED.
+- `node --check scripts/screenshots/capture.mjs` → VERIFIED (pass). `npm run typecheck` and `npm run build` not run locally (packages not installed in this session); the Vercel preview build of 1db45d6 (`next build`, which type-checks) → READY — VERIFIED.
+- Preview at 1440 px and 500 px: /portfolio 10 cards, "8 client sites", new links and wording; /portfolio/web-design 10 cards; /about/story "With 8 client sites live" → VERIFIED.
+- GitHub Actions (CI run 52807982976, screenshot run 52807525843): queued from 17:56 UTC with no runner assigned for over 30 minutes → BLOCKED at the time of writing. `npm audit` therefore not run; no dependency changed.
+- Kensington Academy picture without photos (`hidePhotos`) → NOT VERIFIED; the card shows the drawn preview until a capture has been checked by eye. Hidden Bliss EA's picture still says "safaris" until the next screenshot run.

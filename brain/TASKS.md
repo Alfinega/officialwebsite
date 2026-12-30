@@ -77,3 +77,9 @@ Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
 ### T-31 — 2026-12-21 — Owner: repo visibility; careers copy
 - `Alfinega/officialwebsite` is public and is the top search result for the domain. Make it private unless public is intended.
 - `/careers` still says "work closely with our Lead Developer" although the team page is CEO-only since CHG-2026-12-17-01.
+
+### Added 2026-12-30 (CHG-2026-12-30-01) — Owner
+- [ ] T-32 Confirm the Stand-Up Africa Services result (two-week launch, more grant applications in 30 days) with the client, or have the paragraph removed (R-12).
+- [ ] T-33 Say whether students may stay in the Kennedy and Light High pictures; if not, add `"hidePhotos": true` to both in `content/projects.json` (R-27).
+- [ ] T-34 Replace the placeholder content on the four client sites listed in R-28.
+- T-18 Confirm NAGABA vs NWYNA naming — DONE 2026-12-30 (CHG-2026-12-30-01, R-16 closed).
