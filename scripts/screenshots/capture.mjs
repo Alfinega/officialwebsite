@@ -12,7 +12,8 @@
  * list changes). Locally:  CHROME=/path/to/chrome node scripts/screenshots/capture.mjs
  * Needs puppeteer-core and sharp (the workflow installs them without touching package.json).
  *
- * A project with "hidePhotos": true is photographed without its photos and videos.
+ * A project with "hidePhotos": true is photographed without its photos and videos, and never
+ * unattended on the live branch.
  *
  * A failed capture keeps the previous screenshot, so a site that is briefly down never
  * blanks its card.
@@ -99,6 +100,12 @@ let ok = 0, failed = 0
 const now = new Date().toISOString()
 for (const p of projects) {
   if (ONLY.length && !ONLY.includes(p.slug)) continue
+  // A hidePhotos picture goes live only after someone has looked at it: on the live branch the
+  // site is skipped unless it is named by hand. Capture it on a branch, check it, then merge.
+  if (p.hidePhotos && process.env.GITHUB_REF_NAME === 'alffy' && !ONLY.includes(p.slug)) {
+    console.log(`– ${p.slug}: skipped on the live branch (hidePhotos)`)
+    continue
+  }
   try {
     const desk = await shoot(browser, p, { width: 1440, height: 900, mobile: false })
     const mob = await shoot(browser, p, { width: 390, height: 844, mobile: true })

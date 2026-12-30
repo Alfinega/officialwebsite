@@ -94,3 +94,5 @@ Placed next to web design; later services renumbered. Priced by fixed quote afte
 
 ### DEC-025 — 2026-12-30 — Cards describe what the live site shows today
 - Location, tags and description of each card come from the project's own live site. A card links to the client's own domain as soon as the site runs there. Prototypes (Alffy Pass, Alffy Code) and work that has not been delivered stay off the page until the CEO says otherwise.
+
+> Amendment 2026-12-30 to DEC-024: the weekly run on `alffy` skips `hidePhotos` sites, so such a picture is never published before someone has looked at it. Capture it on a branch, look at it, merge; or run the workflow by hand with the slug.
