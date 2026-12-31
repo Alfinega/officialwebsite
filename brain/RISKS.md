@@ -76,3 +76,8 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 > Amendment 2026-12-30 (CHG-2026-12-30-01) to R-04: Hidden Bliss EA and Kensington Academy now run on their own domains and the cards link there. Six client sites remain on Alffy subdomains.
 > Amendment 2026-12-30 (CHG-2026-12-30-01) to R-12: the bilingual claims in the same case study were wrong and are corrected. The launch window and the grant-applications result have no support in this repository or on the client's site. Still OPEN; needs the client's confirmation or removal (T-32).
 > Amendment 2026-12-30 (CHG-2026-12-30-01) to R-16: the site's footer and title say "NAGABA Women Youth and Needy Association"; "NWYNA" in its header is the short form. The card's name matches. CLOSED.
+
+### R-29 — 2026-12-31 — GitHub Actions jobs can wait hours for a runner
+- On 2026-12-30 every job in this repository waited, the oldest from 17:59 to about 22:50 UTC. Checks and pictures arrive late when this happens; Vercel builds are not affected. Severity: Low. OPEN.
+> Amendment 2026-12-31 (CHG-2026-12-31-01) to R-12: the CEO chose to keep the result paragraph. Risk accepted by the owner.
+> Amendment 2026-12-31 (CHG-2026-12-31-01) to R-27: Kensington Academy's first picture was viewed at both sizes and shows no person apart from the drawn figure in the crest.

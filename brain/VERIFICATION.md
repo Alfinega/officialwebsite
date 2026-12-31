@@ -170,3 +170,11 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Preview at 1440 px and 500 px: /portfolio 10 cards, "8 client sites", new links and wording; /portfolio/web-design 10 cards; /about/story "With 8 client sites live" → VERIFIED.
 - GitHub Actions (CI run 52807982976, screenshot run 52807525843): queued from 17:56 UTC with no runner assigned for over 30 minutes → BLOCKED at the time of writing. `npm audit` therefore not run; no dependency changed.
 - Kensington Academy picture without photos (`hidePhotos`) → NOT VERIFIED; the card shows the drawn preview until a capture has been checked by eye. Hidden Bliss EA's picture still says "safaris" until the next screenshot run.
+
+### VER-2026-12-31-01 — Portfolio pictures (CHG-2026-12-31-01)
+- Screenshot workflow run 52819909450: "10 captured, 0 failed" → VERIFIED.
+- Kensington Academy, 1280×800 and 390×844: crest, name, text and buttons only; no photo and no face → VERIFIED by eye.
+- Hidden Bliss EA, both sizes: shows the current "Uganda itineraries" home page → VERIFIED by eye.
+- Vercel preview of commit 1829351, /portfolio at 1440 px and 500 px: the Kensington Academy card shows its picture; "Last captured 30 December 2026" → VERIFIED. The Hidden Bliss EA card was seen at 1440 px only.
+- CI for CHG-2026-12-30-01 (closes the BLOCKED line in VER-2026-12-30-01): run 52813655229 on `alffy` → VERIFIED (pass; `npm audit` found 0 vulnerabilities).
+- Live page after this change → NOT VERIFIED until it is merged.
