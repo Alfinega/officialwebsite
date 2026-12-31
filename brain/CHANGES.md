@@ -236,3 +236,13 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 - **Risks:** R-27, R-28; R-04, R-12 and R-16 amended.
 - **Verification:** VER-2026-12-30-01.
 - **Unresolved:** T-32 … T-34.
+
+### CHG-2026-12-31-01 — Kensington Academy and Hidden Bliss EA pictures from the screenshot workflow
+- Requested by CEO (2026-12-30): "trigger the action, dont take your own screenshots".
+- **Files:** `public/work/kensington-academy.webp`, `public/work/kensington-academy-mobile.webp` (new), `public/work/hidden-bliss.webp`, `public/work/hidden-bliss-mobile.webp`, `public/work/manifest.json`. All five come unedited from workflow run 52819909450 (commit 1829351). The other eight sites were captured again and came out identical.
+- **Rationale:** the Kensington Academy card had no picture, and the Hidden Bliss EA picture showed the site's old wording.
+- **Attempted and failed on 2026-12-30:** runs 52813495856 and 52813655136 waited without a runner and were cancelled. A test with the `ubuntu-24.04` label (run 52820654245) also got none and was cancelled. Run 52819909450, started by hand at 19:07 UTC, got a runner at 22:50 UTC with no change here. Cause unknown.
+- **Decisions:** DEC-026.
+- **Risks:** R-29.
+- **Verification:** VER-2026-12-31-01.
+- **Unresolved:** T-33, T-34, T-35.

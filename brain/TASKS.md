@@ -83,3 +83,7 @@ Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
 - [ ] T-33 Say whether students may stay in the Kennedy and Light High pictures; if not, add `"hidePhotos": true` to both in `content/projects.json` (R-27).
 - [ ] T-34 Replace the placeholder content on the four client sites listed in R-28.
 - T-18 Confirm NAGABA vs NWYNA naming — DONE 2026-12-30 (CHG-2026-12-30-01, R-16 closed).
+- T-32 Stand-Up Africa Services result paragraph — DONE 2026-12-30: the CEO chose to keep it (DEC-026).
+
+### Added 2026-12-31 (CHG-2026-12-31-01) — Owner
+- [ ] T-35 Delete the leftover branch `tmp/shot-harness`; it holds no work of its own.
