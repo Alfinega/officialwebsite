@@ -91,3 +91,5 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 - CHG-2027-01-02-01 raises most text by 1 to 3 px. Cards and lists grow, and some labels wrap on narrow phones. Severity: Low. OPEN until seen on a real phone (T-37).
 
 > Amendment 2027-01-02 (CHG-2027-01-02-01) to R-28: on the preview these sites are no longer featured on the home page. They stay on /portfolio.
+
+> Amendment 2027-01-02 to R-30: the cause is now known, and the guess above was wrong. The SMTP2GO account was deleted on 2026-12-23 at the owner's request (found by another session in the owner's mailbox; not rechecked here). A new SMTP2GO password cannot fix the forms: they need another mail service or mailbox. Since all three forms use that account, all three fail. Still Critical and OPEN (T-40).

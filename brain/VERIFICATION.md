@@ -192,3 +192,5 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Seen on the live site too, not fixed: at 320 px the home page's "Services in-house" number runs about 20 px past the edge.
 - The preview in a real browser, real phone, sending a form, screen reader → NOT VERIFIED.
 - Live contact form → FAILED (Vercel runtime errors, R-30). Not touched by this change.
+
+> Amendment 2027-01-02 to VER-2027-01-02-01: CI and the Vercel build of 2b2242b → VERIFIED (pass). Cause of the form failure: SMTP2GO account deleted on 2026-12-23, reported by another session, see R-30.

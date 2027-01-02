@@ -93,3 +93,6 @@ Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
 - [ ] T-37 Owner: open the preview on a phone and say whether it may go live. That also publishes the pictures in pull request 8.
 - [ ] T-38 Owner: give one answer for each place where pages disagree (revisions, delivery time, number of services, upfront payment, team), and say which claims to keep.
 - [ ] T-39 Owner: decide whether the site leads with websites or keeps eight equal services (T-10), and whether phones keep the 3D scene (DEC-010).
+
+> Amendment 2027-01-02: T-36 is superseded by T-40. Resetting the SMTP2GO password is not possible, because that account no longer exists (R-30).
+- [ ] T-40 Owner, urgent: choose where the website's forms send from now that SMTP2GO is gone. A mailbox on the company's own hosting has been proposed and waits for the owner's answer. Then update the mail settings in Vercel (Production and Preview), redeploy, and send one test through each form.
