@@ -96,3 +96,10 @@ Placed next to web design; later services renumbered. Priced by fixed quote afte
 - Location, tags and description of each card come from the project's own live site. A card links to the client's own domain as soon as the site runs there. Prototypes (Alffy Pass, Alffy Code) and work that has not been delivered stay off the page until the CEO says otherwise.
 
 > Amendment 2026-12-30 to DEC-024: the weekly run on `alffy` skips `hidePhotos` sites, so such a picture is never published before someone has looked at it. Capture it on a branch, look at it, merge; or run the workflow by hand with the slug.
+
+### DEC-030 — 2027-01-02 — Form mail is authorised by a signed token, not a password (supersedes the transport in DEC-018, DEC-019 and DEC-020)
+- The live site asks Vercel for a short-lived token made out to the sender's address (`aud`), and sends it with the message. The sender checks signature, issuer, audience, expiry, team, project and that it is production, against Vercel's public keys. So there is nothing to store, leak, expire or reset, and a token caught by the sender cannot be used at Vercel.
+- The sender, not the site, fixes the "from" address, the team inbox and the names. The only other recipient is the visitor. It is not a general mail relay, even for a caller with a good token.
+- Mail leaves through the hosting server's own mail program as noreply@. Replies to the team mail go to the visitor; replies to the thank-you go to the contact address.
+- Hourly ceilings on the sender (120 team, 60 thank-yous) hold across all Vercel instances, which the site's own limits do not (R-07, R-24).
+- Previews and local copies cannot send. That is intended: their forms show the "could not send" message.

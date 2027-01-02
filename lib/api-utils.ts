@@ -4,8 +4,9 @@
  * rejects honeypot submissions, and sends mail through one transport.
  * CHG-2026-12-12-11 — sender comes from SMTP_FROM (SMTP2GO logins are not addresses).
  * CHG-2026-12-13-01 — thank-you auto-replies, SMTP timeouts, diagnostic logging (no secrets).
+ * CHG-2027-01-02-03 — SMTP replaced by the mail sender on the company hosting (hosting/site-mail).
  */
-import nodemailer from 'nodemailer'
+import { getVercelOidcToken } from '@vercel/oidc'
 import { NextResponse } from 'next/server'
 
 const RATE_LIMIT = 6
@@ -80,79 +81,31 @@ export async function readForm(req: Request): Promise<{ body: Record<string, unk
   return { body }
 }
 
-let transporter: ReturnType<typeof nodemailer.createTransport> | null = null
-function mailer() {
-  if (!transporter) {
-    transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST ?? 'smtp.gmail.com',
-      port: Number(process.env.SMTP_PORT ?? 587),
-      secure: Number(process.env.SMTP_PORT) === 465,
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-      // Fail fast inside a serverless function instead of hanging until the platform timeout.
-      connectionTimeout: 10_000,
-      greetingTimeout: 10_000,
-      socketTimeout: 20_000,
-    })
-  }
-  return transporter
-}
+// CHG-2027-01-02-03 — the mail sender in hosting/site-mail, on the company hosting. There is no password:
+// each request carries a short-lived token that Vercel signs for this project's live site. Previews get a
+// token for "preview", which the sender refuses, so only alffy.alfinega.com can send.
+const MAIL_URL = 'https://api.alfinega.com/site-mail/index.php'
+const MAIL_AUDIENCE = 'https://api.alfinega.com/site-mail'
 
-/** Names of mail settings that are missing (values are never logged). CHG-2026-12-13-01 */
-export function missingMailConfig(): string[] {
-  return ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS'].filter(k => !process.env[k])
-}
+type Content = { subject: string; html: string; text: string }
 
-function sender(name: string) {
-  return `"${name.replace(/["\r\n]/g, '')}" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`
-}
-
-/** Logs a mail failure with the SMTP details needed to diagnose it, without secrets. */
-export function logMailError(label: string, err: unknown) {
-  const e = err as { code?: string; command?: string; responseCode?: number; response?: string; message?: string }
-  console.error(`[mail] ${label} failed`, JSON.stringify({
-    code: e?.code, command: e?.command, responseCode: e?.responseCode,
-    response: e?.response?.slice(0, 300), message: e?.message?.slice(0, 300), missing: missingMailConfig(),
-  }))
-}
-
-/** Sends the internal notification to the team inbox (CONTACT_TO). */
-export async function sendMail(opts: { fromName: string; subject: string; html: string; text: string; replyTo?: string }) {
-  const to = process.env.CONTACT_TO || 'contact@alfinega.com'
-  const info = await mailer().sendMail({
-    // SMTP_FROM must be an address on a domain verified in the mail provider.
-    from: sender(opts.fromName),
-    to,
-    replyTo: opts.replyTo,
-    subject: opts.subject.replace(/[\r\n]+/g, ' ').slice(0, 180),
-    html: opts.html,
-    text: opts.text,
+/** Hands both messages to the mail sender. Throws unless it has accepted the team notification. */
+async function postMail(form: string, visitor: string, team: Content, reply: Content | null): Promise<string> {
+  const signal = AbortSignal.timeout(25_000)
+  const token = await getVercelOidcToken({ audience: MAIL_AUDIENCE, signal })
+  const res = await fetch(MAIL_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Site-Token': token },
+    body: JSON.stringify({ form, visitor, team, reply }),
+    cache: 'no-store',
+    redirect: 'error',
+    signal,
   })
-  console.info('[mail] team notification sent', JSON.stringify({ messageId: info.messageId, response: String(info.response).slice(0, 120) }))
-  return info
+  const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; reply?: string } | null
+  if (!res.ok || data?.ok !== true) throw new Error(`mail sender answered ${res.status} ${data?.error ?? 'without JSON'}`)
+  return data.reply ?? 'unknown'
 }
 
-/**
- * Sends the automatic thank-you to the person who filled in the form.
- * Replies to it go to the team inbox. CHG-2026-12-13-01
- */
-export async function sendAutoReply(opts: { to: string; subject: string; html: string; text: string }) {
-  const info = await mailer().sendMail({
-    from: sender('Alffy (Alfinega)'),
-    to: opts.to,
-    replyTo: process.env.CONTACT_TO || process.env.SMTP_FROM || 'contact@alfinega.com',
-    subject: opts.subject.replace(/[\r\n]+/g, ' ').slice(0, 180),
-    html: opts.html,
-    text: opts.text,
-    headers: { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All' },
-  })
-  console.info('[mail] auto-reply sent', JSON.stringify({ messageId: info.messageId, response: String(info.response).slice(0, 120) }))
-  return info
-}
-
-/**
- * Sends the team notification and the visitor's thank-you together.
- * The request succeeds when the team notification is accepted; a failed thank-you is logged only.
- */
 // CHG-2026-12-13-03 — at most 3 thank-yous per recipient per hour (per instance), so the forms
 // cannot be used to flood someone else's inbox. The team notification is always sent.
 const AUTO_REPLY_LIMIT = 3
@@ -167,15 +120,26 @@ export function autoReplyAllowed(to: string): boolean {
   e.count++; return true
 }
 
-export async function deliver(label: string, team: Parameters<typeof sendMail>[0], reply: Parameters<typeof sendAutoReply>[0]) {
-  const missing = missingMailConfig()
-  if (missing.length) console.error(`[mail] ${label}: missing settings ${missing.join(', ')}`)
-  const sendReply = autoReplyAllowed(reply.to)
-  if (!sendReply) console.warn(`[mail] ${label}: auto-reply skipped (recipient limit reached)`)
-  const [t, r] = await Promise.allSettled([sendMail(team), sendReply ? sendAutoReply(reply) : Promise.resolve(null)])
-  if (r.status === 'rejected') logMailError(`${label} auto-reply`, r.reason)
-  if (t.status === 'rejected') { logMailError(`${label} team notification`, t.reason); return false }
-  return true
+/**
+ * Sends the team notification and the visitor's thank-you.
+ * The request succeeds when the team notification is accepted; a failed thank-you is logged only.
+ * The sender fixes both "from" names and the team inbox, and answers to the thank-you reach that inbox.
+ */
+export async function deliver(form: 'contact' | 'audit' | 'newsletter', team: Content & { replyTo: string }, reply: Content): Promise<boolean> {
+  const visitor = team.replyTo
+  const sendReply = autoReplyAllowed(visitor)
+  if (!sendReply) console.warn(`[mail] ${form}: auto-reply skipped (recipient limit reached)`)
+  const pick = ({ subject, html, text }: Content): Content => ({ subject, html, text })
+  try {
+    const status = await postMail(form, visitor, pick(team), sendReply ? pick(reply) : null)
+    if (sendReply && status !== 'sent') console.error(`[mail] ${form}: auto-reply ${status}`)
+    console.info(`[mail] ${form}: team notification accepted, auto-reply ${status}`)
+    return true
+  } catch (err) {
+    // Only the reason is logged, never what the visitor wrote.
+    console.error(`[mail] ${form}: failed`, err instanceof Error ? `${err.name}: ${err.message.slice(0, 300)}` : 'unknown error')
+    return false
+  }
 }
 
 /** Renders label/value rows as a simple, escaped HTML table for the team inbox. */

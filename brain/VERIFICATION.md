@@ -170,3 +170,11 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Preview at 1440 px and 500 px: /portfolio 10 cards, "8 client sites", new links and wording; /portfolio/web-design 10 cards; /about/story "With 8 client sites live" → VERIFIED.
 - GitHub Actions (CI run 52807982976, screenshot run 52807525843): queued from 17:56 UTC with no runner assigned for over 30 minutes → BLOCKED at the time of writing. `npm audit` therefore not run; no dependency changed.
 - Kensington Academy picture without photos (`hidePhotos`) → NOT VERIFIED; the card shows the drawn preview until a capture has been checked by eye. Hidden Bliss EA's picture still says "safaris" until the next screenshot run.
+
+### VER-2027-01-02-03 — Form mail through the company hosting (CHG-2027-01-02-03)
+- `php hosting/site-mail/test.php`: 35 checks (good token accepted; missing, malformed, expired, not yet valid, forged, swapped claims, `alg` tricks, unknown key, wrong issuer, audience, environment, project and team refused; header injection) → VERIFIED (pass).
+- `npx tsc --noEmit`, `npm run build`, `npm audit --omit=dev --audit-level=high` → VERIFIED (pass, 0 vulnerabilities).
+- Whole chain on a developer machine (built site, real sender code, test key, stand-in mail program): all three forms give 200 and two mails each with the right recipients and Reply-To; invalid input 400; honeypot sends nothing; a preview token and a dead mail program both give the visitor an error (502) → VERIFIED.
+- Uploaded files match the repository by SHA-256 → VERIFIED.
+- On the real address: GET 405; no token, forged token (log: signature) and expired token 401; `.keys.json`, `.reasons.log` and `.htaccess` 403 → VERIFIED. `/db/` and the root answer as before (404) → VERIFIED; no file outside `site-mail/` was touched.
+- Live form, arrival in the contact mailbox, SPF/DKIM on a delivered mail → recorded after going live.
