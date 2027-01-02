@@ -104,10 +104,10 @@ export default function AppDesignPage() {
               <article key={p.k} style={{ padding: 24, border: '1px solid var(--border)', borderRadius: 16, background: 'var(--surface)' }}>
                 <p className="chip" style={{ marginBottom: 14 }}>{p.k}</p>
                 <h3 style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700, fontSize: 19, color: 'var(--text)', marginBottom: 8 }}>{p.t}</h3>
-                <p style={{ fontSize: 14.5, color: 'var(--text-faint)', lineHeight: 1.7, marginBottom: 16 }}>{p.b}</p>
+                <p style={{ fontSize: 16, color: 'var(--text-faint)', lineHeight: 1.7, marginBottom: 16 }}>{p.b}</p>
                 <ul style={{ listStyle: 'none', display: 'grid', gap: 8 }}>
                   {p.items.map(i => (
-                    <li key={i} style={{ display: 'flex', gap: 10, fontSize: 14, color: 'var(--text-soft)', lineHeight: 1.55 }}>
+                    <li key={i} style={{ display: 'flex', gap: 10, fontSize: 15, color: 'var(--text-soft)', lineHeight: 1.55 }}>
                       <span aria-hidden="true" style={{ color: 'var(--blue-bright)' }}>✓</span>{i}
                     </li>
                   ))}
@@ -121,7 +121,7 @@ export default function AppDesignPage() {
           <h2 id="deliverables" style={h2}>What you receive</h2>
           <ul style={{ listStyle: 'none', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: 10 }}>
             {DELIVERABLES.map(d => (
-              <li key={d} style={{ display: 'flex', gap: 10, padding: '14px 16px', border: '1px solid var(--border)', borderRadius: 10, background: 'var(--surface)', fontSize: 14, color: 'var(--text-soft)', lineHeight: 1.55 }}>
+              <li key={d} style={{ display: 'flex', gap: 10, padding: '14px 16px', border: '1px solid var(--border)', borderRadius: 10, background: 'var(--surface)', fontSize: 15, color: 'var(--text-soft)', lineHeight: 1.55 }}>
                 <span aria-hidden="true" style={{ color: 'var(--blue-bright)' }}>✓</span>{d}
               </li>
             ))}
@@ -133,12 +133,12 @@ export default function AppDesignPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: 14 }}>
             {ENGAGEMENTS.map(e => (
               <div key={e.name} style={{ position: 'relative', padding: '26px 24px', border: `1px solid ${e.hot ? 'var(--blue)' : 'var(--border)'}`, borderRadius: 16, background: e.hot ? 'rgba(44,111,237,0.05)' : 'var(--surface)' }}>
-                {e.hot && <span style={{ position: 'absolute', top: -11, left: 20, background: 'var(--blue)', color: '#fff', fontFamily: 'var(--font-syne), sans-serif', fontWeight: 600, fontSize: 10, padding: '3px 12px', borderRadius: 100 }}>MOST CHOSEN</span>}
-                <p style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 11, color: 'var(--text-dimmer)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>{e.fit}</p>
+                {e.hot && <span style={{ position: 'absolute', top: -11, left: 20, background: 'var(--blue)', color: '#fff', fontFamily: 'var(--font-syne), sans-serif', fontWeight: 600, fontSize: 13, padding: '3px 12px', borderRadius: 100 }}>MOST CHOSEN</span>}
+                <p style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 13, color: 'var(--text-dimmer)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>{e.fit}</p>
                 <h3 style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--text)', marginBottom: 6 }}>{e.name}</h3>
-                <p style={{ fontSize: 13, color: 'var(--text-dimmer)', marginBottom: 18 }}>Fixed quote in UGX after a free discovery call</p>
+                <p style={{ fontSize: 14, color: 'var(--text-dimmer)', marginBottom: 18 }}>Fixed quote in UGX after a free discovery call</p>
                 <ul style={{ listStyle: 'none', display: 'grid', gap: 8, marginBottom: 22 }}>
-                  {e.points.map(pt => <li key={pt} style={{ display: 'flex', gap: 8, fontSize: 14, color: 'var(--text-soft)' }}><span aria-hidden="true" style={{ color: 'var(--blue-bright)' }}>✓</span>{pt}</li>)}
+                  {e.points.map(pt => <li key={pt} style={{ display: 'flex', gap: 8, fontSize: 15, color: 'var(--text-soft)' }}><span aria-hidden="true" style={{ color: 'var(--blue-bright)' }}>✓</span>{pt}</li>)}
                 </ul>
                 <Link href="/contact" className={e.hot ? 'btn-primary' : 'btn-ghost'} style={{ width: '100%' }}>Request a quote</Link>
               </div>
@@ -157,7 +157,7 @@ export default function AppDesignPage() {
                 </div>
                 <div style={{ paddingBottom: 26 }}>
                   <h3 style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700, fontSize: 16, color: 'var(--text)', marginBottom: 6 }}>{p.t}</h3>
-                  <p style={{ fontSize: 14.5, color: 'var(--text-faint)', lineHeight: 1.75 }}>{p.b}</p>
+                  <p style={{ fontSize: 16, color: 'var(--text-faint)', lineHeight: 1.75 }}>{p.b}</p>
                 </div>
               </li>
             ))}
@@ -179,7 +179,7 @@ export default function AppDesignPage() {
         <div style={{ padding: 'clamp(28px, 5vw, 48px)', border: '1px solid var(--border)', borderRadius: 20, background: 'radial-gradient(120% 140% at 100% 0%, rgba(44,111,237,0.12), transparent 60%), var(--surface)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 20 }}>
           <div>
             <h2 style={{ ...h2, marginBottom: 6 }}>Have an app idea or an app people struggle with?</h2>
-            <p style={{ fontSize: 15, color: 'var(--text-faint)' }}>Tell us what it should do. We reply within one working day.</p>
+            <p style={{ fontSize: 16, color: 'var(--text-faint)' }}>Tell us what it should do. We reply within one working day.</p>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <Link href="/contact" className="btn-primary" style={{ minHeight: 52, padding: '0 28px' }}>Start a project</Link>

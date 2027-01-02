@@ -9,7 +9,7 @@ export default function NewsletterForm() {
   const [hp, setHp] = useState('')
   const { status, error, submit } = useSubmit('/api/newsletter', 'newsletter')
 
-  if (status === 'success') return <p role="status" style={{ fontSize: 14, color: 'var(--blue-bright)' }}>✓ You&apos;re on the list.</p>
+  if (status === 'success') return <p role="status" style={{ fontSize: 16, color: 'var(--blue-bright)' }}>✓ You&apos;re on the list.</p>
 
   return (
     <form onSubmit={e => { e.preventDefault(); void submit({ email, company_website: hp }) }} noValidate>
@@ -25,7 +25,7 @@ export default function NewsletterForm() {
         </button>
       </div>
       <div className="hp-field" aria-hidden="true"><input tabIndex={-1} autoComplete="off" value={hp} onChange={e => setHp(e.target.value)} /></div>
-      <p aria-live="polite" style={{ fontSize: 13, color: '#fca5a5', marginTop: 6, minHeight: 0 }}>{status === 'error' ? error : ''}</p>
+      <p aria-live="polite" style={{ fontSize: 14, color: '#fca5a5', marginTop: 6, minHeight: 0 }}>{status === 'error' ? error : ''}</p>
     </form>
   )
 }

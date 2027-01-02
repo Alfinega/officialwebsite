@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMeta({
 })
 export default function Page() {
   const S = { fontFamily:"var(--font-syne), sans-serif", fontWeight:700 as const, fontSize:20, color:'#E4E4F0', marginTop:32, marginBottom:10 }
-  const P = { fontFamily:"var(--font-outfit), sans-serif", fontSize:15, color:'#8A8AAA', lineHeight:1.8, marginBottom:12 }
+  const P = { fontFamily:"var(--font-outfit), sans-serif", fontSize:16, color:'#8A8AAA', lineHeight:1.8, marginBottom:12 }
   return (
     <div style={{ minHeight:'100vh' }}>
       <PageHero eyebrow="Last updated: June 2026" title="Terms of Service" variant="legal-terms" height="36vh" />

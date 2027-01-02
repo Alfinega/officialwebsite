@@ -42,20 +42,20 @@ export default function LeadCaptureSection() {
           {status === 'success' ? (
             <div role="status" style={{ padding: 28, border: '1px solid rgba(44,111,237,0.3)', borderRadius: 16, background: 'rgba(44,111,237,0.06)' }}>
               <p style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700, fontSize: 19, color: 'var(--text)', marginBottom: 6 }}>Request received.</p>
-              <p style={{ fontSize: 15, color: 'var(--text-faint)', lineHeight: 1.6 }}>We will send your audit to {f.email} within two working days.</p>
+              <p style={{ fontSize: 16, color: 'var(--text-faint)', lineHeight: 1.6 }}>We will send your audit to {f.email} within two working days.</p>
             </div>
           ) : (
             <form noValidate onSubmit={e => { e.preventDefault(); void submit(f) }} style={{ display: 'grid', gap: 14 }}>
               <div>
                 <label className="field-label" htmlFor={`${id}-web`}>Your website *</label>
                 <input id={`${id}-web`} className="field" inputMode="url" autoComplete="url" placeholder="yourbusiness.co.ug" value={f.website} onChange={set('website')} aria-invalid={fields.website ? true : undefined} />
-                {fields.website && <p style={{ color: '#fca5a5', fontSize: 13, marginTop: 6 }}>{fields.website}</p>}
+                {fields.website && <p style={{ color: '#fca5a5', fontSize: 14, marginTop: 6 }}>{fields.website}</p>}
               </div>
               <div className="form-grid two">
                 <div>
                   <label className="field-label" htmlFor={`${id}-email`}>Email *</label>
                   <input id={`${id}-email`} className="field" type="email" inputMode="email" autoComplete="email" placeholder="you@company.com" value={f.email} onChange={set('email')} aria-invalid={fields.email ? true : undefined} />
-                  {fields.email && <p style={{ color: '#fca5a5', fontSize: 13, marginTop: 6 }}>{fields.email}</p>}
+                  {fields.email && <p style={{ color: '#fca5a5', fontSize: 14, marginTop: 6 }}>{fields.email}</p>}
                 </div>
                 <div>
                   <label className="field-label" htmlFor={`${id}-wa`}>WhatsApp</label>
@@ -66,7 +66,7 @@ export default function LeadCaptureSection() {
               <button type="submit" className="btn-primary" disabled={status === 'sending'} style={{ minHeight: 52, fontSize: 15 }}>
                 {status === 'sending' ? 'Sending…' : 'Get my free audit'}
               </button>
-              <p aria-live="polite" style={{ fontSize: 13, textAlign: 'center', color: status === 'error' ? '#fca5a5' : 'var(--text-dimmer)' }}>
+              <p aria-live="polite" style={{ fontSize: 14, textAlign: 'center', color: status === 'error' ? '#fca5a5' : 'var(--text-dimmer)' }}>
                 {status === 'error' ? error : 'No spam. One email with your results.'}
               </p>
             </form>

@@ -64,7 +64,7 @@ export default function PageHero({ eyebrow, title, subtitle, variant = 'home', h
       }}>
         <p
           style={{
-            fontFamily: "var(--font-mono), monospace", fontSize: 11, color: 'var(--blue-bright)',
+            fontFamily: "var(--font-mono), monospace", fontSize: 13, color: 'var(--blue-bright)',
             textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 12,
             opacity: 0, animation: 'fadeIn 0.8s 0.1s forwards',
           }}

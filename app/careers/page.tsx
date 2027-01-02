@@ -46,14 +46,14 @@ export default function CareersPage() {
                   fontFamily:"var(--font-syne), sans-serif", fontWeight:600, fontSize:13, textDecoration:'none', whiteSpace:'nowrap',
                 }}>Apply Now</a>
               </div>
-              <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:14, color:'#8A8AAA', lineHeight:1.75 }}>{r.desc}</p>
+              <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:16, color:'#8A8AAA', lineHeight:1.75 }}>{r.desc}</p>
             </div>
           ))}
         </div>
 
         <div style={{ marginTop:48, padding:'28px', border:'1px solid #1C1C34', borderRadius:16, background:'rgba(44,111,237,0.04)' }}>
           <p style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:600, fontSize:16, color:'#E4E4F0', marginBottom:8 }}>Do not see a role that fits?</p>
-          <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:14, color:'#8A8AAA', marginBottom:16 }}>
+          <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:16, color:'#8A8AAA', marginBottom:16 }}>
             Send a general application to <a href="mailto:careers@alfinega.com" style={{ color:'var(--blue-bright)' }}>careers@alfinega.com</a> with your portfolio or CV and tell us what you can bring to the team.
           </p>
         </div>

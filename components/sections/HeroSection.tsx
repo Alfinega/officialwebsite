@@ -84,7 +84,7 @@ export default function HeroSection() {
                 }}>
                   {s.value}
                 </div>
-                <p style={{ fontFamily: "var(--font-mono), monospace", fontSize: 10, color: 'var(--text-faint)', textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: 6 }}>
+                <p style={{ fontFamily: "var(--font-mono), monospace", fontSize: 13, color: 'var(--text-faint)', textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: 6 }}>
                   {s.label}
                 </p>
               </div>
@@ -95,7 +95,7 @@ export default function HeroSection() {
 
       {/* Scroll indicator */}
       <div className="hide-sm" aria-hidden="true" style={{ position: 'absolute', bottom: 28, left: 'var(--gutter)', zIndex: 10, display: 'flex', alignItems: 'center', gap: 8, opacity: 0.4 }}>
-        <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: 10, color: '#9A9ABB', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Scroll</span>
+        <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: 13, color: '#9A9ABB', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Scroll</span>
         <div style={{ width: 1, height: 40, background: '#1C1C34', overflow: 'hidden', position: 'relative' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '40%', background: '#2C6FED', animation: 'scrollDrop 2s ease-in-out infinite' }} />
         </div>

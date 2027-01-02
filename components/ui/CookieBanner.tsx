@@ -4,6 +4,10 @@
  * CookieBanner — GA4 Consent Mode. Analytics stays denied until the visitor accepts.
  * While open it sets body[data-cookie-open] and --cookie-h so the WhatsApp button
  * moves above it instead of covering the buttons (CHG-2026-12-11-05).
+ *
+ * It waits until the visitor has scrolled a third of a screen and is one slim line, because
+ * the old box covered "Start a project" and "See our work" on many phones (CHG-2027-01-02-01).
+ * Nothing is lost by waiting: without a choice, analytics stays denied.
  */
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
@@ -23,9 +27,13 @@ export default function CookieBanner() {
       const v = localStorage.getItem(KEY)
       if (v === 'accepted') consent(true)
       else if (!v) {
-        // Wait a moment so the banner never competes with the hero on first paint
-        const t = setTimeout(() => setShow(true), 1200)
-        return () => clearTimeout(t)
+        const onScroll = () => {
+          if (window.scrollY < window.innerHeight / 3) return
+          setShow(true)
+          window.removeEventListener('scroll', onScroll)
+        }
+        window.addEventListener('scroll', onScroll, { passive: true })
+        return () => window.removeEventListener('scroll', onScroll)
       }
     } catch { /* storage blocked: stay hidden, analytics stays denied */ }
   }, [])
@@ -33,7 +41,7 @@ export default function CookieBanner() {
   useEffect(() => {
     const b = document.body
     if (!show) { delete b.dataset.cookieOpen; return }
-    const set = () => b.style.setProperty('--cookie-h', `${ref.current?.offsetHeight ?? 150}px`)
+    const set = () => b.style.setProperty('--cookie-h', `${ref.current?.offsetHeight ?? 61}px`)
     set(); b.dataset.cookieOpen = 'true'
     window.addEventListener('resize', set)
     return () => { window.removeEventListener('resize', set); delete b.dataset.cookieOpen }
@@ -49,13 +57,14 @@ export default function CookieBanner() {
 
   return (
     <div ref={ref} className="cookie-banner" role="region" aria-label="Cookie preferences">
-      <p style={{ fontSize: 14, color: 'var(--text-soft)', lineHeight: 1.6, marginBottom: 14 }}>
-        We use analytics cookies to understand which pages help visitors. No ads, no selling data.{' '}
-        <Link href="/privacy-policy" style={{ color: 'var(--blue-bright)', textDecoration: 'underline', textUnderlineOffset: 3 }}>Privacy policy</Link>
+      <p className="cookie-text">
+        <span className="cookie-long">We use analytics cookies to understand which pages help visitors. No ads, no selling data. </span>
+        <span className="cookie-short">Analytics cookies? No ads. </span>
+        <Link href="/privacy-policy">Privacy policy</Link>
       </p>
-      <div style={{ display: 'flex', gap: 8 }}>
-        <button type="button" className="btn-primary" style={{ flex: 1, minHeight: 42, boxShadow: 'none' }} onClick={() => choose(true)}>Accept</button>
-        <button type="button" className="btn-ghost" style={{ flex: 1, minHeight: 42 }} onClick={() => choose(false)}>Decline</button>
+      <div className="cookie-actions">
+        <button type="button" className="btn-primary" onClick={() => choose(true)}>Accept</button>
+        <button type="button" className="btn-ghost" onClick={() => choose(false)}>Decline</button>
       </div>
     </div>
   )

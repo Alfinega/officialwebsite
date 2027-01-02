@@ -7,6 +7,8 @@
  * check, so the server HTML is already correct on phones (no desktop-menu flash).
  * Desktop breakpoint is 1080px: six links + logo + CTA do not fit at 768–1079px.
  * Dropdowns open on hover, keyboard focus, or click/tap; Escape closes everything.
+ * Escape also hides a menu that is open only because of focus or hover, and returns focus to
+ * its button (CHG-2027-01-02-01); the menu works again on the next hover, focus or click.
  * The mobile sheet is `inert` while closed so its links are not tab-reachable.
  */
 
@@ -54,6 +56,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [drop, setDrop] = useState<string | null>(null)
+  const [dismissed, setDismissed] = useState(false)
   const sheetRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -77,7 +80,13 @@ export default function Navbar() {
   }, [open])
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); setDrop(null) } }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false); setDrop(null); setDismissed(true)
+      // The focused link is about to be hidden: hand focus back to the button that owns the menu
+      const menu = document.activeElement?.closest('.nav-drop')
+      menu?.parentElement?.querySelector('button')?.focus()
+    }
     const onClick = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest('.nav-item')) setDrop(null) }
     window.addEventListener('keydown', onKey)
     document.addEventListener('click', onClick)
@@ -92,7 +101,7 @@ export default function Navbar() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/alffy-icon.svg" alt="" width={34} height={34} style={{ display: 'block', borderRadius: 8 }} />
             <span style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800, fontSize: 15, color: 'var(--text)', letterSpacing: '-0.02em', lineHeight: 1 }}>
-              Alffy<span style={{ fontWeight: 400, fontSize: 11, color: 'var(--text-dimmer)', marginLeft: 5 }}>(Alfinega)</span>
+              Alffy<span style={{ fontWeight: 400, fontSize: 13, color: 'var(--text-dimmer)', marginLeft: 5 }}>(Alfinega)</span>
             </span>
           </Link>
 
@@ -109,14 +118,16 @@ export default function Navbar() {
                 }
                 const isOpen = drop === item.label
                 return (
-                  <li key={item.label} className="nav-item" data-open={isOpen}>
+                  <li key={item.label} className="nav-item" data-open={isOpen} data-dismissed={dismissed}
+                    onMouseEnter={() => setDismissed(false)}
+                    onFocus={e => { if (!e.currentTarget.contains(e.relatedTarget)) setDismissed(false) }}>
                     <button
                       type="button"
                       className="nav-link"
                       aria-expanded={isOpen}
                       aria-haspopup="true"
                       aria-current={active ? 'page' : undefined}
-                      onClick={() => setDrop(isOpen ? null : item.label)}
+                      onClick={() => { setDismissed(false); setDrop(isOpen ? null : item.label) }}
                     >
                       {item.label} <Chevron />
                     </button>
