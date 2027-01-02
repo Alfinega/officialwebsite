@@ -178,3 +178,17 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Vercel preview of commit 1829351, /portfolio at 1440 px and 500 px: the Kensington Academy card shows its picture; "Last captured 30 December 2026" → VERIFIED. The Hidden Bliss EA card was seen at 1440 px only.
 - CI for CHG-2026-12-30-01 (closes the BLOCKED line in VER-2026-12-30-01): run 52813655229 on `alffy` → VERIFIED (pass; `npm audit` found 0 vulnerabilities).
 - Live page after this change → NOT VERIFIED until it is merged.
+
+### VER-2027-01-02-01 — Website review fixes (CHG-2027-01-02-01)
+- `npx tsc --noEmit` and `npm run build` → VERIFIED (pass). CI runs on f849663 and f594ff9, which include `npm audit` → VERIFIED (pass). Vercel builds of the same commits → READY, no build errors — VERIFIED.
+- Built HTML: 9 package links on /pricing; services, reasons and steps carry no `opacity:0`; the home page features Kensington Academy and Hidden Bliss EA → VERIFIED.
+- Behaviour, real components in jsdom, 17 checks → VERIFIED (pass): cookie line hidden at the top, shown half a screen down, hidden again at the top, nothing stored before a choice, Decline remembered; form prefill for four packages and an unknown one; Escape closes the menu, returns focus, and the menu opens again.
+- Layout at phone and desktop sizes → PARTIALLY VERIFIED. The preview asks for a Vercel sign-in, so the new stylesheet and sizes were applied to a copy of the live pages in Chrome, not seen on the preview itself:
+  - Cookie line, half a screen down, clear of "Start a project" by 124 / 325 / 243 / 453 / 446 / 576 px at 320x568, 360x740, 375x667, 390x844, 412x823, 412x915. Line height 61 to 76 px.
+  - "extraordinary." has 24 / 31 / 33 / 36 px to spare at 320 / 360 / 375 / 390 px.
+  - Words under 14 px at phone width: home 48 % → 22 %, Why Alffy 72 % → 6 %. Words under 13 px: 0.
+  - 18 pages at 320, 360, 390 and 768 px: no sideways scroll.
+  - Form outline contrast, computed: 3.41:1 on the field, 3.55:1 on the page (was 1.18 and 1.23).
+- Seen on the live site too, not fixed: at 320 px the home page's "Services in-house" number runs about 20 px past the edge.
+- The preview in a real browser, real phone, sending a form, screen reader → NOT VERIFIED.
+- Live contact form → FAILED (Vercel runtime errors, R-30). Not touched by this change.

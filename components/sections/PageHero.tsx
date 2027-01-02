@@ -74,7 +74,8 @@ export default function PageHero({ eyebrow, title, subtitle, variant = 'home', h
         <h1
           style={{
             fontFamily: "var(--font-syne), sans-serif", fontWeight: 800,
-            fontSize: 'clamp(2rem,5.5vw,4.2rem)',
+            // 8vw on phones: "Development." is 10.9em wide and was cut off at 360px and under (CHG-2027-01-02-01)
+            fontSize: 'clamp(1.5rem, 8vw, max(2rem, min(5.5vw, 4.2rem)))',
             lineHeight: 0.95, letterSpacing: '-0.03em',
             color: '#E4E4F0', marginBottom: subtitle ? 16 : 0,
             opacity: 0, animation: 'fadeUp 1s 0.2s cubic-bezier(0.16,1,0.3,1) forwards',

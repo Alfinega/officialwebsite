@@ -260,3 +260,5 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 - **Branch:** starts from `portfolio/pictures` (pull request 8), because Kensington Academy has no picture without it. Merging this also publishes those pictures.
 - **Decisions:** DEC-027, DEC-028. **Risks:** R-30, R-31. **Verification:** VER-2027-01-02-01.
 - **Unresolved:** T-36 … T-39.
+
+> Amendment 2027-01-02 to CHG-2027-01-02-01: found while checking, same fault as item 3: the web design page's heading "Development." was cut off at 360 px and under. `components/sections/PageHero.tsx` now scales it.
