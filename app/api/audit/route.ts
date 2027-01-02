@@ -25,8 +25,8 @@ export async function POST(req: NextRequest) {
   const rows: [string, string][] = [['Website', site], ['Email', email], ['WhatsApp', whatsapp], ['Requested', date]]
   // CHG-2026-12-13-01 — team notification + thank-you to the requester.
   const ok = await deliver('audit',
-    { fromName: 'Alffy Website', replyTo: email, subject: `Free audit request: ${site}`, html: rowsHtml('Free website audit request', rows), text: rowsText(rows) },
-    { to: email, ...auditThankYou({ website: site, email, whatsapp, date }) })
+    { replyTo: email, subject: `Free audit request: ${site}`, html: rowsHtml('Free website audit request', rows), text: rowsText(rows) },
+    auditThankYou({ website: site, email, whatsapp, date }))
   if (ok) return json({ success: true })
   return json({ error: 'We could not send your request. Please WhatsApp us instead.' }, 502)
 }

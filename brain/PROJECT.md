@@ -68,3 +68,5 @@ Next.js 16.5.1 (App Router, Turbopack) · React 19.2 · TypeScript 6 · Tailwind
 > Amendment 2026-12-30 (CHG-2026-12-30-01): portfolio has 10 cards: 8 client sites (Kensington Academy added) and 2 own products (EDUCOM, Innovation Club). Hidden Bliss EA and Kensington Academy link to the clients' own domains. The Stand-Up Africa case study now says French-language, not bilingual. The count on every page comes from `CLIENT_COUNT`.
 
 > Amendment 2027-01-02 (CHG-2027-01-02-01): branch `review/quick-fixes` holds seven fixes from a full website review, on a preview only. The live site is unchanged. **The live contact form has not delivered since at least 2026-12-25 (R-30).**
+
+> Amendment 2027-01-02 (CHG-2027-01-02-03): form mail no longer uses SMTP2GO or nodemailer. The forms call a small mail sender on the company hosting (`hosting/site-mail`, DEC-030).

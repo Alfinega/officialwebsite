@@ -13,8 +13,8 @@ export async function POST(req: NextRequest) {
   const rows: [string, string][] = [['Email', email], ['Date', date]]
   // CHG-2026-12-13-01 — team notification + welcome email to the subscriber.
   const ok = await deliver('newsletter',
-    { fromName: 'Alffy Newsletter', replyTo: email, subject: `New newsletter subscriber: ${email}`, html: rowsHtml('New newsletter subscriber', rows), text: rowsText(rows) },
-    { to: email, ...newsletterThankYou({ email, date }) })
+    { replyTo: email, subject: `New newsletter subscriber: ${email}`, html: rowsHtml('New newsletter subscriber', rows), text: rowsText(rows) },
+    newsletterThankYou({ email, date }))
   if (ok) return json({ success: true })
   return json({ error: 'Subscription failed. Please try again later.' }, 502)
 }

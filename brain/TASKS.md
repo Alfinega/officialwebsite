@@ -98,3 +98,10 @@ Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
 - [ ] T-40 Owner, urgent: choose where the website's forms send from now that SMTP2GO is gone. A mailbox on the company's own hosting has been proposed and waits for the owner's answer. Then update the mail settings in Vercel (Production and Preview), redeploy, and send one test through each form.
 
 > Amendment 2027-01-02 (CHG-2027-01-02-02) to T-40: the owner chose the hosting mailbox. Left to do: owner sets the mailbox's password in cPanel and the same one in Vercel as `SMTP_PASS`; then redeploy the live version and send one test through each form.
+
+### Added 2027-01-02 (CHG-2027-01-02-03)
+- [ ] T-41 Get told when a form fails: a weekly test or an alert on `[mail] … failed`. The December failure went unnoticed for over a week (R-33).
+- [ ] T-42 Owner: the unused `SMTP_*` and `CONTACT_TO` values in Vercel can be removed.
+
+- T-40 — DONE 2027-01-02 another way (CHG-2027-01-02-03): no mailbox password is needed.
+- [ ] T-43 Owner: send the live contact form once with an outside address (Gmail) and check that the thank-you lands in the inbox, not spam.

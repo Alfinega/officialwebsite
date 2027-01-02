@@ -98,3 +98,13 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 
 ### R-32 — 2027-01-02 — Shared-hosting mailbox as the form sender
 - The hosting plan may cap messages per hour, and its mail may reach visitors' spam folders more easily than a mail provider's. Neither was checked. Severity: Low for the current number of enquiries. OPEN.
+
+### R-33 — 2027-01-02 — The forms depend on the shared hosting account
+- If the hosting account, api.alfinega.com or Vercel's token service is down, forms fail and the visitor is told to email or WhatsApp instead. A failure is logged in Vercel as `[mail] … failed` with the reason; nobody is alerted. Severity: Medium. OPEN (T-41).
+- "Accepted" means the hosting mail program took the message. A later bounce goes to the noreply mailbox.
+- Mail from shared hosting can be judged by its neighbours and land in spam. SPF and DKIM for alfinega.com are valid there.
+- The uploaded files are a copy. After changing `hosting/site-mail/`, upload them again and compare checksums.
+
+> Amendment 2027-01-02 (CHG-2027-01-02-03) to R-30: FIXED. All three live forms deliver to the contact inbox (VER-2027-01-02-03). The enquiries lost between 2026-12-25 and 2027-01-02 cannot be recovered: the old code never stored them. CLOSED.
+> Amendment 2027-01-02 (CHG-2027-01-02-03) to R-32: still applies to the sender in DEC-030; continued in R-33.
+> Amendment 2027-01-02 to R-33: the hosting mail program adds its own `Sender` line with the server's account name to every message. Outlook may show that name "on behalf of" Alffy. It cannot be set from the code. Only a login to the noreply mailbox would avoid it. Severity: Low.

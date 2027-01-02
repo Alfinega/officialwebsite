@@ -199,3 +199,18 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Four settings changed in Vercel → reported by the session that changed them; not rechecked here.
 - `lib/api-utils.ts` sets `secure` when `SMTP_PORT` is 465 → read in the code, not run.
 - Sending and receiving a form message → NOT VERIFIED (password not set, not redeployed).
+
+### VER-2027-01-02-03 — Form mail through the company hosting (CHG-2027-01-02-03)
+- `php hosting/site-mail/test.php`: 35 checks (good token accepted; missing, malformed, expired, not yet valid, forged, swapped claims, `alg` tricks, unknown key, wrong issuer, audience, environment, project and team refused; header injection) → VERIFIED (pass).
+- `npx tsc --noEmit`, `npm run build`, `npm audit --omit=dev --audit-level=high` → VERIFIED (pass, 0 vulnerabilities).
+- Whole chain on a developer machine (built site, real sender code, test key, stand-in mail program): all three forms give 200 and two mails each with the right recipients and Reply-To; invalid input 400; honeypot sends nothing; a preview token and a dead mail program both give the visitor an error (502) → VERIFIED.
+- Uploaded files match the repository by SHA-256 → VERIFIED.
+- On the real address: GET 405; no token, forged token (log: signature) and expired token 401; `.keys.json`, `.reasons.log` and `.htaccess` 403 → VERIFIED. `/db/` and the root answer as before (404) → VERIFIED; no file outside `site-mail/` was touched.
+- Live form, arrival in the contact mailbox, SPF/DKIM on a delivered mail → recorded after going live.
+
+> Amendment 2027-01-02 to VER-2027-01-02-03, after going live (c02099f, production READY):
+> - Three marked tests through the real forms on alffy.alfinega.com in a browser, visitor address = the contact address: contact 17:44:55, newsletter 17:45:24, audit 17:45:53 UTC. Each page showed its success message → VERIFIED.
+> - All six mails (three team, three thank-you) are in the contact mailbox, not in spam, with the right From and Reply-To → VERIFIED.
+> - Vercel logs hold one line per form, "team notification accepted, auto-reply sent", and no error. The sender's log holds only the two refused test tokens → VERIFIED.
+> - SPF and DKIM records for alfinega.com are valid according to the hosting → VERIFIED. SPF/DKIM pass on a mail delivered to an outside inbox → NOT VERIFIED: the contact mailbox is on the same server, so its mail carries no such stamps, and no outside address was approved for a test (T-43).
+> - A real phone → NOT VERIFIED.

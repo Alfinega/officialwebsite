@@ -269,3 +269,16 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 - **Files:** `.env.example` (SMTP2GO lines replaced, no values). No application code changed: `lib/api-utils.ts` already uses SSL on port 465.
 - **Takes effect** only after the owner saves the password and the live site is redeployed.
 - **Decision:** DEC-029. **Risks:** R-30, R-32. **Verification:** VER-2027-01-02-02. **Unresolved:** T-40.
+
+### CHG-2027-01-02-03 — The three forms send through the company hosting, with no password
+- Approved by CEO (2027-01-02): "Yes, do all three", to: a small mail sender in a new folder on api.alfinega.com; a live change that makes the contact, audit and newsletter forms use it and nothing else; up to three marked tests to the contact address only.
+- **Why:** the forms have failed since 2026-12-25 with login refusals (535). The SMTP2GO account behind them was deleted on 2026-12-23. Visitors saw "We could not send your message".
+- **Added:** `hosting/site-mail/index.php` and `.htaccess` (uploaded to `https://api.alfinega.com/site-mail/`), `hosting/site-mail/test.php` (developer machine only, sends nothing, not uploaded).
+- **Changed:** `lib/api-utils.ts` (`deliver` now makes one signed call; `sendMail`, `sendAutoReply` and the SMTP transport are gone), the three routes in `app/api/`, `.env.example`, `package.json` (`@vercel/oidc` added, `nodemailer` and its types removed).
+- **Unchanged:** pages, form fields, validation, origin check, rate limits, honeypot, the thank-you wording and its limit of 3 per address per hour.
+- **Decision:** DEC-030. **Risks:** R-33. **Verification:** VER-2027-01-02-03. **Unresolved:** T-41.
+- **Way back:** roll production back to the deployment of 7bad044. That restores the old code, and with it the broken forms.
+- Records R-30 … R-32, DEC-026 … DEC-029 and T-35 … T-40 are on branch `review/quick-fixes` (pull request 9), not yet here.
+
+> Amendment 2027-01-02 to CHG-2027-01-02-02: superseded the same evening by CHG-2027-01-02-03. The mailbox password was never set, so those settings never sent a message and are no longer read.
+> Amendment 2027-01-02 to CHG-2027-01-02-03: live as c02099f since 17:43 UTC (pull request 10). Results in VER-2027-01-02-03.
