@@ -76,4 +76,8 @@ Env: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO`, `INDEXNOW
 
 > Amendment 2026-12-30 (CHG-2026-12-30-01): `content/projects.json` accepts `hidePhotos: true`; `scripts/screenshots/capture.mjs` then hides every photo, video, frame and background picture outside the header and fails the capture if one is still visible (DEC-024). `app/about/story/page.tsx` reads `CLIENT_COUNT` from `lib/projects.ts`.
 
+> Amendment 2027-01-02 (CHG-2027-01-02-01): `lib/packages.ts` is the price list for `/pricing` and for the contact form's prefill (`/contact?package=<slug>`, read in the browser so `/contact` stays static). `ServicesSection`, `WhySection` and `ProcessSection` are server components. New token `--field-border`; new classes `.cookie-text`, `.cookie-actions`, `.service-row*`.
+
+> Amendment 2027-01-02 (CHG-2027-01-02-02): form email goes through the company's hosting mailbox over SSL on port 465. The same six environment variables are used.
+
 > Amendment 2027-01-02 (CHG-2027-01-02-03): form route → `deliver(form, team, reply)` in `lib/api-utils.ts` → token from `@vercel/oidc` → `POST https://api.alfinega.com/site-mail/index.php` (source in `hosting/site-mail`) → the server's mail program → contact inbox and visitor. `SMTP_*` and `CONTACT_TO` are no longer read.

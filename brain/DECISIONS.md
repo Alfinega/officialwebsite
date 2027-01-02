@@ -97,9 +97,26 @@ Placed next to web design; later services renumbered. Priced by fixed quote afte
 
 > Amendment 2026-12-30 to DEC-024: the weekly run on `alffy` skips `hidePhotos` sites, so such a picture is never published before someone has looked at it. Capture it on a branch, look at it, merge; or run the workflow by hand with the slug.
 
+### DEC-026 — 2026-12-30 — Portfolio pictures come only from the screenshot workflow
+- CEO: "trigger the action, dont take your own screenshots". No picture taken any other way goes into `public/work/`. When the workflow is stuck, the card keeps its previous picture or the drawn preview.
+- CEO on the Stand-Up Africa Services result paragraph: "Keep it". It stays as written (T-32, R-12).
+
+### DEC-027 — 2027-01-02 — The cookie line never shares the first screen with the main buttons
+- It shows only from half a screen down and steps aside when the visitor returns to the top. Trade-off: people who never scroll are not asked, so they are not counted. That is the safe side, because analytics is denied until accepted.
+
+### DEC-028 — 2027-01-02 — One price list, in `lib/packages.ts`
+- The price cards and the contact form read the same list. A package's `slug` is part of its link, so keep it once it is live. `service` and `budget` must match the contact form's options exactly.
+
+> Amendment 2027-01-02 (CHG-2027-01-02-01) to DEC-003: text sizes are 16 px for paragraphs, 15 px for lists and links, and at least 13 px for labels. Form fields use `--field-border`, not `--border`.
+
+### DEC-029 — 2027-01-02 — Forms send from the company's own hosting mailbox (supersedes the provider in DEC-018)
+- SMTP2GO is gone at the owner's request, and the mailbox already exists, so no new account or cost. `SMTP_FROM` must be the mailbox's own address. Credentials stay in Vercel only, as in DEC-019; server and login names now stay out of this public repository too.
+
 ### DEC-030 — 2027-01-02 — Form mail is authorised by a signed token, not a password (supersedes the transport in DEC-018, DEC-019 and DEC-020)
 - The live site asks Vercel for a short-lived token made out to the sender's address (`aud`), and sends it with the message. The sender checks signature, issuer, audience, expiry, team, project and that it is production, against Vercel's public keys. So there is nothing to store, leak, expire or reset, and a token caught by the sender cannot be used at Vercel.
 - The sender, not the site, fixes the "from" address, the team inbox and the names. The only other recipient is the visitor. It is not a general mail relay, even for a caller with a good token.
 - Mail leaves through the hosting server's own mail program as noreply@. Replies to the team mail go to the visitor; replies to the thank-you go to the contact address.
 - Hourly ceilings on the sender (120 team, 60 thank-yous) hold across all Vercel instances, which the site's own limits do not (R-07, R-24).
 - Previews and local copies cannot send. That is intended: their forms show the "could not send" message.
+
+> Amendment 2027-01-02 to DEC-029: replaced by DEC-030. Same hosting and same noreply address, but no mailbox login.

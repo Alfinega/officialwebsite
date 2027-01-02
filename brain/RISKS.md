@@ -77,8 +77,34 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 > Amendment 2026-12-30 (CHG-2026-12-30-01) to R-12: the bilingual claims in the same case study were wrong and are corrected. The launch window and the grant-applications result have no support in this repository or on the client's site. Still OPEN; needs the client's confirmation or removal (T-32).
 > Amendment 2026-12-30 (CHG-2026-12-30-01) to R-16: the site's footer and title say "NAGABA Women Youth and Needy Association"; "NWYNA" in its header is the short form. The card's name matches. CLOSED.
 
+### R-29 — 2026-12-31 — GitHub Actions jobs can wait hours for a runner
+- On 2026-12-30 every job in this repository waited, the oldest from 17:59 to about 22:50 UTC. Checks and pictures arrive late when this happens; Vercel builds are not affected. Severity: Low. OPEN.
+> Amendment 2026-12-31 (CHG-2026-12-31-01) to R-12: the CEO chose to keep the result paragraph. Risk accepted by the owner.
+> Amendment 2026-12-31 (CHG-2026-12-31-01) to R-27: Kensington Academy's first picture was viewed at both sizes and shows no person apart from the drawn figure in the crest.
+
+### R-30 — 2027-01-02 — The live contact form does not deliver
+- Vercel's runtime errors for `alffy` show the mail server refusing the site's login ("535 Incorrect authentication data") on `/api/contact`: 3 failed enquiries between 2026-12-25 and 2027-01-02. The visitor sees an error that asks them to email or WhatsApp. Their details are not kept anywhere.
+- The mail settings in Vercel have not changed since 2026-12-12, and an enquiry was delivered on 2026-12-16, so the change is most likely on the SMTP2GO side (inferred). The audit and newsletter forms use the same login, so they probably fail too (inferred; no attempts recorded).
+- Not caused or fixed by CHG-2027-01-02-01. Severity: **Critical**. OPEN (T-36).
+
+### R-31 — 2027-01-02 — Larger text makes pages longer
+- CHG-2027-01-02-01 raises most text by 1 to 3 px. Cards and lists grow, and some labels wrap on narrow phones. Severity: Low. OPEN until seen on a real phone (T-37).
+
+> Amendment 2027-01-02 (CHG-2027-01-02-01) to R-28: on the preview these sites are no longer featured on the home page. They stay on /portfolio.
+
+> Amendment 2027-01-02 to R-30: the cause is now known, and the guess above was wrong. The SMTP2GO account was deleted on 2026-12-23 at the owner's request (found by another session in the owner's mailbox; not rechecked here). A new SMTP2GO password cannot fix the forms: they need another mail service or mailbox. Since all three forms use that account, all three fail. Still Critical and OPEN (T-40).
+
+> Amendment 2027-01-02 (CHG-2027-01-02-02) to R-30: new mail settings are in Vercel, but the password is not set and nothing is redeployed or tested. Still Critical and OPEN.
+
+### R-32 — 2027-01-02 — Shared-hosting mailbox as the form sender
+- The hosting plan may cap messages per hour, and its mail may reach visitors' spam folders more easily than a mail provider's. Neither was checked. Severity: Low for the current number of enquiries. OPEN.
+
 ### R-33 — 2027-01-02 — The forms depend on the shared hosting account
 - If the hosting account, api.alfinega.com or Vercel's token service is down, forms fail and the visitor is told to email or WhatsApp instead. A failure is logged in Vercel as `[mail] … failed` with the reason; nobody is alerted. Severity: Medium. OPEN (T-41).
 - "Accepted" means the hosting mail program took the message. A later bounce goes to the noreply mailbox.
 - Mail from shared hosting can be judged by its neighbours and land in spam. SPF and DKIM for alfinega.com are valid there.
 - The uploaded files are a copy. After changing `hosting/site-mail/`, upload them again and compare checksums.
+
+> Amendment 2027-01-02 (CHG-2027-01-02-03) to R-30: FIXED. All three live forms deliver to the contact inbox (VER-2027-01-02-03). The enquiries lost between 2026-12-25 and 2027-01-02 cannot be recovered: the old code never stored them. CLOSED.
+> Amendment 2027-01-02 (CHG-2027-01-02-03) to R-32: still applies to the sender in DEC-030; continued in R-33.
+> Amendment 2027-01-02 to R-33: the hosting mail program adds its own `Sender` line with the server's account name to every message. Outlook may show that name "on behalf of" Alffy. It cannot be set from the code. Only a login to the noreply mailbox would avoid it. Severity: Low.

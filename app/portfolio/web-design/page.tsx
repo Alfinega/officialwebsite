@@ -25,7 +25,7 @@ export default function Page() {
         height="42vh"
       />
       <div className="container" style={{ maxWidth: 1200, paddingTop: 48, paddingBottom: 80 }}>
-        <Link href="/portfolio" style={{ fontFamily: "var(--font-mono), monospace", fontSize: 12, color: 'var(--text-dimmer)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 28 }}>← All work</Link>
+        <Link href="/portfolio" style={{ fontFamily: "var(--font-mono), monospace", fontSize: 13, color: 'var(--text-dimmer)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 28 }}>← All work</Link>
         <div className="work-grid">
           {PROJECTS.map(p => <ProjectCard key={p.slug} p={p} headingLevel={2} />)}
         </div>

@@ -45,20 +45,20 @@ export default function StoryPage() {
           {TIMELINE.map((item, i) => (
             <div key={i} style={{ display: 'grid', gridTemplateColumns: '100px 1fr', gap: 24, alignItems: 'start' }}>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 4 }}>
-                <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: 11, color: 'var(--blue-bright)', textTransform: 'uppercase', letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>{item.year}</span>
+                <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: 13, color: 'var(--blue-bright)', textTransform: 'uppercase', letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>{item.year}</span>
                 <div style={{ width: 1, flex: 1, minHeight: 48, background: i < TIMELINE.length - 1 ? '#1C1C34' : 'transparent', marginTop: 8 }} />
               </div>
               <div style={{ paddingBottom: 40 }}>
                 <h3 style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 700, fontSize: 17, color: '#E4E4F0', marginBottom: 8 }}>{item.title}</h3>
-                <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 14, color: '#8A8AAA', lineHeight: 1.8 }}>{item.body}</p>
+                <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 16, color: '#8A8AAA', lineHeight: 1.8 }}>{item.body}</p>
               </div>
             </div>
           ))}
         </div>
 
         <div style={{ marginTop: 16, paddingTop: 48, borderTop: '1px solid #1C1C34', display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-          <Link href="/about/team" style={{ padding: '12px 24px', borderRadius: 100, background: 'linear-gradient(135deg,#2C6FED,#1A52C4)', color: '#fff', fontFamily: "var(--font-syne), sans-serif", fontWeight: 600, fontSize: 13, textDecoration: 'none' }}>Meet the team</Link>
-          <Link href="/contact" style={{ padding: '12px 24px', borderRadius: 100, border: '1px solid #1C1C34', color: '#CCCCEE', fontFamily: "var(--font-syne), sans-serif", fontWeight: 600, fontSize: 13, textDecoration: 'none' }}>Work with us</Link>
+          <Link href="/about/team" style={{ padding: '12px 24px', borderRadius: 100, background: 'linear-gradient(135deg,#2C6FED,#1A52C4)', color: '#fff', fontFamily: "var(--font-syne), sans-serif", fontWeight: 600, fontSize: 15, textDecoration: 'none' }}>Meet the team</Link>
+          <Link href="/contact" style={{ padding: '12px 24px', borderRadius: 100, border: '1px solid #1C1C34', color: '#CCCCEE', fontFamily: "var(--font-syne), sans-serif", fontWeight: 600, fontSize: 15, textDecoration: 'none' }}>Work with us</Link>
         </div>
       </div>
     </div>

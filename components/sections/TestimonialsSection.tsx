@@ -39,7 +39,7 @@ export default function TestimonialsSection() {
           <p className="section-index">Client feedback</p>
           <h2 id="testimonials-h" className="section-title" style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}>What clients say</h2>
         </div>
-        <a href={`mailto:${SITE.email}?subject=Reference%20request`} style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 12, color: 'var(--text-faint)', textDecoration: 'none', borderBottom: '1px solid #2A2A4A', paddingBottom: 2 }}>
+        <a href={`mailto:${SITE.email}?subject=Reference%20request`} style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 13, color: 'var(--text-faint)', textDecoration: 'none', borderBottom: '1px solid #2A2A4A', paddingBottom: 2 }}>
           References on request →
         </a>
       </div>
@@ -47,12 +47,12 @@ export default function TestimonialsSection() {
         {list.map(t => (
           <figure key={t.name} className="quote-card">
             <span className="chip" style={{ alignSelf: 'flex-start', marginBottom: 14 }}>{t.svc}</span>
-            <blockquote style={{ fontSize: 15.5, color: 'var(--text-muted)', lineHeight: 1.75, flex: 1 }}>&ldquo;{t.quote}&rdquo;</blockquote>
+            <blockquote style={{ fontSize: 16, color: 'var(--text-muted)', lineHeight: 1.75, flex: 1 }}>&ldquo;{t.quote}&rdquo;</blockquote>
             <figcaption style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: 12 }}>
-              <span aria-hidden="true" style={{ width: 40, height: 40, borderRadius: '50%', border: '2px solid var(--blue)', display: 'grid', placeItems: 'center', fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800, fontSize: 12, color: 'var(--blue-bright)', flexShrink: 0 }}>{initials(t.name)}</span>
+              <span aria-hidden="true" style={{ width: 40, height: 40, borderRadius: '50%', border: '2px solid var(--blue)', display: 'grid', placeItems: 'center', fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800, fontSize: 13, color: 'var(--blue-bright)', flexShrink: 0 }}>{initials(t.name)}</span>
               <span>
                 <span style={{ display: 'block', fontFamily: 'var(--font-syne), sans-serif', fontWeight: 600, fontSize: 14, color: 'var(--text)' }}>{t.name}</span>
-                <span style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: 11, color: 'var(--text-dimmer)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.title}</span>
+                <span style={{ display: 'block', fontFamily: 'var(--font-mono), monospace', fontSize: 13, color: 'var(--text-dimmer)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.title}</span>
               </span>
             </figcaption>
           </figure>

@@ -237,6 +237,39 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 - **Verification:** VER-2026-12-30-01.
 - **Unresolved:** T-32 … T-34.
 
+### CHG-2026-12-31-01 — Kensington Academy and Hidden Bliss EA pictures from the screenshot workflow
+- Requested by CEO (2026-12-30): "trigger the action, dont take your own screenshots".
+- **Files:** `public/work/kensington-academy.webp`, `public/work/kensington-academy-mobile.webp` (new), `public/work/hidden-bliss.webp`, `public/work/hidden-bliss-mobile.webp`, `public/work/manifest.json`. All five come unedited from workflow run 52819909450 (commit 1829351). The other eight sites were captured again and came out identical.
+- **Rationale:** the Kensington Academy card had no picture, and the Hidden Bliss EA picture showed the site's old wording.
+- **Attempted and failed on 2026-12-30:** runs 52813495856 and 52813655136 waited without a runner and were cancelled. A test with the `ubuntu-24.04` label (run 52820654245) also got none and was cancelled. Run 52819909450, started by hand at 19:07 UTC, got a runner at 22:50 UTC with no change here. Cause unknown.
+- **Decisions:** DEC-026.
+- **Risks:** R-29.
+- **Verification:** VER-2026-12-31-01.
+- **Unresolved:** T-33, T-34, T-35.
+
+### CHG-2027-01-02-01 — Seven quick fixes from the website review
+- Requested by CEO (2027-01-02): "using all ui and ux skills that you have thoroughly analyse alffy.alfinega.com", then "Make the fixes" and "use the skills but i meant vercel". Preview only; going live needs the CEO's own word. Review summary: `SNAPSHOTS/2027-01-02-website-review.md`.
+- **1. Cookie notice:** one slim line along the bottom (was a box), shown only while the visitor is at least half a screen down. It used to cover "Start a project" and "See our work" on many phones. Analytics stays denied until someone accepts, as before. `components/ui/CookieBanner.tsx`, `app/globals.css`.
+- **2. Home page work:** Kensington Academy and Hidden Bliss EA are featured, two to a row. Both run on the clients' own domains. `content/projects.json` (`featured` flags only), `components/sections/PortfolioPreview.tsx`, `components/work/ProjectCard.tsx` (`wide`).
+- **3. Headline:** "extraordinary." fits from 320 px. `components/sections/CTASection.tsx`.
+- **4. Pricing:** all nine cards have a button that says what it does and opens `/contact?package=<slug>`, which fills in service, budget and the first line of the message. New closing block with "Ask for a quote" and WhatsApp. Prices and features moved unchanged to `lib/packages.ts`. `app/pricing/page.tsx`, `components/ui/ContactForm.tsx`, `components/ui/PricingFAQ.tsx`.
+- **5. Invisible sections:** services, reasons and process steps are in the page from the first paint. Their entrance animation is gone, and the three sections no longer ship browser code. `components/sections/ServicesSection.tsx`, `WhySection.tsx`, `ProcessSection.tsx`.
+- **6. Text and outlines:** paragraphs 16 px, lists and links 15 px, labels 13 px; nothing meant to be read is under 13 px. Form outlines use the new `--field-border`. 44 files, mostly `fontSize` values.
+- **7. Small repairs:** section numbers (02, 03, 03, 05) removed; Escape closes a menu opened by focus or hover and returns focus to its button (`components/nav/Navbar.tsx`); page not found links to work, pricing and WhatsApp (`app/not-found.tsx`).
+- **Not changed, by design:** anything that needs the CEO's facts, the service range, the 3D scene, the Stand-Up Africa paragraph.
+- **Branch:** starts from `portfolio/pictures` (pull request 8), because Kensington Academy has no picture without it. Merging this also publishes those pictures.
+- **Decisions:** DEC-027, DEC-028. **Risks:** R-30, R-31. **Verification:** VER-2027-01-02-01.
+- **Unresolved:** T-36 … T-39.
+
+> Amendment 2027-01-02 to CHG-2027-01-02-01: found while checking, same fault as item 3: the web design page's heading "Development." was cut off at 360 px and under. `components/sections/PageHero.tsx` now scales it.
+
+### CHG-2027-01-02-02 — Form email moves from SMTP2GO to the company's own hosting mailbox
+- Approved by CEO (2027-01-02): "Yes, switch it". Cause: R-30, the SMTP2GO account was deleted on 2026-12-23.
+- **Settings, not code:** `SMTP_HOST`, `SMTP_PORT` (now 465), `SMTP_USER` and `SMTP_FROM` changed in Vercel at 8:28 PM Kampala for Production and Preview, by another session. The values are not written here because this repository is public. `SMTP_PASS` is the owner's to set, and still held the old password when this was written.
+- **Files:** `.env.example` (SMTP2GO lines replaced, no values). No application code changed: `lib/api-utils.ts` already uses SSL on port 465.
+- **Takes effect** only after the owner saves the password and the live site is redeployed.
+- **Decision:** DEC-029. **Risks:** R-30, R-32. **Verification:** VER-2027-01-02-02. **Unresolved:** T-40.
+
 ### CHG-2027-01-02-03 — The three forms send through the company hosting, with no password
 - Approved by CEO (2027-01-02): "Yes, do all three", to: a small mail sender in a new folder on api.alfinega.com; a live change that makes the contact, audit and newsletter forms use it and nothing else; up to three marked tests to the contact address only.
 - **Why:** the forms have failed since 2026-12-25 with login refusals (535). The SMTP2GO account behind them was deleted on 2026-12-23. Visitors saw "We could not send your message".
@@ -246,3 +279,6 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 - **Decision:** DEC-030. **Risks:** R-33. **Verification:** VER-2027-01-02-03. **Unresolved:** T-41.
 - **Way back:** roll production back to the deployment of 7bad044. That restores the old code, and with it the broken forms.
 - Records R-30 … R-32, DEC-026 … DEC-029 and T-35 … T-40 are on branch `review/quick-fixes` (pull request 9), not yet here.
+
+> Amendment 2027-01-02 to CHG-2027-01-02-02: superseded the same evening by CHG-2027-01-02-03. The mailbox password was never set, so those settings never sent a message and are no longer read.
+> Amendment 2027-01-02 to CHG-2027-01-02-03: live as c02099f since 17:43 UTC (pull request 10). Results in VER-2027-01-02-03.

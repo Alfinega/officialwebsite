@@ -171,6 +171,35 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - GitHub Actions (CI run 52807982976, screenshot run 52807525843): queued from 17:56 UTC with no runner assigned for over 30 minutes → BLOCKED at the time of writing. `npm audit` therefore not run; no dependency changed.
 - Kensington Academy picture without photos (`hidePhotos`) → NOT VERIFIED; the card shows the drawn preview until a capture has been checked by eye. Hidden Bliss EA's picture still says "safaris" until the next screenshot run.
 
+### VER-2026-12-31-01 — Portfolio pictures (CHG-2026-12-31-01)
+- Screenshot workflow run 52819909450: "10 captured, 0 failed" → VERIFIED.
+- Kensington Academy, 1280×800 and 390×844: crest, name, text and buttons only; no photo and no face → VERIFIED by eye.
+- Hidden Bliss EA, both sizes: shows the current "Uganda itineraries" home page → VERIFIED by eye.
+- Vercel preview of commit 1829351, /portfolio at 1440 px and 500 px: the Kensington Academy card shows its picture; "Last captured 30 December 2026" → VERIFIED. The Hidden Bliss EA card was seen at 1440 px only.
+- CI for CHG-2026-12-30-01 (closes the BLOCKED line in VER-2026-12-30-01): run 52813655229 on `alffy` → VERIFIED (pass; `npm audit` found 0 vulnerabilities).
+- Live page after this change → NOT VERIFIED until it is merged.
+
+### VER-2027-01-02-01 — Website review fixes (CHG-2027-01-02-01)
+- `npx tsc --noEmit` and `npm run build` → VERIFIED (pass). CI runs on f849663 and f594ff9, which include `npm audit` → VERIFIED (pass). Vercel builds of the same commits → READY, no build errors — VERIFIED.
+- Built HTML: 9 package links on /pricing; services, reasons and steps carry no `opacity:0`; the home page features Kensington Academy and Hidden Bliss EA → VERIFIED.
+- Behaviour, real components in jsdom, 17 checks → VERIFIED (pass): cookie line hidden at the top, shown half a screen down, hidden again at the top, nothing stored before a choice, Decline remembered; form prefill for four packages and an unknown one; Escape closes the menu, returns focus, and the menu opens again.
+- Layout at phone and desktop sizes → PARTIALLY VERIFIED. The preview asks for a Vercel sign-in, so the new stylesheet and sizes were applied to a copy of the live pages in Chrome, not seen on the preview itself:
+  - Cookie line, half a screen down, clear of "Start a project" by 124 / 325 / 243 / 453 / 446 / 576 px at 320x568, 360x740, 375x667, 390x844, 412x823, 412x915. Line height 61 to 76 px.
+  - "extraordinary." has 24 / 31 / 33 / 36 px to spare at 320 / 360 / 375 / 390 px.
+  - Words under 14 px at phone width: home 48 % → 22 %, Why Alffy 72 % → 6 %. Words under 13 px: 0.
+  - 18 pages at 320, 360, 390 and 768 px: no sideways scroll.
+  - Form outline contrast, computed: 3.41:1 on the field, 3.55:1 on the page (was 1.18 and 1.23).
+- Seen on the live site too, not fixed: at 320 px the home page's "Services in-house" number runs about 20 px past the edge.
+- The preview in a real browser, real phone, sending a form, screen reader → NOT VERIFIED.
+- Live contact form → FAILED (Vercel runtime errors, R-30). Not touched by this change.
+
+> Amendment 2027-01-02 to VER-2027-01-02-01: CI and the Vercel build of 2b2242b → VERIFIED (pass). Cause of the form failure: SMTP2GO account deleted on 2026-12-23, reported by another session, see R-30.
+
+### VER-2027-01-02-02 — Form email switch (CHG-2027-01-02-02)
+- Four settings changed in Vercel → reported by the session that changed them; not rechecked here.
+- `lib/api-utils.ts` sets `secure` when `SMTP_PORT` is 465 → read in the code, not run.
+- Sending and receiving a form message → NOT VERIFIED (password not set, not redeployed).
+
 ### VER-2027-01-02-03 — Form mail through the company hosting (CHG-2027-01-02-03)
 - `php hosting/site-mail/test.php`: 35 checks (good token accepted; missing, malformed, expired, not yet valid, forged, swapped claims, `alg` tricks, unknown key, wrong issuer, audience, environment, project and team refused; header injection) → VERIFIED (pass).
 - `npx tsc --noEmit`, `npm run build`, `npm audit --omit=dev --audit-level=high` → VERIFIED (pass, 0 vulnerabilities).
@@ -178,3 +207,10 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Uploaded files match the repository by SHA-256 → VERIFIED.
 - On the real address: GET 405; no token, forged token (log: signature) and expired token 401; `.keys.json`, `.reasons.log` and `.htaccess` 403 → VERIFIED. `/db/` and the root answer as before (404) → VERIFIED; no file outside `site-mail/` was touched.
 - Live form, arrival in the contact mailbox, SPF/DKIM on a delivered mail → recorded after going live.
+
+> Amendment 2027-01-02 to VER-2027-01-02-03, after going live (c02099f, production READY):
+> - Three marked tests through the real forms on alffy.alfinega.com in a browser, visitor address = the contact address: contact 17:44:55, newsletter 17:45:24, audit 17:45:53 UTC. Each page showed its success message → VERIFIED.
+> - All six mails (three team, three thank-you) are in the contact mailbox, not in spam, with the right From and Reply-To → VERIFIED.
+> - Vercel logs hold one line per form, "team notification accepted, auto-reply sent", and no error. The sender's log holds only the two refused test tokens → VERIFIED.
+> - SPF and DKIM records for alfinega.com are valid according to the hosting → VERIFIED. SPF/DKIM pass on a mail delivered to an outside inbox → NOT VERIFIED: the contact mailbox is on the same server, so its mail carries no such stamps, and no outside address was approved for a test (T-43).
+> - A real phone → NOT VERIFIED.

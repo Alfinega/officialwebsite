@@ -29,7 +29,7 @@ export default function PortfolioPage() {
         <div className="work-grid" style={{ marginBottom:20 }}>
           {PROJECTS.map(p => <ProjectCard key={p.slug} p={p} headingLevel={2} />)}
         </div>
-        <p style={{ fontFamily:'var(--font-mono), monospace', fontSize:11, color:'var(--text-dimmer)', marginBottom:72, letterSpacing:'0.04em' }}>
+        <p style={{ fontFamily:'var(--font-mono), monospace', fontSize:13, color:'var(--text-dimmer)', marginBottom:72, letterSpacing:'0.04em' }}>
           {SHOTS_CAPTURED_AT
             ? <>Screenshots are taken automatically from the live sites every week. Last captured {new Date(SHOTS_CAPTURED_AT).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })}. Photos of children are left out of the Kensington Academy picture.</>
             : <>Screenshots are taken automatically from the live sites every week.</>}
@@ -38,13 +38,13 @@ export default function PortfolioPage() {
         {/* Case Study — Stand-Up Africa Services */}
         <div style={{ marginBottom:72, border:'1px solid #1C1C34', borderRadius:20, overflow:'hidden', background:'#0A0A16' }}>
           <div style={{ padding:'12px 28px', borderBottom:'1px solid #1C1C34', display:'flex', alignItems:'center', gap:12 }}>
-            <span style={{ fontFamily:"var(--font-mono), monospace", fontSize:10, color:'#D4A843', textTransform:'uppercase', letterSpacing:'0.1em' }}>Case Study</span>
+            <span style={{ fontFamily:"var(--font-mono), monospace", fontSize:13, color:'#D4A843', textTransform:'uppercase', letterSpacing:'0.1em' }}>Case Study</span>
           </div>
           <div style={{ padding:'36px var(--gutter) 40px' }}>
             <h2 style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:800, fontSize:'clamp(1.4rem,2.5vw,1.9rem)', color:'#E4E4F0', marginBottom:6 }}>
               Stand-Up Africa Services — French-Language Website
             </h2>
-            <p style={{ fontFamily:"var(--font-mono), monospace", fontSize:10, color:'#7E7EA2', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:32 }}>
+            <p style={{ fontFamily:"var(--font-mono), monospace", fontSize:13, color:'#7E7EA2', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:32 }}>
               Web Design · French · Goma, DR Congo
             </p>
 
@@ -55,8 +55,8 @@ export default function PortfolioPage() {
                 { label:'Result', text:'The site launched within the agreed two-week window. The client reported increased grant applications from French-speaking partner organisations within the first 30 days.' },
               ].map((s) => (
                 <div key={s.label}>
-                  <p style={{ fontFamily:"var(--font-mono), monospace", fontSize:10, color:'#D4A843', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:10 }}>{s.label}</p>
-                  <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:14, color:'#9A9ABB', lineHeight:1.75 }}>{s.text}</p>
+                  <p style={{ fontFamily:"var(--font-mono), monospace", fontSize:13, color:'#D4A843', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:10 }}>{s.label}</p>
+                  <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:16, color:'#9A9ABB', lineHeight:1.75 }}>{s.text}</p>
                 </div>
               ))}
             </div>
@@ -71,8 +71,8 @@ export default function PortfolioPage() {
         {/* CTA */}
         <div style={{ textAlign:'center', padding:'48px var(--gutter)', border:'1px solid #1C1C34', borderRadius:20, background:'#0A0A16' }}>
           <p style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:700, fontSize:22, color:'#E4E4F0', marginBottom:10 }}>Want to be on this list?</p>
-          <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:15, color:'#8A8AAA', marginBottom:24 }}>Tell us about your project and we will reply within one working day.</p>
-          <Link href="/contact" style={{ padding:'14px 36px', borderRadius:100, background:'linear-gradient(135deg,#2C6FED,#1A52C4)', color:'#fff', fontFamily:"var(--font-syne), sans-serif", fontWeight:600, fontSize:14, textDecoration:'none' }}>Start a project</Link>
+          <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:16, color:'#8A8AAA', marginBottom:24 }}>Tell us about your project and we will reply within one working day.</p>
+          <Link href="/contact" style={{ padding:'14px 36px', borderRadius:100, background:'linear-gradient(135deg,#2C6FED,#1A52C4)', color:'#fff', fontFamily:"var(--font-syne), sans-serif", fontWeight:600, fontSize:15, textDecoration:'none' }}>Start a project</Link>
         </div>
       </div>
     </div>

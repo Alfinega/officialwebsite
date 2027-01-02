@@ -5,10 +5,13 @@
  * Labelled fields, responsive two-column layout (one column under 560px),
  * 16px inputs (no iOS zoom), inline errors announced to screen readers,
  * a phone/WhatsApp field, a honeypot, and GA4 lead tracking via useSubmit.
+ * CHG-2027-01-02-01: opened from a price card (/contact?package=<slug>), it fills in the
+ * service, the budget and the first line of the message. The visitor can change all three.
  */
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { useSubmit } from '@/lib/use-submit'
 import { SITE } from '@/lib/site'
+import { findPackage, packageMessage } from '@/lib/packages'
 
 const SERVICES = [
   'Website design & development', 'Web, mobile or desktop app design', 'SEO & digital marketing', 'Branding & graphic design',
@@ -27,6 +30,12 @@ export default function ContactForm() {
   const [form, setForm] = useState<Form>({ name: '', email: '', phone: '', service: '', budget: '', message: '', company_website: '' })
   const { status, error, fields, submit, reset } = useSubmit('/api/contact', 'contact')
 
+  // Read from the address in an effect, not useSearchParams, so the page stays fully static.
+  useEffect(() => {
+    const p = findPackage(new URLSearchParams(window.location.search).get('package'))
+    if (p) setForm(f => f.message ? f : ({ ...f, service: p.service, budget: p.budget ?? '', message: packageMessage(p) }))
+  }, [])
+
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm(p => ({ ...p, [k]: e.target.value }))
 
@@ -38,7 +47,7 @@ export default function ContactForm() {
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10l4 4 8-8" stroke="var(--blue-bright)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </div>
       <h3 style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700, fontSize: 22, color: '#fff', marginBottom: 8 }}>Message sent.</h3>
-      <p style={{ fontSize: 15, color: 'var(--text-soft)', lineHeight: 1.6 }}>
+      <p style={{ fontSize: 16, color: 'var(--text-soft)', lineHeight: 1.6 }}>
         Thanks, {form.name.split(' ')[0] || 'there'}. We reply to <span style={{ color: 'var(--blue-bright)' }}>{form.email}</span> within one working day.
         For anything urgent, <a href={SITE.whatsappHref()} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--blue-bright)' }}>WhatsApp us</a>.
       </p>
@@ -46,7 +55,7 @@ export default function ContactForm() {
     </div>
   )
 
-  const err = (k: string) => fields[k] ? <p id={`${id}-${k}-err`} style={{ color: '#fca5a5', fontSize: 13, marginTop: 6 }}>{fields[k]}</p> : null
+  const err = (k: string) => fields[k] ? <p id={`${id}-${k}-err`} style={{ color: '#fca5a5', fontSize: 14, marginTop: 6 }}>{fields[k]}</p> : null
   const a11y = (k: string) => ({ id: `${id}-${k}`, 'aria-invalid': fields[k] ? true : undefined, 'aria-describedby': fields[k] ? `${id}-${k}-err` : undefined })
 
   return (
@@ -102,7 +111,7 @@ export default function ContactForm() {
       <button type="submit" className="btn-primary" disabled={status === 'sending'} style={{ minHeight: 52, width: '100%', fontSize: 15 }}>
         {status === 'sending' ? 'Sending…' : 'Send message'}
       </button>
-      <p style={{ fontSize: 13, color: 'var(--text-dimmer)', textAlign: 'center' }}>We reply within one working day. Your details are only used to answer you.</p>
+      <p style={{ fontSize: 14, color: 'var(--text-dimmer)', textAlign: 'center' }}>We reply within one working day. Your details are only used to answer you.</p>
     </form>
   )
 }

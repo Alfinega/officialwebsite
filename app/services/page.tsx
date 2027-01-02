@@ -38,9 +38,9 @@ export default function ServicesPage() {
         <div style={{ marginTop:48, padding:'32px', border:'1px solid #1C1C34', borderRadius:16, background:'rgba(44,111,237,0.04)', display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'space-between', gap:24 }}>
           <div>
             <p style={{ fontFamily:"var(--font-syne), sans-serif", fontWeight:700, fontSize:18, color:'#E4E4F0', marginBottom:8 }}>Not sure which service you need?</p>
-            <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:14, color:'#8A8AAA' }}>Tell us your goal. We will recommend the right combination.</p>
+            <p style={{ fontFamily:"var(--font-outfit), sans-serif", fontSize:16, color:'#8A8AAA' }}>Tell us your goal. We will recommend the right combination.</p>
           </div>
-          <Link href="/contact" style={{ padding:'12px 28px', borderRadius:100, background:'linear-gradient(135deg,#2C6FED,#1A52C4)', color:'#fff', fontFamily:"var(--font-syne), sans-serif", fontWeight:600, fontSize:13, textDecoration:'none', whiteSpace:'nowrap' }}>Talk to us</Link>
+          <Link href="/contact" style={{ padding:'12px 28px', borderRadius:100, background:'linear-gradient(135deg,#2C6FED,#1A52C4)', color:'#fff', fontFamily:"var(--font-syne), sans-serif", fontWeight:600, fontSize:15, textDecoration:'none', whiteSpace:'nowrap' }}>Talk to us</Link>
         </div>
       </div>
     </div>

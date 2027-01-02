@@ -46,13 +46,13 @@ export default function Page() {
 
         {/* Web Security */}
         <section style={{ marginBottom: 64 }}>
-          <p style={{ fontFamily: "var(--font-mono), monospace", fontSize: 11, color: '#7E7EA2', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>01</p>
+          <p style={{ fontFamily: "var(--font-mono), monospace", fontSize: 13, color: '#7E7EA2', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>01</p>
           <h2 style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 700, fontSize: 24, color: '#E4E4F0', marginBottom: 28 }}>Website & Application Security</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(240px,100%),1fr))', gap: 14 }}>
             {WEB_SECURITY.map((s) => (
               <div key={s.title} style={{ padding: '20px 20px 22px', border: '1px solid #1C1C34', borderRadius: 12, background: '#0A0A16' }}>
-                <p style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 600, fontSize: 14, color: '#E4E4F0', marginBottom: 8 }}>{s.title}</p>
-                <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 13, color: '#8A8AAA', lineHeight: 1.7 }}>{s.desc}</p>
+                <p style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 600, fontSize: 18, color: '#E4E4F0', marginBottom: 8 }}>{s.title}</p>
+                <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 16, color: '#8A8AAA', lineHeight: 1.7 }}>{s.desc}</p>
               </div>
             ))}
           </div>
@@ -60,13 +60,13 @@ export default function Page() {
 
         {/* Data Services */}
         <section style={{ marginBottom: 64 }}>
-          <p style={{ fontFamily: "var(--font-mono), monospace", fontSize: 11, color: '#7E7EA2', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>02</p>
+          <p style={{ fontFamily: "var(--font-mono), monospace", fontSize: 13, color: '#7E7EA2', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>02</p>
           <h2 style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 700, fontSize: 24, color: '#E4E4F0', marginBottom: 28 }}>Data Services</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(240px,100%),1fr))', gap: 14 }}>
             {DATA_SERVICES.map((s) => (
               <div key={s.title} style={{ padding: '20px 20px 22px', border: '1px solid #1C1C34', borderRadius: 12, background: '#0A0A16' }}>
-                <p style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 600, fontSize: 14, color: '#E4E4F0', marginBottom: 8 }}>{s.title}</p>
-                <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 13, color: '#8A8AAA', lineHeight: 1.7 }}>{s.desc}</p>
+                <p style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 600, fontSize: 18, color: '#E4E4F0', marginBottom: 8 }}>{s.title}</p>
+                <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 16, color: '#8A8AAA', lineHeight: 1.7 }}>{s.desc}</p>
               </div>
             ))}
           </div>
@@ -74,18 +74,18 @@ export default function Page() {
 
         {/* Honest scope — what we don't do */}
         <section style={{ marginBottom: 56, padding: '28px 28px 28px', border: '1px solid #1C1C34', borderRadius: 16, background: '#0A0A16' }}>
-          <p style={{ fontFamily: "var(--font-mono), monospace", fontSize: 11, color: '#D4A843', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 12 }}>Scope boundary — what we don't do</p>
-          <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 14, color: '#8A8AAA', marginBottom: 16, lineHeight: 1.65 }}>
+          <p style={{ fontFamily: "var(--font-mono), monospace", fontSize: 13, color: '#D4A843', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 12 }}>Scope boundary — what we don't do</p>
+          <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 16, color: '#8A8AAA', marginBottom: 16, lineHeight: 1.65 }}>
             We are a digital agency, not a dedicated cybersecurity firm. We are clear about what is and is not in scope so you make the right choice for your organisation.
           </p>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
             {OUT_OF_SCOPE.map((item) => (
-              <li key={item} style={{ display: 'flex', gap: 10, fontFamily: "var(--font-outfit), sans-serif", fontSize: 13, color: '#7E7EA2' }}>
+              <li key={item} style={{ display: 'flex', gap: 10, fontFamily: "var(--font-outfit), sans-serif", fontSize: 15, color: '#7E7EA2' }}>
                 <span style={{ color: '#D4A843', flexShrink: 0 }}>—</span>{item}
               </li>
             ))}
           </ul>
-          <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 13, color: '#7E7EA2', marginTop: 16 }}>
+          <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 16, color: '#7E7EA2', marginTop: 16 }}>
             For enterprise security requirements, we are happy to refer you to a specialist firm.
           </p>
         </section>
@@ -96,9 +96,9 @@ export default function Page() {
         <div style={{ padding: '32px', border: '1px solid rgba(44,111,237,0.2)', borderRadius: 16, background: 'rgba(44,111,237,0.04)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 20 }}>
           <div>
             <p style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 700, fontSize: 18, color: '#E4E4F0', marginBottom: 6 }}>Ready to get started?</p>
-            <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 14, color: '#8A8AAA' }}>Describe your needs and we will send you a fixed-price quote within one working day.</p>
+            <p style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: 16, color: '#8A8AAA' }}>Describe your needs and we will send you a fixed-price quote within one working day.</p>
           </div>
-          <Link href="/contact" style={{ padding: '12px 28px', borderRadius: 100, background: 'linear-gradient(135deg,#2C6FED,#1A52C4)', color: '#fff', fontFamily: "var(--font-syne), sans-serif", fontWeight: 600, fontSize: 13, textDecoration: 'none', whiteSpace: 'nowrap' }}>Get a quote</Link>
+          <Link href="/contact" style={{ padding: '12px 28px', borderRadius: 100, background: 'linear-gradient(135deg,#2C6FED,#1A52C4)', color: '#fff', fontFamily: "var(--font-syne), sans-serif", fontWeight: 600, fontSize: 15, textDecoration: 'none', whiteSpace: 'nowrap' }}>Get a quote</Link>
         </div>
       </div>
     </div>
