@@ -262,3 +262,10 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 - **Unresolved:** T-36 … T-39.
 
 > Amendment 2027-01-02 to CHG-2027-01-02-01: found while checking, same fault as item 3: the web design page's heading "Development." was cut off at 360 px and under. `components/sections/PageHero.tsx` now scales it.
+
+### CHG-2027-01-02-02 — Form email moves from SMTP2GO to the company's own hosting mailbox
+- Approved by CEO (2027-01-02): "Yes, switch it". Cause: R-30, the SMTP2GO account was deleted on 2026-12-23.
+- **Settings, not code:** `SMTP_HOST`, `SMTP_PORT` (now 465), `SMTP_USER` and `SMTP_FROM` changed in Vercel at 8:28 PM Kampala for Production and Preview, by another session. The values are not written here because this repository is public. `SMTP_PASS` is the owner's to set, and still held the old password when this was written.
+- **Files:** `.env.example` (SMTP2GO lines replaced, no values). No application code changed: `lib/api-utils.ts` already uses SSL on port 465.
+- **Takes effect** only after the owner saves the password and the live site is redeployed.
+- **Decision:** DEC-029. **Risks:** R-30, R-32. **Verification:** VER-2027-01-02-02. **Unresolved:** T-40.

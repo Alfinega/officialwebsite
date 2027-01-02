@@ -194,3 +194,8 @@ Environment for 2026-12-11 runs: Claude's Linux sandbox, Node 22.23.5, npm 10.9.
 - Live contact form → FAILED (Vercel runtime errors, R-30). Not touched by this change.
 
 > Amendment 2027-01-02 to VER-2027-01-02-01: CI and the Vercel build of 2b2242b → VERIFIED (pass). Cause of the form failure: SMTP2GO account deleted on 2026-12-23, reported by another session, see R-30.
+
+### VER-2027-01-02-02 — Form email switch (CHG-2027-01-02-02)
+- Four settings changed in Vercel → reported by the session that changed them; not rechecked here.
+- `lib/api-utils.ts` sets `secure` when `SMTP_PORT` is 465 → read in the code, not run.
+- Sending and receiving a form message → NOT VERIFIED (password not set, not redeployed).

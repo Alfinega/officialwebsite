@@ -93,3 +93,8 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 > Amendment 2027-01-02 (CHG-2027-01-02-01) to R-28: on the preview these sites are no longer featured on the home page. They stay on /portfolio.
 
 > Amendment 2027-01-02 to R-30: the cause is now known, and the guess above was wrong. The SMTP2GO account was deleted on 2026-12-23 at the owner's request (found by another session in the owner's mailbox; not rechecked here). A new SMTP2GO password cannot fix the forms: they need another mail service or mailbox. Since all three forms use that account, all three fail. Still Critical and OPEN (T-40).
+
+> Amendment 2027-01-02 (CHG-2027-01-02-02) to R-30: new mail settings are in Vercel, but the password is not set and nothing is redeployed or tested. Still Critical and OPEN.
+
+### R-32 — 2027-01-02 — Shared-hosting mailbox as the form sender
+- The hosting plan may cap messages per hour, and its mail may reach visitors' spam folders more easily than a mail provider's. Neither was checked. Severity: Low for the current number of enquiries. OPEN.

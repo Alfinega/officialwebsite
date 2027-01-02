@@ -108,3 +108,6 @@ Placed next to web design; later services renumbered. Priced by fixed quote afte
 - The price cards and the contact form read the same list. A package's `slug` is part of its link, so keep it once it is live. `service` and `budget` must match the contact form's options exactly.
 
 > Amendment 2027-01-02 (CHG-2027-01-02-01) to DEC-003: text sizes are 16 px for paragraphs, 15 px for lists and links, and at least 13 px for labels. Form fields use `--field-border`, not `--border`.
+
+### DEC-029 — 2027-01-02 — Forms send from the company's own hosting mailbox (supersedes the provider in DEC-018)
+- SMTP2GO is gone at the owner's request, and the mailbox already exists, so no new account or cost. `SMTP_FROM` must be the mailbox's own address. Credentials stay in Vercel only, as in DEC-019; server and login names now stay out of this public repository too.
