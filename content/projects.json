@@ -8,7 +8,7 @@
       "sector": "Sport",
       "location": "Kisaasi, Kampala",
       "accent": "#FFD21F",
-      "featured": false,
+      "featured": true,
       "hidePhotos": true,
       "tags": [
         "Football academy",
@@ -23,7 +23,7 @@
       "sector": "Travel",
       "location": "Kisaasi, Kampala",
       "accent": "#4A9478",
-      "featured": false,
+      "featured": true,
       "tags": [
         "Travel website",
         "Trip planning"
@@ -37,7 +37,7 @@
       "sector": "Education",
       "location": "Makindye, Kampala",
       "accent": "#2C6FED",
-      "featured": true,
+      "featured": false,
       "tags": [
         "School website",
         "Admissions"
@@ -51,7 +51,7 @@
       "sector": "Development",
       "location": "Goma, DR Congo",
       "accent": "#D4A843",
-      "featured": true,
+      "featured": false,
       "tags": [
         "French",
         "Corporate"
@@ -65,7 +65,7 @@
       "sector": "Consulting",
       "location": "Kampala, Uganda",
       "accent": "#22B8A6",
-      "featured": true,
+      "featured": false,
       "tags": [
         "Corporate",
         "Lead generation"
