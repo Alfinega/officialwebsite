@@ -1,0 +1,6 @@
+# Only index.php may be requested. Everything else in this folder stays private.
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "^(?!index\.php$).+">
+  Require all denied
+</FilesMatch>

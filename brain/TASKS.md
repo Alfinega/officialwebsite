@@ -83,3 +83,7 @@ Mark done by appending `— DONE YYYY-MM-DD (CHG-…)`; never delete a task.
 - [ ] T-33 Say whether students may stay in the Kennedy and Light High pictures; if not, add `"hidePhotos": true` to both in `content/projects.json` (R-27).
 - [ ] T-34 Replace the placeholder content on the four client sites listed in R-28.
 - T-18 Confirm NAGABA vs NWYNA naming — DONE 2026-12-30 (CHG-2026-12-30-01, R-16 closed).
+
+### Added 2027-01-02 (CHG-2027-01-02-03)
+- [ ] T-41 Get told when a form fails: a weekly test or an alert on `[mail] … failed`. The December failure went unnoticed for over a week (R-33).
+- [ ] T-42 Owner: the unused `SMTP_*` and `CONTACT_TO` values in Vercel can be removed.

@@ -76,3 +76,9 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 > Amendment 2026-12-30 (CHG-2026-12-30-01) to R-04: Hidden Bliss EA and Kensington Academy now run on their own domains and the cards link there. Six client sites remain on Alffy subdomains.
 > Amendment 2026-12-30 (CHG-2026-12-30-01) to R-12: the bilingual claims in the same case study were wrong and are corrected. The launch window and the grant-applications result have no support in this repository or on the client's site. Still OPEN; needs the client's confirmation or removal (T-32).
 > Amendment 2026-12-30 (CHG-2026-12-30-01) to R-16: the site's footer and title say "NAGABA Women Youth and Needy Association"; "NWYNA" in its header is the short form. The card's name matches. CLOSED.
+
+### R-33 — 2027-01-02 — The forms depend on the shared hosting account
+- If the hosting account, api.alfinega.com or Vercel's token service is down, forms fail and the visitor is told to email or WhatsApp instead. A failure is logged in Vercel as `[mail] … failed` with the reason; nobody is alerted. Severity: Medium. OPEN (T-41).
+- "Accepted" means the hosting mail program took the message. A later bounce goes to the noreply mailbox.
+- Mail from shared hosting can be judged by its neighbours and land in spam. SPF and DKIM for alfinega.com are valid there.
+- The uploaded files are a copy. After changing `hosting/site-mail/`, upload them again and compare checksums.

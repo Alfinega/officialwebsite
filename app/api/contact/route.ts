@@ -22,12 +22,11 @@ export async function POST(req: NextRequest) {
   const rows: [string, string][] = [['Name', name], ['Email', email], ['Phone / WhatsApp', phone], ['Service', service], ['Budget', budget], ['Message', message]]
   // CHG-2026-12-13-01 — team notification + thank-you to the sender, sent together.
   const ok = await deliver('contact', {
-    fromName: 'Alffy Website',
     replyTo: email,
     subject: `New enquiry from ${name} — ${service || 'General'}`,
     html: rowsHtml('New contact form enquiry', rows),
     text: rowsText(rows),
-  }, { to: email, ...contactThankYou({ name, email, phone, service, budget, message }) })
+  }, contactThankYou({ name, email, phone, service, budget, message }))
   if (ok) return json({ success: true })
   return json({ error: 'We could not send your message. Please email or WhatsApp us instead.' }, 502)
 }

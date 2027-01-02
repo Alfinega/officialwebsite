@@ -66,3 +66,5 @@ Next.js 16.5.1 (App Router, Turbopack) · React 19.2 · TypeScript 6 · Tailwind
 > Amendment 2026-12-23 (CHG-2026-12-23-02): EDUCOM is also an Alffy initiative. Portfolio: 9 cards, 7 client sites, 2 own projects (EDUCOM, Innovation Club).
 
 > Amendment 2026-12-30 (CHG-2026-12-30-01): portfolio has 10 cards: 8 client sites (Kensington Academy added) and 2 own products (EDUCOM, Innovation Club). Hidden Bliss EA and Kensington Academy link to the clients' own domains. The Stand-Up Africa case study now says French-language, not bilingual. The count on every page comes from `CLIENT_COUNT`.
+
+> Amendment 2027-01-02 (CHG-2027-01-02-03): form mail no longer uses SMTP2GO or nodemailer. The forms call a small mail sender on the company hosting (`hosting/site-mail`, DEC-030).
