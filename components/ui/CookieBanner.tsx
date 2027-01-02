@@ -5,8 +5,9 @@
  * While open it sets body[data-cookie-open] and --cookie-h so the WhatsApp button
  * moves above it instead of covering the buttons (CHG-2026-12-11-05).
  *
- * It waits until the visitor has scrolled a third of a screen and is one slim line, because
- * the old box covered "Start a project" and "See our work" on many phones (CHG-2027-01-02-01).
+ * It is one slim line, shown only while the visitor is at least half a screen down the page,
+ * because the old box covered "Start a project" and "See our work" on many phones. It steps
+ * aside again when they scroll back to the top (CHG-2027-01-02-01).
  * Nothing is lost by waiting: without a choice, analytics stays denied.
  */
 import { useEffect, useRef, useState } from 'react'
@@ -19,24 +20,26 @@ function consent(granted: boolean) {
 }
 
 export default function CookieBanner() {
-  const [show, setShow] = useState(false)
+  const [asking, setAsking] = useState(false)
+  const [pastHero, setPastHero] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+  const show = asking && pastHero
 
   useEffect(() => {
     try {
       const v = localStorage.getItem(KEY)
       if (v === 'accepted') consent(true)
-      else if (!v) {
-        const onScroll = () => {
-          if (window.scrollY < window.innerHeight / 3) return
-          setShow(true)
-          window.removeEventListener('scroll', onScroll)
-        }
-        window.addEventListener('scroll', onScroll, { passive: true })
-        return () => window.removeEventListener('scroll', onScroll)
-      }
+      else if (!v) setAsking(true)
     } catch { /* storage blocked: stay hidden, analytics stays denied */ }
   }, [])
+
+  useEffect(() => {
+    if (!asking) return
+    const onScroll = () => setPastHero(window.scrollY >= window.innerHeight / 2)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [asking])
 
   useEffect(() => {
     const b = document.body
@@ -50,7 +53,7 @@ export default function CookieBanner() {
   const choose = (accepted: boolean) => {
     try { localStorage.setItem(KEY, accepted ? 'accepted' : 'declined') } catch {}
     consent(accepted)
-    setShow(false)
+    setAsking(false)
   }
 
   if (!show) return null
@@ -59,7 +62,7 @@ export default function CookieBanner() {
     <div ref={ref} className="cookie-banner" role="region" aria-label="Cookie preferences">
       <p className="cookie-text">
         <span className="cookie-long">We use analytics cookies to understand which pages help visitors. No ads, no selling data. </span>
-        <span className="cookie-short">Analytics cookies? No ads. </span>
+        <span className="cookie-short">Allow analytics cookies? </span>
         <Link href="/privacy-policy">Privacy policy</Link>
       </p>
       <div className="cookie-actions">

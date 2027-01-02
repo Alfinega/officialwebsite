@@ -100,3 +100,11 @@ Placed next to web design; later services renumbered. Priced by fixed quote afte
 ### DEC-026 — 2026-12-30 — Portfolio pictures come only from the screenshot workflow
 - CEO: "trigger the action, dont take your own screenshots". No picture taken any other way goes into `public/work/`. When the workflow is stuck, the card keeps its previous picture or the drawn preview.
 - CEO on the Stand-Up Africa Services result paragraph: "Keep it". It stays as written (T-32, R-12).
+
+### DEC-027 — 2027-01-02 — The cookie line never shares the first screen with the main buttons
+- It shows only from half a screen down and steps aside when the visitor returns to the top. Trade-off: people who never scroll are not asked, so they are not counted. That is the safe side, because analytics is denied until accepted.
+
+### DEC-028 — 2027-01-02 — One price list, in `lib/packages.ts`
+- The price cards and the contact form read the same list. A package's `slug` is part of its link, so keep it once it is live. `service` and `budget` must match the contact form's options exactly.
+
+> Amendment 2027-01-02 (CHG-2027-01-02-01) to DEC-003: text sizes are 16 px for paragraphs, 15 px for lists and links, and at least 13 px for labels. Form fields use `--field-border`, not `--border`.

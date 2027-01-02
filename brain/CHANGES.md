@@ -246,3 +246,17 @@ Branch for all 2026-12-11 entries: `improve/site-overhaul-2026-12` (PR to `alffy
 - **Risks:** R-29.
 - **Verification:** VER-2026-12-31-01.
 - **Unresolved:** T-33, T-34, T-35.
+
+### CHG-2027-01-02-01 — Seven quick fixes from the website review
+- Requested by CEO (2027-01-02): "using all ui and ux skills that you have thoroughly analyse alffy.alfinega.com", then "Make the fixes" and "use the skills but i meant vercel". Preview only; going live needs the CEO's own word. Review summary: `SNAPSHOTS/2027-01-02-website-review.md`.
+- **1. Cookie notice:** one slim line along the bottom (was a box), shown only while the visitor is at least half a screen down. It used to cover "Start a project" and "See our work" on many phones. Analytics stays denied until someone accepts, as before. `components/ui/CookieBanner.tsx`, `app/globals.css`.
+- **2. Home page work:** Kensington Academy and Hidden Bliss EA are featured, two to a row. Both run on the clients' own domains. `content/projects.json` (`featured` flags only), `components/sections/PortfolioPreview.tsx`, `components/work/ProjectCard.tsx` (`wide`).
+- **3. Headline:** "extraordinary." fits from 320 px. `components/sections/CTASection.tsx`.
+- **4. Pricing:** all nine cards have a button that says what it does and opens `/contact?package=<slug>`, which fills in service, budget and the first line of the message. New closing block with "Ask for a quote" and WhatsApp. Prices and features moved unchanged to `lib/packages.ts`. `app/pricing/page.tsx`, `components/ui/ContactForm.tsx`, `components/ui/PricingFAQ.tsx`.
+- **5. Invisible sections:** services, reasons and process steps are in the page from the first paint. Their entrance animation is gone, and the three sections no longer ship browser code. `components/sections/ServicesSection.tsx`, `WhySection.tsx`, `ProcessSection.tsx`.
+- **6. Text and outlines:** paragraphs 16 px, lists and links 15 px, labels 13 px; nothing meant to be read is under 13 px. Form outlines use the new `--field-border`. 44 files, mostly `fontSize` values.
+- **7. Small repairs:** section numbers (02, 03, 03, 05) removed; Escape closes a menu opened by focus or hover and returns focus to its button (`components/nav/Navbar.tsx`); page not found links to work, pricing and WhatsApp (`app/not-found.tsx`).
+- **Not changed, by design:** anything that needs the CEO's facts, the service range, the 3D scene, the Stand-Up Africa paragraph.
+- **Branch:** starts from `portfolio/pictures` (pull request 8), because Kensington Academy has no picture without it. Merging this also publishes those pictures.
+- **Decisions:** DEC-027, DEC-028. **Risks:** R-30, R-31. **Verification:** VER-2027-01-02-01.
+- **Unresolved:** T-36 … T-39.

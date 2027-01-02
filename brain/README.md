@@ -40,3 +40,5 @@ graph TD
 | [[TASKS]] | Work queue (T-xx) |
 | `SNAPSHOTS/` | Dated baselines of the whole project |
 | `PROJECT_BRAIN.md`, `STYLE_GUIDE.md` | History, 2026-06-29 → 2026-07-04. Kept unchanged except dated amendments. |
+
+> Amendment 2027-01-02: `SNAPSHOTS/2027-01-02-website-review.md` holds the measurements of the first full website review.

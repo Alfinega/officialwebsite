@@ -81,3 +81,13 @@ Status: OPEN · MITIGATED · CLOSED. Append updates as dated lines; do not delet
 - On 2026-12-30 every job in this repository waited, the oldest from 17:59 to about 22:50 UTC. Checks and pictures arrive late when this happens; Vercel builds are not affected. Severity: Low. OPEN.
 > Amendment 2026-12-31 (CHG-2026-12-31-01) to R-12: the CEO chose to keep the result paragraph. Risk accepted by the owner.
 > Amendment 2026-12-31 (CHG-2026-12-31-01) to R-27: Kensington Academy's first picture was viewed at both sizes and shows no person apart from the drawn figure in the crest.
+
+### R-30 — 2027-01-02 — The live contact form does not deliver
+- Vercel's runtime errors for `alffy` show the mail server refusing the site's login ("535 Incorrect authentication data") on `/api/contact`: 3 failed enquiries between 2026-12-25 and 2027-01-02. The visitor sees an error that asks them to email or WhatsApp. Their details are not kept anywhere.
+- The mail settings in Vercel have not changed since 2026-12-12, and an enquiry was delivered on 2026-12-16, so the change is most likely on the SMTP2GO side (inferred). The audit and newsletter forms use the same login, so they probably fail too (inferred; no attempts recorded).
+- Not caused or fixed by CHG-2027-01-02-01. Severity: **Critical**. OPEN (T-36).
+
+### R-31 — 2027-01-02 — Larger text makes pages longer
+- CHG-2027-01-02-01 raises most text by 1 to 3 px. Cards and lists grow, and some labels wrap on narrow phones. Severity: Low. OPEN until seen on a real phone (T-37).
+
+> Amendment 2027-01-02 (CHG-2027-01-02-01) to R-28: on the preview these sites are no longer featured on the home page. They stay on /portfolio.
